@@ -1068,3 +1068,13 @@
   topics: [FHE, PQC, PPML]
   tags: [ACADEMIA, WORKING_IN_INDIA]
   lab: "PPML Lab"
+
+- name: "ABISANTH S"
+  designation: "Independent Student Researcher"
+  affiliation: "nil"
+  research: "Applied Cryptography, Privacy-Preserving Machine Learning, Cryptography for Artificial Intelligence, Fully Homomorphic Encryption, Multi-Party Computation, Zero-Knowledge Proofs, Post-Quantum Cryptography, AI Security and Privacy"
+  email: "abisanthsenthilkumar@gmail.com"
+  linkedin: "https://www.linkedin.com/in/abisanth-s/"
+  topics: [MPC, ZKP, FHE, PQC, PPML, APPLIED]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+  photo: /assets/images/people/abisanth-s.jpg
