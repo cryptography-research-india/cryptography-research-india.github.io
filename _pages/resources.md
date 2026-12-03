@@ -26,7 +26,7 @@ permalink: /resources/
     <div class="resources-grid">
 
       <!-- Textbooks -->
-      <div class="resource-card capped glass" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="resource-card capped panel">
         <div class="resource-card-icon" style="background:rgba(0,255,136,0.1);">
           📚
         </div>
@@ -45,7 +45,7 @@ permalink: /resources/
       </div>
 
       <!-- Online Courses -->
-      <div class="resource-card capped glass" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="resource-card capped panel">
         <div class="resource-card-icon" style="background:rgba(124,58,237,0.15);">
           🎓
         </div>
@@ -61,7 +61,7 @@ permalink: /resources/
       </div>
 
       <!-- Research Groups -->
-      <div class="resource-card capped glass" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="resource-card capped panel">
         <div class="resource-card-icon" style="background:rgba(6,182,212,0.12);">
           🔬
         </div>
@@ -81,7 +81,7 @@ permalink: /resources/
       </div>
 
       <!-- Conference Deadlines -->
-      <div class="resource-card capped glass" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="resource-card capped panel">
         <div class="resource-card-icon" style="background:rgba(245,158,11,0.12);">
           ⏰
         </div>
@@ -95,7 +95,7 @@ permalink: /resources/
       </div>
 
       <!-- Software Libraries -->
-      <div class="resource-card capped glass" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="resource-card capped panel">
         <div class="resource-card-icon" style="background:rgba(0,255,136,0.1);">
           ⚙️
         </div>
@@ -112,7 +112,7 @@ permalink: /resources/
       </div>
 
       <!-- Standards -->
-      <div class="resource-card capped glass" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="resource-card capped panel">
         <div class="resource-card-icon" style="background:rgba(124,58,237,0.15);">
           🏆
         </div>
@@ -127,7 +127,7 @@ permalink: /resources/
       </div>
 
       <!-- Reading Lists -->
-      <div class="resource-card capped glass" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="resource-card capped panel">
         <div class="resource-card-icon" style="background:rgba(6,182,212,0.12);">
           📖
         </div>
@@ -143,7 +143,7 @@ permalink: /resources/
       </div>
 
       <!-- Blogs & News -->
-      <div class="resource-card capped glass" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="resource-card capped panel">
         <div class="resource-card-icon" style="background:rgba(245,158,11,0.12);">
           ✍️
         </div>

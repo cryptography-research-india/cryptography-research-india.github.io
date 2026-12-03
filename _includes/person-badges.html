@@ -1,0 +1,7 @@
+{%- assign pb = include.person -%}
+<div class="person-row-badges">
+  {%- if pb.tags contains "ACADEMIA" %}<span class="badge badge-acad">Academia</span>{% endif -%}
+  {%- if pb.tags contains "INDUSTRY" %}<span class="badge badge-ind">Industry</span>{% endif -%}
+  {%- if pb.tags contains "WORKING_IN_INDIA" %}<span class="badge badge-loc badge-india">In India</span>{% endif -%}
+  {%- if pb.tags contains "WORKING_ABROAD" %}<span class="badge badge-loc badge-abroad">Abroad</span>{% endif -%}
+</div>

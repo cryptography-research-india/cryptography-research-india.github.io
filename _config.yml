@@ -21,6 +21,13 @@ paginate_path: /posts/page:num/
 include:
   - _pages
 
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
+
 # Plugins
 plugins:
   - jekyll-paginate

@@ -1,69 +1,47 @@
+{%- assign repo_url = "https://github.com/" | append: site.github_username | append: "/cryptography-research-india.github.io" -%}
 <header class="site-header" id="site-header">
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Primary">
     <div class="container navbar-inner">
-      <a href="{{ '/' | relative_url }}" class="navbar-brand">
-        <img src="{{ '/assets/images/bio-photo-new-transparent.png' | relative_url }}"
-             alt="Cryptography Researchers of India"
-             class="brand-logo logo-dark">
-        <img src="{{ '/assets/images/bio-photo-new-transparent-light.png' | relative_url }}"
-             alt="Cryptography Researchers of India"
-             class="brand-logo logo-light">
+      <a href="{{ '/' | relative_url }}" class="navbar-brand" aria-label="CRIYPT — Cryptography Researchers of India, home">
+        <img src="{{ '/assets/images/bio-photo-new-transparent.png' | relative_url }}" alt="" width="40" height="40" class="brand-logo logo-dark">
+        <img src="{{ '/assets/images/bio-photo-new-transparent-light.png' | relative_url }}" alt="" width="40" height="40" class="brand-logo logo-light">
+        <span class="brand-word" aria-hidden="true" translate="no">CRIYPT</span>
       </a>
 
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-      </button>
-
       <ul class="nav-links" id="nav-links">
-        <li>
-          <a href="{{ '/' | relative_url }}" class="nav-link{% if page.url == '/' %} active{% endif %}">Home</a>
-        </li>
-        <li>
-          <a href="{{ '/people/' | relative_url }}" class="nav-link{% if page.url contains '/people' %} active{% endif %}">People</a>
-        </li>
-        <li>
-          <a href="{{ '/labs/' | relative_url }}" class="nav-link{% if page.url contains '/labs' %} active{% endif %}">Labs</a>
-        </li>
-        <li>
-          <a href="{{ '/emerging-researchers/' | relative_url }}" class="nav-link{% if page.url contains '/emerging-researchers' %} active{% endif %}">Emerging Researchers</a>
-        </li>
-        <li>
-          <a href="{{ '/posts/' | relative_url }}" class="nav-link{% if page.url contains '/posts' or page.layout == 'post' %} active{% endif %}">Posts</a>
-        </li>
-        <li>
-          <a href="{{ '/resources/' | relative_url }}" class="nav-link{% if page.url contains '/resources' %} active{% endif %}">Resources</a>
-        </li>
-        <li>
-          <a href="{{ '/positions/' | relative_url }}" class="nav-link{% if page.url contains '/positions' %} active{% endif %}">Positions</a>
-        </li>
-        <li>
-          <a href="{{ '/collaborations/' | relative_url }}" class="nav-link{% if page.url contains '/collaborations' %} active{% endif %}">Collaborations</a>
-        </li>
-        <li>
-          <a href="{{ '/about/' | relative_url }}" class="nav-link{% if page.url contains '/about' %} active{% endif %}">About</a>
-        </li>
+        {%- for item in site.data.navigation %}
+          {%- assign is_current = false -%}
+          {%- if page.url contains item.url -%}{%- assign is_current = true -%}{%- endif -%}
+          {%- if item.layouts contains page.layout -%}{%- assign is_current = true -%}{%- endif %}
+        <li><a href="{{ item.url | relative_url }}" class="nav-link"{% if is_current %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {%- endfor %}
       </ul>
 
       <div class="nav-actions">
-        <a href="https://github.com/{{ site.github_username | default: 'cryptography-research-india' }}/cryptography-research-india.github.io"
-           class="github-star-btn" target="_blank" rel="noopener" aria-label="Star this project on GitHub">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <span class="star-btn-label">Star on GitHub</span>
+        <a href="{{ '/search/' | relative_url }}" class="icon-btn" id="search-trigger" aria-label="Search the site (press /)">
+          {% include icons.html name="search" %}<kbd class="search-kbd" aria-hidden="true">/</kbd>
         </a>
-
-        <!-- Theme toggle -->
+        <a href="{{ repo_url }}" class="icon-btn star-btn" target="_blank" rel="noopener" aria-label="Star CRIYPT on GitHub (opens in a new tab)">
+          {% include icons.html name="star" %}<span class="star-btn-label">Star</span>
+        </a>
         <div class="theme-toggle" id="theme-toggle">
-          <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Switch theme" aria-haspopup="true" aria-expanded="false">
-            <span id="theme-toggle-icon">🌙</span>
+          <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Colour theme" aria-expanded="false" aria-controls="theme-menu">
+            <span class="theme-icon" data-theme-icon="dark">{% include icons.html name="moon" %}</span>
+            <span class="theme-icon" data-theme-icon="light" hidden>{% include icons.html name="sun" %}</span>
+            <span class="theme-icon" data-theme-icon="auto" hidden>{% include icons.html name="auto" %}</span>
           </button>
-          <div class="theme-menu" id="theme-menu">
-            <button type="button" class="theme-option" data-theme-btn="dark">🌙 <span>Dark</span></button>
-            <button type="button" class="theme-option" data-theme-btn="light">☀️ <span>Light</span></button>
-            <button type="button" class="theme-option" data-theme-btn="auto">💻 <span>Auto (system)</span></button>
+          <div class="theme-menu" id="theme-menu" role="group" aria-label="Colour theme">
+            <button type="button" class="theme-option" data-theme-btn="dark" aria-pressed="false">{% include icons.html name="moon" %} Dark</button>
+            <button type="button" class="theme-option" data-theme-btn="light" aria-pressed="false">{% include icons.html name="sun" %} Light</button>
+            <button type="button" class="theme-option" data-theme-btn="auto" aria-pressed="false">{% include icons.html name="auto" %} Auto (system)</button>
           </div>
         </div>
+        <a href="{{ '/contribute/' | relative_url }}" class="btn btn-primary btn-sm nav-contribute"{% if page.url == '/contribute/' %} aria-current="page"{% endif %}>
+          {% include icons.html name="plus" %}<span class="nav-contribute-label">Contribute</span><span class="visually-hidden"> — add yourself or submit content</span>
+        </a>
+        <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+          {% include icons.html name="menu" %}
+        </button>
       </div>
     </div>
   </nav>

@@ -1,0 +1,7 @@
+{%- comment -%} Renders a paper's authors, linking those listed on CRIYPT. {%- endcomment -%}
+{%- for author in include.authors -%}
+  {%- if author.slug and author.list == "emerging" -%}<a href="{{ '/emerging-researchers/' | relative_url }}#{{ author.slug }}">{{ author.name | escape }}</a>
+  {%- elsif author.slug -%}<a href="{{ '/people/' | append: author.slug | append: '/' | relative_url }}">{{ author.name | escape }}</a>
+  {%- else -%}{{ author.name | escape }}{%- endif -%}
+  {%- unless forloop.last %}, {% endunless -%}
+{%- endfor -%}

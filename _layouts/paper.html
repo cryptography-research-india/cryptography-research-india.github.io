@@ -1,0 +1,83 @@
+---
+layout: default
+---
+{%- assign paper = page.paper -%}
+
+<article>
+  <header class="page-head">
+    <div class="container container-narrow" style="margin-left:auto;margin-right:auto">
+      <a href="{{ '/papers/' | relative_url }}" class="back-link">{% include icons.html name="back" %} All papers</a>
+      <p class="paper-id" translate="no">ePrint {{ paper.id }}{% if paper.category %} <span class="muted">· {{ paper.category | escape }}</span>{% endif %}</p>
+      <h1 class="paper-title">{{ paper.title | escape }}</h1>
+      <p class="paper-authors">{% include author-list.html authors=paper.authors %}</p>
+      {%- assign affils = "" | split: "," -%}
+      {%- for a in paper.authors -%}
+        {%- if a.slug and a.list == "people" -%}
+          {%- assign p = site.data.names-people | where_exp: "x", "x.name == a.name" | first -%}
+          {%- if p -%}{%- capture line -%}{{ a.name }} — {{ p.affiliation }}{%- endcapture -%}{%- assign affils = affils | push: line -%}{%- endif -%}
+        {%- elsif a.slug and a.list == "emerging" -%}
+          {%- assign e = site.data.grad-postdocs | where_exp: "x", "x.name == a.name" | first -%}
+          {%- if e -%}{%- capture line -%}{{ a.name }} — {{ e.institution }}{%- endcapture -%}{%- assign affils = affils | push: line -%}{%- endif -%}
+        {%- endif -%}
+      {%- endfor %}
+      {%- if affils.size > 0 %}
+      <ul class="paper-affils" aria-label="Affiliations of CRIYPT-listed authors">
+        {%- for line in affils %}<li>{{ line | escape }}</li>{% endfor %}
+      </ul>
+      {%- endif %}
+      {%- if paper.date %}<p class="muted mono" style="font-size:0.875rem;margin:0">Posted <time datetime="{{ paper.date }}">{{ paper.date | date: "%B %d, %Y" }}</time></p>{% endif %}
+    </div>
+  </header>
+
+  <section class="page-content-section">
+    <div class="container container-narrow" style="margin-left:auto;margin-right:auto">
+      {%- if paper.withdrawn %}
+      <p class="eligibility" role="note"><strong>This paper has been withdrawn by its authors.</strong></p>
+      {%- endif %}
+
+      <div class="paper-actions">
+        {%- if paper.pdf_url %}
+        <button type="button" class="btn btn-primary" id="pdf-open" aria-expanded="false" aria-controls="pdf-viewer" data-pdf-src="{{ paper.pdf_url | escape }}">
+          {% include icons.html name="doc" %} <span data-pdf-open-label>View PDF Here</span>
+        </button>
+        <a class="btn" href="{{ paper.pdf_url | escape }}" target="_blank" rel="noopener">{% include icons.html name="download" %} Download PDF</a>
+        {%- endif %}
+        <a class="btn ext" href="{{ paper.eprint_url | default: paper.url | escape }}" target="_blank" rel="noopener">Open on ePrint</a>
+      </div>
+
+      {%- if paper.pdf_url %}
+      <div class="viewer" id="pdf-viewer" hidden>
+        <div class="viewer-bar">
+          <span class="mono" id="pdf-status" aria-live="polite">Loading PDF…</span>
+          <span class="btn-row" style="gap:0.4rem">
+            <button type="button" class="btn btn-sm" data-pdf-zoom="-1" aria-label="Zoom out">−</button>
+            <button type="button" class="btn btn-sm" data-pdf-zoom="1" aria-label="Zoom in">+</button>
+            <a class="btn btn-sm ext" href="{{ paper.pdf_url | escape }}" target="_blank" rel="noopener">New tab</a>
+          </span>
+        </div>
+        <div class="viewer-pages" id="pdf-pages" tabindex="0" role="region" aria-label="PDF pages. Scroll with arrow keys."></div>
+      </div>
+      <p class="license-note">PDF served by <a href="{{ paper.mirror_url | default: 'https://opencryptology.org' }}" target="_blank" rel="noopener">Open Cryptology</a>, an unofficial mirror of the IACR ePrint Archive. ePrint is the canonical source.{% if paper.license %} Licence: <a href="{{ paper.license.url }}" target="_blank" rel="noopener">{{ paper.license.label | default: paper.license.code }}</a>.{% endif %}</p>
+      {%- else %}
+      <p class="license-note">No mirrored PDF yet — read it on ePrint.</p>
+      {%- endif %}
+
+      {%- if paper.abstract %}
+      <h2 class="eyebrow" style="margin-top:2.5rem">Abstract</h2>
+      <p class="abstract">{{ paper.abstract | strip | escape }}</p>
+      {%- endif %}
+
+      {%- if paper.bibtex %}
+      <h2 class="eyebrow" style="margin-top:2.5rem" id="bibtex-label">BibTeX</h2>
+      <div class="bibtex">
+        <pre id="bibtex" translate="no" tabindex="0" aria-labelledby="bibtex-label"><code>{{ paper.bibtex | escape }}</code></pre>
+        <button type="button" class="btn btn-sm copy-btn" data-copy-target="bibtex" aria-label="Copy BibTeX">{% include icons.html name="copy" %} Copy</button>
+      </div>
+      {%- endif %}
+
+      <div class="share-row">
+        {% include share-buttons.html url=page.url title=paper.title %}
+      </div>
+    </div>
+  </section>
+</article>

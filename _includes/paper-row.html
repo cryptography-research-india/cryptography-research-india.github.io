@@ -1,0 +1,17 @@
+{%- assign paper = include.paper -%}
+{%- assign pid = paper.id | default: paper.url | split: "eprint.iacr.org/" | last -%}
+{%- assign pslug = paper.slug | default: "" -%}
+<li class="ledger-row" style="--i:{{ include.index | default: 0 }}">
+  <span class="ledger-id" translate="no">ePrint {{ pid }}</span>
+  <div>
+    <h3 class="ledger-title">
+      {%- if pslug != "" -%}<a href="{{ '/papers/' | append: pslug | append: '/' | relative_url }}">{{ paper.title | escape }}</a>
+      {%- else -%}<a href="{{ paper.url | escape }}" target="_blank" rel="noopener" class="ext">{{ paper.title | escape }}</a>{%- endif -%}
+    </h3>
+    <p class="ledger-authors">{% include author-list.html authors=paper.authors %}</p>
+  </div>
+  <span class="ledger-meta">
+    {%- if paper.pdf_url %}<span class="pdf-flag" title="PDF viewable on this site">PDF</span>{% endif -%}
+    {%- if paper.date %}<time datetime="{{ paper.date }}">{{ paper.date | date: "%b %d, %Y" }}</time>{% endif -%}
+  </span>
+</li>

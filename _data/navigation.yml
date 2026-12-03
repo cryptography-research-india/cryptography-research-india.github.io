@@ -1,0 +1,21 @@
+# Single source for the primary header navigation. Labels here are the
+# labels used everywhere (page titles, footer, breadcrumbs).
+- label: People
+  url: /people/
+- label: Emerging Researchers
+  url: /emerging-researchers/
+- label: Labs
+  url: /labs/
+- label: Papers
+  url: /papers/
+- label: Posts
+  url: /posts/
+  layouts: [post]
+- label: Positions
+  url: /positions/
+  layouts: [position]
+- label: Collaborations
+  url: /collaborations/
+  layouts: [collaboration]
+- label: Resources
+  url: /resources/
