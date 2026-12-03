@@ -110,18 +110,18 @@
   <main class="site-main" id="main-content" tabindex="-1">
     <article>
   <header class="page-head">
-    <div class="container container-narrow" style="margin-left:auto;margin-right:auto">
+    <div class="container"><div class="reading">
       <a href="/preview/pr-165/papers/" class="back-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> All papers</a>
       <p class="paper-id" translate="no">ePrint 2026/2766 <span class="muted">· Attacks and cryptanalysis</span></p>
       <h1 class="paper-title">Keyber: Recovering the Signal by Amplifying the Noise in ML-KEM</h1>
       <p class="paper-authors">Vipin Kumar, Prathamesh Ram, Suparna Kundu, <a href="/preview/pr-165/people/dhiman-saha/">Dhiman Saha</a></p>
       <ul class="paper-affils" aria-label="Affiliations of CRIYPT-listed authors"><li>Dhiman Saha — Indian Institute of Technology Bhilai (IIT Bhilai)</li>
       </ul><p class="muted mono" style="font-size:0.875rem;margin:0">Posted <time datetime="2026-11-04">November 04, 2026</time></p>
-    </div>
+    </div></div>
   </header>
 
   <section class="page-content-section">
-    <div class="container container-narrow" style="margin-left:auto;margin-right:auto">
+    <div class="container"><div class="reading">
 
       <div class="paper-actions">
         <button type="button" class="btn btn-primary" id="pdf-open" aria-expanded="false" aria-controls="pdf-viewer" data-pdf-src="https://opencryptology.org/2026/2766.pdf">
@@ -149,7 +149,10 @@ In this work, we present Keyber, the first statistical ineffective fault attack 
 intact. Every subsequent decapsulation, therefore, carries a known induced error. The adversary encapsulates locally and keeps only ciphertexts whose induced error peaks at exactly one coefficient. A decapsulation failure can then be attributed to that coefficient. Each query yields one linear inequality on the secret key, with no further faults.
 
 We observe that approximately 0.2-27% of encapsulations are usable for different parameter sets of ML-KEM. The full secret key is recovered using up to 30,000 inequalities across all security levels. We also realise the attack for ML-KEM-512 on an ARM Cortex-M4 device using a single over-clock fault. We then recover the entire secret key end-to-end. A single fault in this one-time operation thus compromises the key for its entire lifetime. Protecting ML-KEM, therefore, demands hardening not only decapsulation, but also key generation.</p>
-      <h2 class="eyebrow" style="margin-top:2.5rem" id="bibtex-label">BibTeX</h2>
+      <div class="bibtex-head">
+        <h2 class="eyebrow" id="bibtex-label">BibTeX</h2>
+        <button type="button" class="btn btn-sm copy-btn" data-copy-target="bibtex" aria-label="Copy BibTeX"><svg class="icon-default" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-copied" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg> Copy</button>
+      </div>
       <div class="bibtex">
         <pre id="bibtex" translate="no" tabindex="0" aria-labelledby="bibtex-label"><code>@misc{cryptoeprint:2026/2766,
       author = {Vipin Kumar and Prathamesh Ram and Suparna Kundu and Dhiman Saha},
@@ -158,7 +161,6 @@ We observe that approximately 0.2-27% of encapsulations are usable for different
       year = {2026},
       url = {https://eprint.iacr.org/2026/2766}
 }</code></pre>
-        <button type="button" class="btn btn-sm copy-btn" data-copy-target="bibtex" aria-label="Copy BibTeX"><svg class="icon-default" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-copied" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg> Copy</button>
       </div>
 
       <div class="share-row">
@@ -188,7 +190,7 @@ We observe that approximately 0.2-27% of encapsulations are usable for different
 </div>
 
       </div>
-    </div>
+    </div></div>
   </section>
 </article>
 

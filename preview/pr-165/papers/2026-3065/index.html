@@ -110,18 +110,18 @@
   <main class="site-main" id="main-content" tabindex="-1">
     <article>
   <header class="page-head">
-    <div class="container container-narrow" style="margin-left:auto;margin-right:auto">
+    <div class="container"><div class="reading">
       <a href="/preview/pr-165/papers/" class="back-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> All papers</a>
       <p class="paper-id" translate="no">ePrint 2026/3065 <span class="muted">· Cryptographic protocols</span></p>
       <h1 class="paper-title">(Significantly) Faster Post-Quantum Public-Key PCFs for OT</h1>
       <p class="paper-authors"><a href="/preview/pr-165/people/shweta-agrawal/">Shweta Agrawal</a>, Kaartik Bhushan, Geoffroy Couteau, Mahshid Riahinia</p>
       <ul class="paper-affils" aria-label="Affiliations of CRIYPT-listed authors"><li>Shweta Agrawal — Indian Institute of Technology Madras (IITM)</li>
       </ul><p class="muted mono" style="font-size:0.875rem;margin:0">Posted <time datetime="2026-11-26">November 26, 2026</time></p>
-    </div>
+    </div></div>
   </header>
 
   <section class="page-content-section">
-    <div class="container container-narrow" style="margin-left:auto;margin-right:auto">
+    <div class="container"><div class="reading">
 
       <div class="paper-actions">
         <button type="button" class="btn btn-primary" id="pdf-open" aria-expanded="false" aria-controls="pdf-viewer" data-pdf-src="https://opencryptology.org/2026/3065.pdf">
@@ -150,7 +150,10 @@ A line of work has focused on building efficient PK-PCFs for Oblivious Transfer 
 In this work, we significantly improve the state-of-the-art of post-quantum PK-PCFs for OTs. We provide a new construction whose security is based on roughly the same lattice-based assumptions as used by ABCR. In contrast, we achieve a much higher throughput; we implement our construction and measure a rate of 208k OTs/sec for the sender, and 189k OTs/sec for the receiver on a single thread, and 746k/709k on six threads. Our key sizes, remain in the megabytes, similar to ABCR. Concretely, sender and receiver respectively store keys of size 188MB and 66MB.   
 
 Our speedup is obtained via a new blueprint for constructing PK-PCFs from public-key algebraic homomorphic MACs (PK-aHMACs), that we introduce and instantiate. We are optimistic that our ideas will find independent applications.</p>
-      <h2 class="eyebrow" style="margin-top:2.5rem" id="bibtex-label">BibTeX</h2>
+      <div class="bibtex-head">
+        <h2 class="eyebrow" id="bibtex-label">BibTeX</h2>
+        <button type="button" class="btn btn-sm copy-btn" data-copy-target="bibtex" aria-label="Copy BibTeX"><svg class="icon-default" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-copied" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg> Copy</button>
+      </div>
       <div class="bibtex">
         <pre id="bibtex" translate="no" tabindex="0" aria-labelledby="bibtex-label"><code>@misc{cryptoeprint:2026/3065,
       author = {Shweta Agrawal and Kaartik Bhushan and Geoffroy Couteau and Mahshid Riahinia},
@@ -159,7 +162,6 @@ Our speedup is obtained via a new blueprint for constructing PK-PCFs from public
       year = {2026},
       url = {https://eprint.iacr.org/2026/3065}
 }</code></pre>
-        <button type="button" class="btn btn-sm copy-btn" data-copy-target="bibtex" aria-label="Copy BibTeX"><svg class="icon-default" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-copied" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg> Copy</button>
       </div>
 
       <div class="share-row">
@@ -189,7 +191,7 @@ Our speedup is obtained via a new blueprint for constructing PK-PCFs from public
 </div>
 
       </div>
-    </div>
+    </div></div>
   </section>
 </article>
 

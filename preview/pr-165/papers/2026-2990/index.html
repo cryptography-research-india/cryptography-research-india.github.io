@@ -110,18 +110,18 @@
   <main class="site-main" id="main-content" tabindex="-1">
     <article>
   <header class="page-head">
-    <div class="container container-narrow" style="margin-left:auto;margin-right:auto">
+    <div class="container"><div class="reading">
       <a href="/preview/pr-165/papers/" class="back-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> All papers</a>
       <p class="paper-id" translate="no">ePrint 2026/2990 <span class="muted">· Cryptographic protocols</span></p>
       <h1 class="paper-title">Probabilistic Polynomial Time is a healer: Consensus with Mobile-Omission Faults</h1>
       <p class="paper-authors">Julian Loss, <a href="/preview/pr-165/people/kartik-nayak/">Kartik Nayak</a>, Kecheng Shi</p>
       <ul class="paper-affils" aria-label="Affiliations of CRIYPT-listed authors"><li>Kartik Nayak — Duke University</li>
       </ul><p class="muted mono" style="font-size:0.875rem;margin:0">Posted <time datetime="2026-11-22">November 22, 2026</time></p>
-    </div>
+    </div></div>
   </header>
 
   <section class="page-content-section">
-    <div class="container container-narrow" style="margin-left:auto;margin-right:auto">
+    <div class="container"><div class="reading">
 
       <div class="paper-actions">
         <button type="button" class="btn btn-primary" id="pdf-open" aria-expanded="false" aria-controls="pdf-viewer" data-pdf-src="https://opencryptology.org/2026/2990.pdf">
@@ -143,8 +143,11 @@
       </div>
       <p class="license-note">PDF served by <a href="https://opencryptology.org/2026/2990" target="_blank" rel="noopener">Open Cryptology</a>, an unofficial mirror of the IACR ePrint Archive. ePrint is the canonical source. Licence: <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>.</p>
       <h2 class="eyebrow" style="margin-top:2.5rem">Abstract</h2>
-      <p class="abstract">We study synchronous Byzantine agreement (BA) with $t$ adaptive Byzantine corruptions and mobile, arbitrarily overlapping send and receive omission sets of per-round sizes $s$ and $r$. The adversary can selectively drop outgoing (respectively, incoming) messages for send omissions (respectively, receive omissions). Mobile means the adversary can choose a set of fresh send/receive omissions for each round. A well-known lower bound of Santoro and Widmayer (STACS 1989) establishes that time, by itself, is not a healer: any $c$-round agreement protocol with even a single mobile fault must incur an error of $1/[2(2n)^c]$. Yet, while this rules out deterministic protocols, to date, no \emph{randomized} protocol (even with higher probability of error) is known. This is all the more true when considering a model in which mobile omission faults are mixed with $t$ (permanent) Byzantine faults. Assuming $2t+s+r&lt;n$, we provide the first protocols for and clean formal models for the mixed model with mobile omission faults. This matches the resilience of existing works in this area which consider non-mobile omission faults. We then build a player-replaceable BA protocol with subquadratic communication complexity, under the stronger assumption that $2t+s+r\leq (1-\varepsilon)n$.</p>
-      <h2 class="eyebrow" style="margin-top:2.5rem" id="bibtex-label">BibTeX</h2>
+      <p class="abstract">We study synchronous Byzantine agreement (BA) with t adaptive Byzantine corruptions and mobile, arbitrarily overlapping send and receive omission sets of per-round sizes s and r. The adversary can selectively drop outgoing (respectively, incoming) messages for send omissions (respectively, receive omissions). Mobile means the adversary can choose a set of fresh send/receive omissions for each round. A well-known lower bound of Santoro and Widmayer (STACS 1989) establishes that time, by itself, is not a healer: any c-round agreement protocol with even a single mobile fault must incur an error of 1/[2(2n)^c]. Yet, while this rules out deterministic protocols, to date, no emphrandomized protocol (even with higher probability of error) is known. This is all the more true when considering a model in which mobile omission faults are mixed with t (permanent) Byzantine faults. Assuming 2t+s+r&lt;n, we provide the first protocols for and clean formal models for the mixed model with mobile omission faults. This matches the resilience of existing works in this area which consider non-mobile omission faults. We then build a player-replaceable BA protocol with subquadratic communication complexity, under the stronger assumption that 2t+s+r≤ (1-ε)n.</p>
+      <div class="bibtex-head">
+        <h2 class="eyebrow" id="bibtex-label">BibTeX</h2>
+        <button type="button" class="btn btn-sm copy-btn" data-copy-target="bibtex" aria-label="Copy BibTeX"><svg class="icon-default" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-copied" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg> Copy</button>
+      </div>
       <div class="bibtex">
         <pre id="bibtex" translate="no" tabindex="0" aria-labelledby="bibtex-label"><code>@misc{cryptoeprint:2026/2990,
       author = {Julian Loss and Kartik Nayak and Kecheng Shi},
@@ -153,7 +156,6 @@
       year = {2026},
       url = {https://eprint.iacr.org/2026/2990}
 }</code></pre>
-        <button type="button" class="btn btn-sm copy-btn" data-copy-target="bibtex" aria-label="Copy BibTeX"><svg class="icon-default" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-copied" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg> Copy</button>
       </div>
 
       <div class="share-row">
@@ -183,7 +185,7 @@
 </div>
 
       </div>
-    </div>
+    </div></div>
   </section>
 </article>
 

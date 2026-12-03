@@ -110,18 +110,18 @@
   <main class="site-main" id="main-content" tabindex="-1">
     <article>
   <header class="page-head">
-    <div class="container container-narrow" style="margin-left:auto;margin-right:auto">
+    <div class="container"><div class="reading">
       <a href="/preview/pr-165/papers/" class="back-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> All papers</a>
       <p class="paper-id" translate="no">ePrint 2026/2817 <span class="muted">· Foundations</span></p>
       <h1 class="paper-title">From Degree Three to Degree Two: Statistical Randomized Encodings for All Functions</h1>
       <p class="paper-authors">Emmanuela Orsini, <a href="/preview/pr-165/people/arpita-patra/">Arpita Patra</a></p>
       <ul class="paper-affils" aria-label="Affiliations of CRIYPT-listed authors"><li>Arpita Patra — Indian Institute of Science Bangalore (IISc)</li>
       </ul><p class="muted mono" style="font-size:0.875rem;margin:0">Posted <time datetime="2026-11-07">November 07, 2026</time></p>
-    </div>
+    </div></div>
   </header>
 
   <section class="page-content-section">
-    <div class="container container-narrow" style="margin-left:auto;margin-right:auto">
+    <div class="container"><div class="reading">
 
       <div class="paper-actions">
         <button type="button" class="btn btn-primary" id="pdf-open" aria-expanded="false" aria-controls="pdf-viewer" data-pdf-src="https://opencryptology.org/2026/2817.pdf">
@@ -143,12 +143,15 @@
       </div>
       <p class="license-note">PDF served by <a href="https://opencryptology.org/2026/2817" target="_blank" rel="noopener">Open Cryptology</a>, an unofficial mirror of the IACR ePrint Archive. ePrint is the canonical source. Licence: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
       <h2 class="eyebrow" style="margin-top:2.5rem">Abstract</h2>
-      <p class="abstract">A randomized encoding represents a function by a simpler randomized map whose output allows recovery of the function value while revealing essentially no further information about the input. Perfectly correct and perfectly private encodings of degree three over $\F_2$ are known for every Boolean function, but degree two cannot provide these guarantees for all functions (Ishai and Kushilevitz, FOCS 2000 and ICALP 2002). Whether degree two suffices when small statistical errors are allowed in both correctness and privacy has remained open.
+      <p class="abstract">A randomized encoding represents a function by a simpler randomized map whose output allows recovery of the function value while revealing essentially no further information about the input. Perfectly correct and perfectly private encodings of degree three over F_2 are known for every Boolean function, but degree two cannot provide these guarantees for all functions (Ishai and Kushilevitz, FOCS 2000 and ICALP 2002). Whether degree two suffices when small statistical errors are allowed in both correctness and privacy has remained open.
 
-We construct quadratic randomized encodings of every Boolean function with exponentially small correctness and statistical privacy errors. The degree bound holds jointly in the input bits and independent uniform random bits, and the construction, encoder, decoder and simulator have complexity polynomial in the total size of mod-2 branching programs computing the function&#39;s output bits and in the security parameter. Our encodings also achieve decomposability and output locality three, meaning that each encoded bit depends on at most three input and random bits. These results resolve the degree-two and locality-three questions for statistical randomized encodings (Ishai, 2013). As an application, we obtain one-way functions of optimal output locality three from one-way functions in polynomial-time uniform $\mathrm{NC}^1$, improving the previous locality-four result under the same assumption (Applebaum, Ishai and Kushilevitz, FOCS 2004).
+We construct quadratic randomized encodings of every Boolean function with exponentially small correctness and statistical privacy errors. The degree bound holds jointly in the input bits and independent uniform random bits, and the construction, encoder, decoder and simulator have complexity polynomial in the total size of mod-2 branching programs computing the function&#39;s output bits and in the security parameter. Our encodings also achieve decomposability and output locality three, meaning that each encoded bit depends on at most three input and random bits. These results resolve the degree-two and locality-three questions for statistical randomized encodings (Ishai, 2013). As an application, we obtain one-way functions of optimal output locality three from one-way functions in polynomial-time uniform NC^1, improving the previous locality-four result under the same assumption (Applebaum, Ishai and Kushilevitz, FOCS 2004).
 
-We also obtain quadratic multiparty randomized encodings with negligible correctness and statistical privacy errors against semi-honest corruption of any coalition of parties. Previous general constructions for $k\ge4$ parties provided perfect correctness and privacy against at most $\lfloor 2k/3\rfloor$ corruptions (Applebaum, Ishai, Karni and Patra, CRYPTO 2022). Through known reductions, our encodings yield non-interactive reductions of every functionality to a fixed three-party functionality and three-round protocols in the two-round OT-hybrid model, with negligible correctness and statistical privacy errors against every coalition. They also yield non-interactive client--server protocols for every function whenever a majority of the servers is honest, even when corrupted servers collude with any set of clients. This server threshold is optimal in this model when privacy is required against arbitrary client coalitions.</p>
-      <h2 class="eyebrow" style="margin-top:2.5rem" id="bibtex-label">BibTeX</h2>
+We also obtain quadratic multiparty randomized encodings with negligible correctness and statistical privacy errors against semi-honest corruption of any coalition of parties. Previous general constructions for k≥4 parties provided perfect correctness and privacy against at most lfloor 2k/3rfloor corruptions (Applebaum, Ishai, Karni and Patra, CRYPTO 2022). Through known reductions, our encodings yield non-interactive reductions of every functionality to a fixed three-party functionality and three-round protocols in the two-round OT-hybrid model, with negligible correctness and statistical privacy errors against every coalition. They also yield non-interactive client--server protocols for every function whenever a majority of the servers is honest, even when corrupted servers collude with any set of clients. This server threshold is optimal in this model when privacy is required against arbitrary client coalitions.</p>
+      <div class="bibtex-head">
+        <h2 class="eyebrow" id="bibtex-label">BibTeX</h2>
+        <button type="button" class="btn btn-sm copy-btn" data-copy-target="bibtex" aria-label="Copy BibTeX"><svg class="icon-default" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-copied" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg> Copy</button>
+      </div>
       <div class="bibtex">
         <pre id="bibtex" translate="no" tabindex="0" aria-labelledby="bibtex-label"><code>@misc{cryptoeprint:2026/2817,
       author = {Emmanuela Orsini and Arpita Patra},
@@ -157,7 +160,6 @@ We also obtain quadratic multiparty randomized encodings with negligible correct
       year = {2026},
       url = {https://eprint.iacr.org/2026/2817}
 }</code></pre>
-        <button type="button" class="btn btn-sm copy-btn" data-copy-target="bibtex" aria-label="Copy BibTeX"><svg class="icon-default" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-copied" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg> Copy</button>
       </div>
 
       <div class="share-row">
@@ -187,7 +189,7 @@ We also obtain quadratic multiparty randomized encodings with negligible correct
 </div>
 
       </div>
-    </div>
+    </div></div>
   </section>
 </article>
 

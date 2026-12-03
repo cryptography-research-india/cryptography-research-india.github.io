@@ -110,18 +110,18 @@
   <main class="site-main" id="main-content" tabindex="-1">
     <article>
   <header class="page-head">
-    <div class="container container-narrow" style="margin-left:auto;margin-right:auto">
+    <div class="container"><div class="reading">
       <a href="/preview/pr-165/papers/" class="back-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> All papers</a>
       <p class="paper-id" translate="no">ePrint 2026/2323 <span class="muted">· Public-key cryptography</span></p>
       <h1 class="paper-title">ATLAS: A Compact Module-LWR Signature Scheme</h1>
       <p class="paper-authors">Karthick Srivatsan, Debranjan Pal, Anindya Ganguly, Suparna Kundu, Abhinava De, Puja Mondal, Harry Hart, Quinten Norga, Prajna Mahadev, Supriya Adhikary, Debayan Das, Chaoyun Li, <a href="/preview/pr-165/people/angshuman-karmakar/">Angshuman Karmakar</a></p>
       <ul class="paper-affils" aria-label="Affiliations of CRIYPT-listed authors"><li>Angshuman Karmakar — Indian Institute of Technology Kanpur (IIT Kanpur)</li>
       </ul><p class="muted mono" style="font-size:0.875rem;margin:0">Posted <time datetime="2026-10-03">October 03, 2026</time></p>
-    </div>
+    </div></div>
   </header>
 
   <section class="page-content-section">
-    <div class="container container-narrow" style="margin-left:auto;margin-right:auto">
+    <div class="container"><div class="reading">
 
       <div class="paper-actions">
         <button type="button" class="btn btn-primary" id="pdf-open" aria-expanded="false" aria-controls="pdf-viewer" data-pdf-src="https://opencryptology.org/2026/2323.pdf">
@@ -143,10 +143,13 @@
       </div>
       <p class="license-note">PDF served by <a href="https://opencryptology.org/2026/2323" target="_blank" rel="noopener">Open Cryptology</a>, an unofficial mirror of the IACR ePrint Archive. ePrint is the canonical source. Licence: <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>.</p>
       <h2 class="eyebrow" style="margin-top:2.5rem">Abstract</h2>
-      <p class="abstract">We present $\mathsf{ATLAS}$, a lattice-based digital signature scheme built on the Fiat--Shamir with aborts paradigm, with security based on the hardness of the Module Learning with Rounding ($\mathsf{MLWR}$) problem. Unlike $\mathsf{Dilithium}$&#39;s $\mathbf{t} = \mathbf{As}_1 + \mathbf{s}_2$ construction or $\mathsf{HAETAE}$&#39;s bimodal, hyperball-uniform instantiation, $\mathsf{ATLAS}$ derives its public key via deterministic rounding, $\mathbf{t} = \lfloor \tfrac{p}{q}\mathbf{As}_1 \rceil$, eliminating the error term $\mathbf{s}_2$ and the explicit noise sampling it requires. This reduces key-generation cost and secret-key storage, and removes a component that both $\mathsf{Dilithium}$ and $\mathsf{HAETAE}$ would otherwise need to support, while keeping $\mathsf{ATLAS}$ structurally close to $\mathsf{Dilithium}$ to inherit its well-studied design and cryptanalytic track record.
+      <p class="abstract">We present ATLAS, a lattice-based digital signature scheme built on the Fiat--Shamir with aborts paradigm, with security based on the hardness of the Module Learning with Rounding (MLWR) problem. Unlike Dilithium&#39;s t = As_1 + s_2 construction or HAETAE&#39;s bimodal, hyperball-uniform instantiation, ATLAS derives its public key via deterministic rounding, t = lfloor tfracpqAs_1 rceil, eliminating the error term s_2 and the explicit noise sampling it requires. This reduces key-generation cost and secret-key storage, and removes a component that both Dilithium and HAETAE would otherwise need to support, while keeping ATLAS structurally close to Dilithium to inherit its well-studied design and cryptanalytic track record.
 
-$\mathsf{ATLAS}$ targets three classical security levels, 128, 256, and 512 bits, using the smallest feasible ring degree $n$ and challenge weight $\kappa$ for each, with module dimensions $(k,l)$ tuned per level. To our knowledge, this includes the first \mlwr-based signature parameter set at the 512-bit level. $\mathsf{ATLAS}$ further adopts power-of-two moduli (e.g., $q=2^{23}$, $p=2^{18}$), replacing modular reduction with bitwise operations and removing rejection sampling from key parts of the scheme. Since such moduli preclude conventional NTT-based multiplication, we design a hierarchical Toom-Cook/Karatsuba decomposition with degree-8 schoolbook multiplication as its base case, accelerated via AVX2 vectorization and strided memory access. Finally, $\mathsf{ATLAS}$ supports both $\mathsf{SHAKE}$ and $\mathsf{KDF-SM3}$ as interchangeable symmetric back-ends, and we quantify the overhead of the $\mathsf{SM3}$-based instantiation relative to $\mathsf{SHAKE}$.</p>
-      <h2 class="eyebrow" style="margin-top:2.5rem" id="bibtex-label">BibTeX</h2>
+ATLAS targets three classical security levels, 128, 256, and 512 bits, using the smallest feasible ring degree n and challenge weight kappa for each, with module dimensions (k,l) tuned per level. To our knowledge, this includes the first mlwr-based signature parameter set at the 512-bit level. ATLAS further adopts power-of-two moduli (e.g., q=223, p=218), replacing modular reduction with bitwise operations and removing rejection sampling from key parts of the scheme. Since such moduli preclude conventional NTT-based multiplication, we design a hierarchical Toom-Cook/Karatsuba decomposition with degree-8 schoolbook multiplication as its base case, accelerated via AVX2 vectorization and strided memory access. Finally, ATLAS supports both SHAKE and KDF-SM3 as interchangeable symmetric back-ends, and we quantify the overhead of the SM3-based instantiation relative to SHAKE.</p>
+      <div class="bibtex-head">
+        <h2 class="eyebrow" id="bibtex-label">BibTeX</h2>
+        <button type="button" class="btn btn-sm copy-btn" data-copy-target="bibtex" aria-label="Copy BibTeX"><svg class="icon-default" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-copied" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg> Copy</button>
+      </div>
       <div class="bibtex">
         <pre id="bibtex" translate="no" tabindex="0" aria-labelledby="bibtex-label"><code>@misc{cryptoeprint:2026/2323,
       author = {Karthick Srivatsan and Debranjan Pal and Anindya Ganguly and Suparna Kundu and Abhinava De and Puja Mondal and Harry Hart and Quinten Norga and Prajna Mahadev and Supriya Adhikary and Debayan Das and Chaoyun Li and Angshuman Karmakar},
@@ -155,7 +158,6 @@ $\mathsf{ATLAS}$ targets three classical security levels, 128, 256, and 512 bits
       year = {2026},
       url = {https://eprint.iacr.org/2026/2323}
 }</code></pre>
-        <button type="button" class="btn btn-sm copy-btn" data-copy-target="bibtex" aria-label="Copy BibTeX"><svg class="icon-default" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-copied" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg> Copy</button>
       </div>
 
       <div class="share-row">
@@ -185,7 +187,7 @@ $\mathsf{ATLAS}$ targets three classical security levels, 128, 256, and 512 bits
 </div>
 
       </div>
-    </div>
+    </div></div>
   </section>
 </article>
 

@@ -110,18 +110,18 @@
   <main class="site-main" id="main-content" tabindex="-1">
     <article>
   <header class="page-head">
-    <div class="container container-narrow" style="margin-left:auto;margin-right:auto">
+    <div class="container"><div class="reading">
       <a href="/preview/pr-165/papers/" class="back-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> All papers</a>
       <p class="paper-id" translate="no">ePrint 2026/2219 <span class="muted">· Cryptographic protocols</span></p>
       <h1 class="paper-title">Incrementally Verifiable Computation without Extraction</h1>
       <p class="paper-authors"><a href="/preview/pr-165/people/abhishek-jain/">Abhishek Jain</a>, Surya Mathialagan, Brent Waters</p>
       <ul class="paper-affils" aria-label="Affiliations of CRIYPT-listed authors"><li>Abhishek Jain — Johns Hopkins University (JHU)</li>
       </ul><p class="muted mono" style="font-size:0.875rem;margin:0">Posted <time datetime="2026-09-25">September 25, 2026</time></p>
-    </div>
+    </div></div>
   </header>
 
   <section class="page-content-section">
-    <div class="container container-narrow" style="margin-left:auto;margin-right:auto">
+    <div class="container"><div class="reading">
 
       <div class="paper-actions">
         <button type="button" class="btn btn-primary" id="pdf-open" aria-expanded="false" aria-controls="pdf-viewer" data-pdf-src="https://opencryptology.org/2026/2219.pdf">
@@ -143,14 +143,17 @@
       </div>
       <p class="license-note">PDF served by <a href="https://opencryptology.org/2026/2219" target="_blank" rel="noopener">Open Cryptology</a>, an unofficial mirror of the IACR ePrint Archive. ePrint is the canonical source. Licence: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
       <h2 class="eyebrow" style="margin-top:2.5rem">Abstract</h2>
-      <p class="abstract">Incrementally verifiable computation (IVC) [Valiant, TCC &#39;08] allows one to iteratively prove that a configuration $x_0$ reaches a configuration $x_T$ via $T$ repeated applications of a (possibly non-deterministic) machine $\mathcal{M}$. An IVC scheme is fully succinct if the proof size is independent of both $T$ and the size of the intermediate configurations.
+      <p class="abstract">Incrementally verifiable computation (IVC) [Valiant, TCC &#39;08] allows one to iteratively prove that a configuration x_0 reaches a configuration x_T via T repeated applications of a (possibly non-deterministic) machine M. An IVC scheme is fully succinct if the proof size is independent of both T and the size of the intermediate configurations.
 
-In this work, we develop a new indistinguishability obfuscation ($i\mathcal{O}$)-based approach to IVC that avoids the extraction-based security analyses central to prior constructions. Assuming subexponential hardness of $i\mathcal{O}$ and one-way functions, we construct an adaptively sound fully succinct IVC scheme for deterministic computations. This yields the first IVC for deterministic computations that does not rely on algebraic assumptions.
+In this work, we develop a new indistinguishability obfuscation (iO)-based approach to IVC that avoids the extraction-based security analyses central to prior constructions. Assuming subexponential hardness of iO and one-way functions, we construct an adaptively sound fully succinct IVC scheme for deterministic computations. This yields the first IVC for deterministic computations that does not rely on algebraic assumptions.
 
-Under the same assumptions, we further obtain a fully succinct two-hop IVC scheme for $\mathsf{NP}$ with non-adaptive soundness, allowing one to prove that $x_0$ reaches $x_2$ via an intermediate configuration $x_1$. This is the first IVC scheme for $\mathsf{NP}$ achieving full succinctness.
+Under the same assumptions, we further obtain a fully succinct two-hop IVC scheme for NP with non-adaptive soundness, allowing one to prove that x_0 reaches x_2 via an intermediate configuration x_1. This is the first IVC scheme for NP achieving full succinctness.
 
-Our constructions are based on a new connection between IVC and secret sharing for $s$-$t$ connectivity in graphs.</p>
-      <h2 class="eyebrow" style="margin-top:2.5rem" id="bibtex-label">BibTeX</h2>
+Our constructions are based on a new connection between IVC and secret sharing for s-t connectivity in graphs.</p>
+      <div class="bibtex-head">
+        <h2 class="eyebrow" id="bibtex-label">BibTeX</h2>
+        <button type="button" class="btn btn-sm copy-btn" data-copy-target="bibtex" aria-label="Copy BibTeX"><svg class="icon-default" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-copied" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg> Copy</button>
+      </div>
       <div class="bibtex">
         <pre id="bibtex" translate="no" tabindex="0" aria-labelledby="bibtex-label"><code>@misc{cryptoeprint:2026/2219,
       author = {Abhishek Jain and Surya Mathialagan and Brent Waters},
@@ -159,7 +162,6 @@ Our constructions are based on a new connection between IVC and secret sharing f
       year = {2026},
       url = {https://eprint.iacr.org/2026/2219}
 }</code></pre>
-        <button type="button" class="btn btn-sm copy-btn" data-copy-target="bibtex" aria-label="Copy BibTeX"><svg class="icon-default" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-copied" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg> Copy</button>
       </div>
 
       <div class="share-row">
@@ -189,7 +191,7 @@ Our constructions are based on a new connection between IVC and secret sharing f
 </div>
 
       </div>
-    </div>
+    </div></div>
   </section>
 </article>
 

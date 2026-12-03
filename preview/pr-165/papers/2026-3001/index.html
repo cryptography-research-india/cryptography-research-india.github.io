@@ -110,18 +110,18 @@
   <main class="site-main" id="main-content" tabindex="-1">
     <article>
   <header class="page-head">
-    <div class="container container-narrow" style="margin-left:auto;margin-right:auto">
+    <div class="container"><div class="reading">
       <a href="/preview/pr-165/papers/" class="back-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> All papers</a>
       <p class="paper-id" translate="no">ePrint 2026/3001 <span class="muted">· Public-key cryptography</span></p>
       <h1 class="paper-title">Representation-Aware Kleptographic Attacks on Post-Quantum Cryptography</h1>
       <p class="paper-authors">Sayan Das, Suraj Mandal, Thales B. Paiva, Prasanna Ravi, <a href="/preview/pr-165/people/debapriya-basu-roy/">Debapriya Basu Roy</a>, Anupam Chattopadhyay, Shivam Bhasin</p>
       <ul class="paper-affils" aria-label="Affiliations of CRIYPT-listed authors"><li>Debapriya Basu Roy — Indian Institute of Technology Kanpur (IIT Kanpur)</li>
       </ul><p class="muted mono" style="font-size:0.875rem;margin:0">Posted <time datetime="2026-11-23">November 23, 2026</time></p>
-    </div>
+    </div></div>
   </header>
 
   <section class="page-content-section">
-    <div class="container container-narrow" style="margin-left:auto;margin-right:auto">
+    <div class="container"><div class="reading">
 
       <div class="paper-actions">
         <button type="button" class="btn btn-primary" id="pdf-open" aria-expanded="false" aria-controls="pdf-viewer" data-pdf-src="https://opencryptology.org/2026/3001.pdf">
@@ -148,7 +148,10 @@
 We further present the first kleptographic key-generation backdoor targeting HQC. Our construction instantiates the model in the expanded-key setting by building a BIKE-form in-band carrier that exploits structural similarities between HQC public-key formation and BIKE decoding instances. A subverter holding the BIKE decoding trapdoor can recover the randomness used to derive the victim&#39;s HQC secret state. We implement a dimension-aligned proof of concept and evaluate functional correctness, runtime overhead, and coarse black-box statistical tests. We further provide a conditional indistinguishability proof for subverted keys.
 
 Moreover, we contrast this behaviour with ML-DSA, where recomputability from public seeds and secret-key material constrains analogous perturbation-style subversions. We also analyze a generic seed-level SETUP pattern as a remaining attack surface, showing that seed compression blocks certain expanded-component carriers but does not by itself eliminate seed-generation subversion. Overall, our results support the view that public-key representation should be treated as part of the kleptographic assurance boundary for PQC implementations.</p>
-      <h2 class="eyebrow" style="margin-top:2.5rem" id="bibtex-label">BibTeX</h2>
+      <div class="bibtex-head">
+        <h2 class="eyebrow" id="bibtex-label">BibTeX</h2>
+        <button type="button" class="btn btn-sm copy-btn" data-copy-target="bibtex" aria-label="Copy BibTeX"><svg class="icon-default" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-copied" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg> Copy</button>
+      </div>
       <div class="bibtex">
         <pre id="bibtex" translate="no" tabindex="0" aria-labelledby="bibtex-label"><code>@misc{cryptoeprint:2026/3001,
       author = {Sayan Das and Suraj Mandal and Thales B. Paiva and Prasanna Ravi and Debapriya Basu Roy and Anupam Chattopadhyay and Shivam Bhasin},
@@ -157,7 +160,6 @@ Moreover, we contrast this behaviour with ML-DSA, where recomputability from pub
       year = {2026},
       url = {https://eprint.iacr.org/2026/3001}
 }</code></pre>
-        <button type="button" class="btn btn-sm copy-btn" data-copy-target="bibtex" aria-label="Copy BibTeX"><svg class="icon-default" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-copied" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg> Copy</button>
       </div>
 
       <div class="share-row">
@@ -187,7 +189,7 @@ Moreover, we contrast this behaviour with ML-DSA, where recomputability from pub
 </div>
 
       </div>
-    </div>
+    </div></div>
   </section>
 </article>
 

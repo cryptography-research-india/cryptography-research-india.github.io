@@ -110,18 +110,18 @@
   <main class="site-main" id="main-content" tabindex="-1">
     <article>
   <header class="page-head">
-    <div class="container container-narrow" style="margin-left:auto;margin-right:auto">
+    <div class="container"><div class="reading">
       <a href="/preview/pr-165/papers/" class="back-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> All papers</a>
       <p class="paper-id" translate="no">ePrint 2026/1736 <span class="muted">· Foundations</span></p>
       <h1 class="paper-title">Copy-Protection with Correlated Challenges: Point Functions and More via Decisional Coset Monogamy</h1>
       <p class="paper-authors">Amit Behera, Alper Çakan, <a href="/preview/pr-165/people/vipul-goyal/">Vipul Goyal</a></p>
       <ul class="paper-affils" aria-label="Affiliations of CRIYPT-listed authors"><li>Vipul Goyal — NTT Research</li>
       </ul><p class="muted mono" style="font-size:0.875rem;margin:0">Posted <time datetime="2026-08-19">August 19, 2026</time></p>
-    </div>
+    </div></div>
   </header>
 
   <section class="page-content-section">
-    <div class="container container-narrow" style="margin-left:auto;margin-right:auto">
+    <div class="container"><div class="reading">
 
       <div class="paper-actions">
         <button type="button" class="btn btn-primary" id="pdf-open" aria-expanded="false" aria-controls="pdf-viewer" data-pdf-src="https://opencryptology.org/2026/1736.pdf">
@@ -150,21 +150,15 @@ In this work, first we make progress on the definitional foundations of these pr
 -- Copy-protecting decryption keys (Single-decryptor encryption).}
 We define a new natural security notion for single-decryptor encryption (SDE) called {correlated challenge security}, and show that implies all previous security definitions for SDE, including identical-challenge security. Then, we prove that, assuming indistinguishability obfuscation (iO) and one-way functions, the SDE construction of Kitagawa and Yamakawa (TCC&#39;25) satisfies correlated challenge security. We also provide an almost complete characterization of the relationship among previous SDE security notions.
 
---Copy-Protecting General Functionalities with Correlated Challenges.
-We define correlated challenge unclonable puncturable obfuscation (UPO), allowing
-arbitrary correlations among challenge points and puncturing bits, plus auxiliary information before and after splitting. Security requires only
-conditionally uniform bits and $\lambda^c$ average conditional min-entropy in
-each point separately, for any constant $c&gt;0$; thus, in particular the challenge points may be
-identical. Assuming polynomially secure post-quantum iO and quantum-hard LWE,
-we construct correlated UPO for arbitrary polynomial-size keyed circuits with
-input length at least $\lambda^c$, answering the open question of Ananth, Behera, Huang, Kitagawa, Yamakawa (EUROCRYPT&#39;26) and Çakan-Goyal (EUROCRYPT&#39;26).
+--Copy-Protecting General Functionalities with Correlated Challenges. We define correlated challenge unclonable puncturable obfuscation (UPO), allowing arbitrary correlations among challenge points and puncturing bits, plus auxiliary information before and after splitting. Security requires only conditionally uniform bits and λ^c average conditional min-entropy in each point separately, for any constant c&gt;0; thus, in particular the challenge points may be identical. Assuming polynomially secure post-quantum iO and quantum-hard LWE, we construct correlated UPO for arbitrary polynomial-size keyed circuits with input length at least λ^c, answering the open question of Ananth, Behera, Huang, Kitagawa, Yamakawa (EUROCRYPT&#39;26) and Çakan-Goyal (EUROCRYPT&#39;26).
 
---Applications
-Our results yield the first plain-model copy protection for point functions,
-$k$-point functions, and compute-and-compare programs under natural security definitions, and identical-challenge copy protection for general puncturable functionalities.
+--Applications Our results yield the first plain-model copy protection for point functions, k-point functions, and compute-and-compare programs under natural security definitions, and identical-challenge copy protection for general puncturable functionalities.
 
 The technical core of our results is a new decisional monogamy theorem for coset states, which both simplifies the proofs and generalizes the results of existing copy-protection constructions, which may be of independent interest.</p>
-      <h2 class="eyebrow" style="margin-top:2.5rem" id="bibtex-label">BibTeX</h2>
+      <div class="bibtex-head">
+        <h2 class="eyebrow" id="bibtex-label">BibTeX</h2>
+        <button type="button" class="btn btn-sm copy-btn" data-copy-target="bibtex" aria-label="Copy BibTeX"><svg class="icon-default" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-copied" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg> Copy</button>
+      </div>
       <div class="bibtex">
         <pre id="bibtex" translate="no" tabindex="0" aria-labelledby="bibtex-label"><code>@misc{cryptoeprint:2026/1736,
       author = {Amit Behera and Alper Çakan and Vipul Goyal},
@@ -173,7 +167,6 @@ The technical core of our results is a new decisional monogamy theorem for coset
       year = {2026},
       url = {https://eprint.iacr.org/2026/1736}
 }</code></pre>
-        <button type="button" class="btn btn-sm copy-btn" data-copy-target="bibtex" aria-label="Copy BibTeX"><svg class="icon-default" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-copied" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg> Copy</button>
       </div>
 
       <div class="share-row">
@@ -203,7 +196,7 @@ The technical core of our results is a new decisional monogamy theorem for coset
 </div>
 
       </div>
-    </div>
+    </div></div>
   </section>
 </article>
 

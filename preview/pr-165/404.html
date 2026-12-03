@@ -108,22 +108,19 @@
 </header>
 
   <main class="site-main" id="main-content" tabindex="-1">
-    <section class="section" style="min-height:70vh;display:flex;align-items:center;">
-  <div class="container" style="text-align:center;">
-    <div style="font-family:var(--font-mono);font-size:5rem;font-weight:700;color:var(--green);line-height:1;margin-bottom:1rem;opacity:0.7;">404</div>
-    <h1 style="font-size:1.8rem;margin-bottom:0.75rem;">Page Not Found</h1>
-    <p style="color:var(--text-muted);max-width:400px;margin:0 auto 2rem;">
-      The page you were looking for does not exist. Your bits may have taken a wrong turn somewhere.
-    </p>
-    <div style="font-family:var(--font-mono);font-size:0.8rem;color:var(--text-dim);margin-bottom:2rem;">
-      ERROR: 0x404 — Hash mismatch. Signature invalid.
-    </div>
-    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+    <header class="page-head" style="border:0;min-height:60vh">
+  <div class="container">
+    <p class="notfound-code" translate="no">404</p>
+    <h1>Page not found</h1>
+    <p class="lede">The page you were looking for doesn't exist. Your bits may have taken a wrong turn somewhere.</p>
+    <p class="hex" style="margin:1rem 0 2rem" translate="no">ERROR: 0x404 — Hash mismatch. Signature invalid.</p>
+    <div class="btn-row">
       <a href="/preview/pr-165/" class="btn btn-primary">Go Home</a>
-      <a href="/preview/pr-165/people/" class="btn btn-ghost">View Researchers</a>
+      <a href="/preview/pr-165/people/" class="btn">View Researchers</a>
+      <a href="/preview/pr-165/search/" class="btn">Search the Site</a>
     </div>
   </div>
-</section>
+</header>
 
   </main>
   <footer class="site-footer">

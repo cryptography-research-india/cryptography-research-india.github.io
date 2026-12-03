@@ -110,18 +110,18 @@
   <main class="site-main" id="main-content" tabindex="-1">
     <article>
   <header class="page-head">
-    <div class="container container-narrow" style="margin-left:auto;margin-right:auto">
+    <div class="container"><div class="reading">
       <a href="/preview/pr-165/papers/" class="back-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> All papers</a>
       <p class="paper-id" translate="no">ePrint 2026/2393 <span class="muted">· Cryptographic protocols</span></p>
       <h1 class="paper-title">Round Optimal MPC With Provable Cheater Identification</h1>
       <p class="paper-authors"><a href="/preview/pr-165/people/yashvanth-kondi/">Yashvanth Kondi</a>, <a href="/preview/pr-165/people/divya-ravi/">Divya Ravi</a>, Jure Sternad, Sophia Yakoubov</p>
       <ul class="paper-affils" aria-label="Affiliations of CRIYPT-listed authors"><li>Yashvanth Kondi — Silence Laboratories</li><li>Divya Ravi — University of Amsterdam, Netherlands</li>
       </ul><p class="muted mono" style="font-size:0.875rem;margin:0">Posted <time datetime="2026-10-07">October 07, 2026</time></p>
-    </div>
+    </div></div>
   </header>
 
   <section class="page-content-section">
-    <div class="container container-narrow" style="margin-left:auto;margin-right:auto">
+    <div class="container"><div class="reading">
 
       <div class="paper-actions">
         <button type="button" class="btn btn-primary" id="pdf-open" aria-expanded="false" aria-controls="pdf-viewer" data-pdf-src="https://opencryptology.org/2026/2393.pdf">
@@ -147,8 +147,11 @@
 
 Secure computation with IA classically requires broadcast. Kondi and Ravi demonstrated that secure computation with PISA, on the other hand, can be built over point-to-point channels alone.
 
-While PISA is feasible exactly when guaranteed output delivery is, i.e. for $t &lt; n / 2$, the best known construction over point-to-point channels requires six rounds. We settle the round complexity of PISA for all but a narrow band of thresholds. We prove that two rounds are impossible for $t \geq n /3$, even with arbitrary setup and computational assumptions; we give a three-round protocol for any $t &lt; n/2$, which is therefore round-optimal for $n / 3 \leq t &lt; n/2$; and we give a two-round protocol for $t &lt; n/4$. The two-round protocol introduces a new primitive called one-or-nothing secret sharing with omissions.</p>
-      <h2 class="eyebrow" style="margin-top:2.5rem" id="bibtex-label">BibTeX</h2>
+While PISA is feasible exactly when guaranteed output delivery is, i.e. for t &lt; n / 2, the best known construction over point-to-point channels requires six rounds. We settle the round complexity of PISA for all but a narrow band of thresholds. We prove that two rounds are impossible for t ≥ n /3, even with arbitrary setup and computational assumptions; we give a three-round protocol for any t &lt; n/2, which is therefore round-optimal for n / 3 ≤ t &lt; n/2; and we give a two-round protocol for t &lt; n/4. The two-round protocol introduces a new primitive called one-or-nothing secret sharing with omissions.</p>
+      <div class="bibtex-head">
+        <h2 class="eyebrow" id="bibtex-label">BibTeX</h2>
+        <button type="button" class="btn btn-sm copy-btn" data-copy-target="bibtex" aria-label="Copy BibTeX"><svg class="icon-default" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-copied" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg> Copy</button>
+      </div>
       <div class="bibtex">
         <pre id="bibtex" translate="no" tabindex="0" aria-labelledby="bibtex-label"><code>@misc{cryptoeprint:2026/2393,
       author = {Yashvanth Kondi and Divya Ravi and Jure Sternad and Sophia Yakoubov},
@@ -157,7 +160,6 @@ While PISA is feasible exactly when guaranteed output delivery is, i.e. for $t &
       year = {2026},
       url = {https://eprint.iacr.org/2026/2393}
 }</code></pre>
-        <button type="button" class="btn btn-sm copy-btn" data-copy-target="bibtex" aria-label="Copy BibTeX"><svg class="icon-default" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-copied" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg> Copy</button>
       </div>
 
       <div class="share-row">
@@ -187,7 +189,7 @@ While PISA is feasible exactly when guaranteed output delivery is, i.e. for $t &
 </div>
 
       </div>
-    </div>
+    </div></div>
   </section>
 </article>
 
