@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
   <!-- Prevent theme flash: apply saved theme before first paint -->
-<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('criypt-theme')||'dark')}catch(e){}</script>
+<script>(function(d){d.className+=' js';try{d.setAttribute('data-theme',localStorage.getItem('criypt-theme')||'dark')}catch(e){d.setAttribute('data-theme','dark')}})(document.documentElement)</script>
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
 <title>Resources | Cryptography Researchers of India</title>
+
 <meta name="description" content="Connecting cryptography researchers across India">
 
 
@@ -29,10 +30,10 @@
 <meta property="og:description" content="Connecting cryptography researchers across India">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cryptography-research-india.github.io/resources/">
-<meta property="og:image" content="https://cryptography-research-india.github.io/assets/images/bio-photo-new.png">
+<meta property="og:image" content="https://cryptography-research-india.github.io/assets/images/brand/og-image.png">
 
-<meta property="og:image:width" content="1254">
-<meta property="og:image:height" content="1254">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
 
 <meta property="og:site_name" content="Cryptography Researchers of India">
@@ -40,97 +41,79 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Resources">
 <meta name="twitter:description" content="Connecting cryptography researchers across India">
-<meta name="twitter:image" content="https://cryptography-research-india.github.io/assets/images/bio-photo-new.png">
+<meta name="twitter:image" content="https://cryptography-research-india.github.io/assets/images/brand/og-image.png">
 
 <link rel="canonical" href="https://cryptography-research-india.github.io/resources/">
 <link rel="stylesheet" href="/assets/css/main.css">
-<link rel="icon" type="image/png" href="/assets/images/bio-photo-new-transparent.png">
+<link rel="icon" type="image/svg+xml" href="/assets/images/brand/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/images/brand/apple-touch-icon.png">
 <link type="application/atom+xml" rel="alternate" href="https://cryptography-research-india.github.io/feed.xml" title="Cryptography Researchers of India" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0b0e13" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f6f2" media="(prefers-color-scheme: light)">
 
 </head>
 <body>
-  <canvas id="crypto-bg" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.35;" aria-hidden="true"></canvas>
-
-  <div class="site-wrapper">
-    <header class="site-header" id="site-header">
-  <nav class="navbar">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header" id="site-header">
+  <nav class="navbar" aria-label="Primary">
     <div class="container navbar-inner">
-      <a href="/" class="navbar-brand">
-        <img src="/assets/images/bio-photo-new-transparent.png"
-             alt="Cryptography Researchers of India"
-             class="brand-logo logo-dark">
-        <img src="/assets/images/bio-photo-new-transparent-light.png"
-             alt="Cryptography Researchers of India"
-             class="brand-logo logo-light">
+      <a href="/" class="navbar-brand" aria-label="CRIYPT — Cryptography Researchers of India, home">
+        <img src="/assets/images/brand/criypt-mark-dark.svg" alt="" width="40" height="40" class="brand-logo logo-dark">
+        <img src="/assets/images/brand/criypt-mark-light.svg" alt="" width="40" height="40" class="brand-logo logo-light">
+        <span class="brand-word" aria-hidden="true" translate="no">CRIYPT</span>
       </a>
 
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-      </button>
-
       <ul class="nav-links" id="nav-links">
-        <li>
-          <a href="/" class="nav-link">Home</a>
-        </li>
-        <li>
-          <a href="/people/" class="nav-link">People</a>
-        </li>
-        <li>
-          <a href="/labs/" class="nav-link">Labs</a>
-        </li>
-        <li>
-          <a href="/emerging-researchers/" class="nav-link">Emerging Researchers</a>
-        </li>
-        <li>
-          <a href="/posts/" class="nav-link">Posts</a>
-        </li>
-        <li>
-          <a href="/resources/" class="nav-link active">Resources</a>
-        </li>
-        <li>
-          <a href="/positions/" class="nav-link">Positions</a>
-        </li>
-        <li>
-          <a href="/collaborations/" class="nav-link">Collaborations</a>
-        </li>
-        <li>
-          <a href="/about/" class="nav-link">About</a>
-        </li>
+        <li><a href="/people/" class="nav-link">People</a></li>
+        <li><a href="/emerging-researchers/" class="nav-link">Emerging Researchers</a></li>
+        <li><a href="/labs/" class="nav-link">Labs</a></li>
+        <li><a href="/papers/" class="nav-link">Papers</a></li>
+        <li><a href="/posts/" class="nav-link">Posts</a></li>
+        <li><a href="/positions/" class="nav-link">Positions</a></li>
+        <li><a href="/collaborations/" class="nav-link">Collaborations</a></li>
+        <li><a href="/resources/" class="nav-link" aria-current="page">Resources</a></li>
       </ul>
 
       <div class="nav-actions">
-        <a href="https://github.com/cryptography-research-india/cryptography-research-india.github.io"
-           class="github-star-btn" target="_blank" rel="noopener" aria-label="Star this project on GitHub">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <span class="star-btn-label">Star on GitHub</span>
+        <a href="/search/" class="icon-btn" id="search-trigger" aria-label="Search the site (press /)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><kbd class="search-kbd" aria-hidden="true">/</kbd>
         </a>
-
-        <!-- Theme toggle -->
+        <a href="https://github.com/cryptography-research-india/cryptography-research-india.github.io" class="icon-btn star-btn" target="_blank" rel="noopener" aria-label="Star CRIYPT on GitHub (opens in a new tab)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span class="star-btn-label">Star</span>
+        </a>
         <div class="theme-toggle" id="theme-toggle">
-          <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Switch theme" aria-haspopup="true" aria-expanded="false">
-            <span id="theme-toggle-icon">🌙</span>
+          <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Colour theme" aria-expanded="false" aria-controls="theme-menu">
+            <span class="theme-icon" data-theme-icon="dark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+            <span class="theme-icon" data-theme-icon="light" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></span>
+            <span class="theme-icon" data-theme-icon="auto" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
           </button>
-          <div class="theme-menu" id="theme-menu">
-            <button type="button" class="theme-option" data-theme-btn="dark">🌙 <span>Dark</span></button>
-            <button type="button" class="theme-option" data-theme-btn="light">☀️ <span>Light</span></button>
-            <button type="button" class="theme-option" data-theme-btn="auto">💻 <span>Auto (system)</span></button>
+          <div class="theme-menu" id="theme-menu" role="group" aria-label="Colour theme">
+            <button type="button" class="theme-option" data-theme-btn="dark" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> Dark</button>
+            <button type="button" class="theme-option" data-theme-btn="light" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg> Light</button>
+            <button type="button" class="theme-option" data-theme-btn="auto" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> Auto (system)</button>
           </div>
         </div>
+        <a href="/contribute/" class="btn btn-primary btn-sm nav-contribute">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" focusable="false"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span class="nav-contribute-label">Contribute</span><span class="visually-hidden"> — add yourself or submit content</span>
+        </a>
+        <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
       </div>
     </div>
   </nav>
 </header>
 
-    <main class="site-main" id="main-content">
-      <div class="page-hero">
+  <main class="site-main" id="main-content" tabindex="-1">
+    <div class="page-hero">
   <div class="page-hero-overlay"></div>
   <div class="container">
+    <p class="eyebrow">Learning</p>
     <h1 class="page-hero-title">Resources</h1>
     <p class="page-hero-subtitle">Curated learning materials, courses, tools, and community resources for cryptography researchers.</p>
   </div>
@@ -143,18 +126,18 @@
     <div class="topic-pills">
       <span class="filter-label">Explore by topic:</span>
       
-        <a href="/resources/topics/secure-computation/" class="filter-btn topic-pill">🔐 Secure Computation</a>
+        <a href="/resources/topics/secure-computation/" class="filter-btn topic-pill">Secure Computation</a>
       
-        <a href="/resources/topics/fully-homomorphic-encryption/" class="filter-btn topic-pill">🧮 Fully Homomorphic Encryption</a>
+        <a href="/resources/topics/fully-homomorphic-encryption/" class="filter-btn topic-pill">Fully Homomorphic Encryption</a>
       
-        <a href="/resources/topics/zero-knowledge-proofs/" class="filter-btn topic-pill">🎭 Zero-Knowledge Proofs</a>
+        <a href="/resources/topics/zero-knowledge-proofs/" class="filter-btn topic-pill">Zero-Knowledge Proofs</a>
       
     </div>
 
     <div class="resources-grid">
 
       <!-- Textbooks -->
-      <div class="resource-card capped glass" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="resource-card capped panel">
         <div class="resource-card-icon" style="background:rgba(0,255,136,0.1);">
           📚
         </div>
@@ -173,7 +156,7 @@
       </div>
 
       <!-- Online Courses -->
-      <div class="resource-card capped glass" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="resource-card capped panel">
         <div class="resource-card-icon" style="background:rgba(124,58,237,0.15);">
           🎓
         </div>
@@ -189,7 +172,7 @@
       </div>
 
       <!-- Research Groups -->
-      <div class="resource-card capped glass" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="resource-card capped panel">
         <div class="resource-card-icon" style="background:rgba(6,182,212,0.12);">
           🔬
         </div>
@@ -209,7 +192,7 @@
       </div>
 
       <!-- Conference Deadlines -->
-      <div class="resource-card capped glass" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="resource-card capped panel">
         <div class="resource-card-icon" style="background:rgba(245,158,11,0.12);">
           ⏰
         </div>
@@ -223,7 +206,7 @@
       </div>
 
       <!-- Software Libraries -->
-      <div class="resource-card capped glass" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="resource-card capped panel">
         <div class="resource-card-icon" style="background:rgba(0,255,136,0.1);">
           ⚙️
         </div>
@@ -240,7 +223,7 @@
       </div>
 
       <!-- Standards -->
-      <div class="resource-card capped glass" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="resource-card capped panel">
         <div class="resource-card-icon" style="background:rgba(124,58,237,0.15);">
           🏆
         </div>
@@ -255,7 +238,7 @@
       </div>
 
       <!-- Reading Lists -->
-      <div class="resource-card capped glass" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="resource-card capped panel">
         <div class="resource-card-icon" style="background:rgba(6,182,212,0.12);">
           📖
         </div>
@@ -271,7 +254,7 @@
       </div>
 
       <!-- Blogs & News -->
-      <div class="resource-card capped glass" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="resource-card capped panel">
         <div class="resource-card-icon" style="background:rgba(245,158,11,0.12);">
           ✍️
         </div>
@@ -288,7 +271,7 @@
 
     </div>
 
-    <div class="glass" style="margin-top:2.5rem;border-radius:var(--radius-lg);padding:2rem;text-align:center;">
+    <div class="panel" style="margin-top:2.5rem">
       <p style="margin-bottom:1rem;font-size:0.95rem;">Know a resource that should be listed here? Let us know!</p>
       <a href="https://github.com/cryptography-research-india/cryptography-research-india.github.io/issues/new?template=add-resource.yml" target="_blank" rel="noopener" class="btn btn-primary">
         Suggest a Resource
@@ -313,69 +296,65 @@
   </div>
 </div>
 
-    </main>
-    <footer class="site-footer">
-  <div class="footer-glow-top"></div>
-  <div class="container footer-inner">
+  </main>
+  <footer class="site-footer">
+  <div class="container">
     <div class="footer-grid">
-      <div class="footer-brand-col">
-        <a href="/" class="footer-brand">
-          <img src="/assets/images/bio-photo-new-transparent.png"
-               alt="Cryptography Researchers of India"
-               class="brand-logo footer-brand-logo logo-dark">
-          <img src="/assets/images/bio-photo-new-transparent-light.png"
-               alt="Cryptography Researchers of India"
-               class="brand-logo footer-brand-logo logo-light">
+      <div>
+        <a href="/" class="footer-brand" aria-label="CRIYPT home">
+          <img src="/assets/images/brand/criypt-mark-dark.svg" alt="" width="40" height="40" class="brand-logo logo-dark" loading="lazy">
+          <img src="/assets/images/brand/criypt-mark-light.svg" alt="" width="40" height="40" class="brand-logo logo-light" loading="lazy">
+          <span class="brand-word" translate="no">CRIYPT</span>
         </a>
-        <p class="footer-tagline">Connect. Collaborate. Innovate.<br>Bringing India's cryptography community together.</p>
-        <div class="footer-social">
-          <a href="https://github.com/cryptography-research-india" class="social-link" target="_blank" rel="noopener" aria-label="GitHub">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-          </a>
-          <a href="https://www.linkedin.com/groups/12716619/" class="social-link" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          </a>
-          <a href="mailto:cryptography.research.india@gmail.com" class="social-link" aria-label="Email">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.909 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
-          </a>
+        <p class="footer-tagline">Connect. Collaborate. Innovate.<br>Cryptography Researchers of India — a community directory for India's cryptographers, at home and abroad.</p>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Contact</h2>
+        <ul class="footer-list">
+          <li class="footer-email">
+            <a href="mailto:cryptography.research.india@gmail.com">cryptography.research.india<wbr>@gmail.com</a>
+            <button type="button" class="share-btn copy-btn" data-copy="cryptography.research.india@gmail.com" aria-label="Copy email address" style="width:32px;height:32px"><svg class="icon-default" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-copied" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></button>
+          </li>
+          <li><a href="/about/">About CRIYPT</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Community</h2>
+        <ul class="footer-list">
+          <li><a href="/contribute/">Contribute &amp; add yourself</a></li>
+          <li><a href="https://www.linkedin.com/groups/12716619/" target="_blank" rel="noopener">LinkedIn group</a></li>
+          <li><a href="https://github.com/cryptography-research-india" target="_blank" rel="noopener">GitHub organisation</a></li>
+          <li><a href="/feed.xml">Posts RSS feed</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Source</h2>
+        <ul class="footer-list">
+          <li><a href="https://github.com/cryptography-research-india/cryptography-research-india.github.io" target="_blank" rel="noopener">Site source on GitHub</a></li>
+          <li><a href="https://github.com/cryptography-research-india/cryptography-research-india.github.io" target="_blank" rel="noopener">Star on GitHub</a></li>
+          <li><a href="https://github.com/cryptography-research-india/cryptography-research-india.github.io/issues/new/choose" target="_blank" rel="noopener">Report an error</a></li>
+        </ul>
+        <h2 class="footer-heading" style="margin-top:1.5rem" id="footer-theme-label">Theme</h2>
+        <div class="seg theme-seg" role="group" aria-labelledby="footer-theme-label">
+          <button type="button" data-theme-btn="dark" aria-pressed="false">Dark</button>
+          <button type="button" data-theme-btn="light" aria-pressed="false">Light</button>
+          <button type="button" data-theme-btn="auto" aria-pressed="false">Auto</button>
         </div>
-      </div>
-
-      <div class="footer-nav-col">
-        <h4 class="footer-heading">Navigation</h4>
-        <ul class="footer-nav">
-          <li><a href="/">Home</a></li>
-          <li><a href="/people/">People</a></li>
-          <li><a href="/labs/">Labs</a></li>
-          <li><a href="/emerging-researchers/">Emerging Researchers</a></li>
-          <li><a href="/posts/">Posts & News</a></li>
-          <li><a href="/resources/">Resources</a></li>
-          <li><a href="/positions/">Positions</a></li>
-          <li><a href="/collaborations/">Collaborations</a></li>
-          <li><a href="/about/">About</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-nav-col">
-        <h4 class="footer-heading">Community</h4>
-        <ul class="footer-nav">
-          <li><a href="https://github.com/cryptography-research-india" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/groups/12716619/" target="_blank" rel="noopener">LinkedIn Group</a></li>
-          <li><a href="mailto:cryptography.research.india@gmail.com">Contact Us</a></li>
-          <li><a href="/about/#contribute">Contribute</a></li>
-        </ul>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <p class="footer-copy">&copy; 2026 Cryptography Researchers of India. Built with cryptographic precision.</p>
-      <p class="footer-hex">0x435249595054 &middot; Encrypt. Prove. Secure.</p>
+      <p>&copy; 2026 Cryptography Researchers of India. Content <a href="https://github.com/cryptography-research-india/cryptography-research-india.github.io/blob/master/LICENSE-CONTENT" rel="license">CC BY 4.0</a> · code <a href="https://github.com/cryptography-research-india/cryptography-research-india.github.io/blob/master/LICENSE">MIT</a>.</p>
+      <p class="hex" translate="no">0x435249595054 &middot; Encrypt. Prove. Secure.</p>
     </div>
   </div>
 </footer>
+<div class="visually-hidden" aria-live="polite" id="live-region"></div>
 
-  </div>
-  <script src="/assets/js/crypto-bg.js" defer></script>
   <script src="/assets/js/main.js" defer></script>
+  
 </body>
 </html>
