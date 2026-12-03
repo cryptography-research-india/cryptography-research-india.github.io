@@ -568,12 +568,6 @@ a.tag:hover, a.topic-tag:hover {
   width: 40px;
   height: 40px;
   object-fit: contain;
-  border-radius: 50%;
-}
-
-/* The dark logo is a dark disc: give it an edge so it doesn't dissolve into the background. */
-.logo-dark {
-  box-shadow: 0 0 0 1px rgba(233, 237, 242, 0.28), 0 0 0 4px rgba(62, 224, 143, 0.08);
 }
 
 .brand-word {
@@ -1450,10 +1444,10 @@ a.tag:hover, a.topic-tag:hover {
   }
 }
 .band-logo {
-  width: 72px;
-  height: 72px;
+  width: 168px;
+  height: 168px;
   object-fit: contain;
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
 }
 
 .route-list {
