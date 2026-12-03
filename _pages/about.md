@@ -32,19 +32,22 @@ Our community spans the full spectrum of modern cryptography:
 
 ## How to Contribute {#contribute}
 
-We welcome contributions from the community! Here is how you can help:
+CRIYPT lists cryptography researchers of Indian origin or based in India, in academia and industry, at home and abroad. There are **two separate directories**, and each person appears on exactly one of them:
 
-**Add a Researcher**
-If you know a cryptography researcher of Indian origin who is not on our list, please submit a pull request to our [GitHub repository](https://github.com/cryptography-research-india/cryptography-research-india.github.io) or email us.
+- **[People]({{ '/people/' | relative_url }})**: faculty, permanent research staff and industry researchers.
+- **[Emerging Researchers]({{ '/emerging-researchers/' | relative_url }})**: PhD students, pre-docs and postdocs.
 
-**Submit a Position**
-Know of an open position in cryptography? Head over to our [Positions](/positions/) page to see how to submit it.
+<p><a class="btn btn-primary" href="{{ '/contribute/' | relative_url }}">Open the contribution guide</a></p>
 
-**Write a Post**
-Have an announcement, opinion, or tutorial to share with the community? We welcome blog post contributions.
+The [contribution guide]({{ '/contribute/' | relative_url }}) asks for your current role and opens the matching GitHub form, so you land on the right list. It also covers everything else you can contribute:
 
-**Report Issues**
-Found a mistake or a broken link? Open a [GitHub issue](https://github.com/cryptography-research-india/cryptography-research-india.github.io/issues).
+- **Add yourself or a colleague**: choose the role, and the guide picks People or Emerging Researchers.
+- **Moving on from Emerging Researchers**: when you start a faculty, permanent or industry role, add yourself to People and tick “Remove my Emerging Researchers entry”. The same pull request removes your old entry.
+- **Update a profile or lab**: labs come from the Lab field on People profiles, so use “Edit My Profile”.
+- **Post a [position]({{ '/positions/' | relative_url }})**, **propose a [collaboration]({{ '/collaborations/' | relative_url }})**, **write a [post]({{ '/posts/' | relative_url }})** or **suggest a [resource]({{ '/resources/' | relative_url }})**.
+- **Report an error**: wrong data, a broken link or a bug.
+
+Every form submission becomes a pull request that a maintainer reviews. You can also edit the data files and open a [pull request](https://github.com/cryptography-research-india/cryptography-research-india.github.io/pulls) yourself, or email us.
 
 ## Contact
 

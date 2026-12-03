@@ -1,5 +1,5 @@
-name: Add Yourself (Grad Student / PreDoc / Postdoc)
-description: Add yourself to the Emerging Researchers list
+name: "Add to Emerging Researchers (PhD students, pre-docs & postdocs)"
+description: "For PhD students, pre-docs and postdocs. Faculty, permanent and industry researchers: use the People form instead."
 title: "[Emerging Researcher]: "
 labels: ["add-grad-postdoc"]
 body:
@@ -7,6 +7,9 @@ body:
     attributes:
       value: |
         This is a lightweight, separate list for graduate students, pre-docs, and postdocs — kept intentionally compact since it can grow large. A PR will be created automatically for review.
+
+        **This form is for [Emerging Researchers](https://cryptography-research-india.github.io/emerging-researchers/) only.**
+        If you hold a **faculty, permanent research or industry role**, please use the [People form](https://github.com/cryptography-research-india/cryptography-research-india.github.io/issues/new?template=add-researcher.yml) instead. Not sure? Use the [contribution guide](https://cryptography-research-india.github.io/contribute/).
 
   - type: input
     id: name
@@ -28,6 +31,7 @@ body:
     id: position
     attributes:
       label: Position
+      description: "Emerging Researchers covers these three stages only. Faculty, permanent or industry role? Use the People form."
       options:
         - PhD Student
         - PreDoc

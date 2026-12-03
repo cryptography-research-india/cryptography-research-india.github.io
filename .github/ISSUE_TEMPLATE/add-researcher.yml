@@ -1,5 +1,5 @@
-name: Add Researcher
-description: Add yourself or a colleague to the CRIYPT researchers directory
+name: "Add to People (faculty, permanent & industry researchers)"
+description: "For faculty, permanent research staff and industry researchers. PhD students, pre-docs and postdocs: use the Emerging Researchers form instead."
 title: "[Add Researcher]: "
 labels: ["add-researcher"]
 body:
@@ -8,6 +8,9 @@ body:
       value: |
         Thanks for contributing to CRIYPT! Fill in the details below and a PR will be created automatically for review.
 
+        **This form is for [People](https://cryptography-research-india.github.io/people/): faculty, permanent research staff and industry researchers.**
+        If you are a **PhD student, pre-doc or postdoc**, please use the [Emerging Researchers form](https://github.com/cryptography-research-india/cryptography-research-india.github.io/issues/new?template=add-grad-postdoc.yml) instead. Not sure? Use the [contribution guide](https://cryptography-research-india.github.io/contribute/).
+
   - type: input
     id: name
     attributes:
@@ -15,6 +18,26 @@ body:
       placeholder: e.g. Arpita Patra
     validations:
       required: true
+
+  - type: dropdown
+    id: role
+    attributes:
+      label: Current position
+      description: "People lists faculty, permanent and industry researchers only. If you're a PhD student, pre-doc or postdoc, please close this form and use the Emerging Researchers form."
+      options:
+        - Faculty or permanent academic researcher
+        - Industry researcher
+        - Independent researcher
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: graduating
+    attributes:
+      label: Moving from Emerging Researchers
+      description: "Only if you're currently on the Emerging Researchers list and now hold one of the positions above."
+      options:
+        - label: Remove my Emerging Researchers entry (same name as above)
 
   - type: input
     id: designation

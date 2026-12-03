@@ -219,11 +219,46 @@ jobs:
               });
             }
 
+            // "Moving from Emerging Researchers": remove the matching entry from
+            // _data/grad-postdocs.yml in the same PR, so nobody is on both lists
+            // (validate_submissions.rb fails CI if they are).
+            const role = field('Current position');
+            const graduating = checkedOptions('Moving from Emerging Researchers').length > 0;
+            let gradNote = '';
+            if (graduating) {
+              const norm = s => String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+                .replace(/^(dr|prof)\.?\s+/i, '').replace(/\s+/g, ' ').trim().toLowerCase();
+              const { data: gradFile } = await github.rest.repos.getContent({
+                ...context.repo, path: '_data/grad-postdocs.yml', ref: branch,
+              });
+              const gradText = Buffer.from(gradFile.content, 'base64').toString('utf8');
+              const parts = gradText.split(/\n(?=- name:)/);
+              const kept = parts.filter(part => {
+                if (!part.startsWith('- name:')) return true; // header comments
+                const m = part.match(/^- name:\s*(.+)$/m);
+                const entryName = m ? m[1].trim().replace(/^["']|["']$/g, '') : '';
+                return norm(entryName) !== norm(name);
+              });
+              if (kept.length < parts.length) {
+                await github.rest.repos.createOrUpdateFileContents({
+                  ...context.repo,
+                  path: '_data/grad-postdocs.yml',
+                  message: `Move ${name} from Emerging Researchers to People`,
+                  content: Buffer.from(kept.join('\n')).toString('base64'),
+                  sha: gradFile.sha,
+                  branch,
+                });
+                gradNote = `\n\n**Moved from Emerging Researchers:** the matching entry in \`_data/grad-postdocs.yml\` is removed in this PR.`;
+              } else {
+                gradNote = `\n\n⚠️ **Asked to remove an Emerging Researchers entry, but none named "${name}" was found.** Check \`_data/grad-postdocs.yml\` by hand; CI fails if the same person is on both lists.`;
+              }
+            }
+
             // Open PR
             const pr = await github.rest.pulls.create({
               ...context.repo,
               title: `Add researcher: ${name}`,
-              body: `Submitted via [Issue #${issue.number}](${issue.html_url}) by @${issue.user.login}.\n\n**Entry preview:**\n\`\`\`yaml\n${yaml}\`\`\`\n\n### Checklist\n- [ ] Name and affiliation are correct\n- [ ] Research areas are accurate\n- [ ] Tags are appropriate`,
+              body: `Submitted via [Issue #${issue.number}](${issue.html_url}) by @${issue.user.login}.\n\n**Current position (from form):** ${role || 'not given'}${gradNote}\n\n**Entry preview:**\n\`\`\`yaml\n${yaml}\`\`\`\n\n### Checklist\n- [ ] Name and affiliation are correct\n- [ ] Person is faculty / permanent / industry (students, pre-docs and postdocs belong on Emerging Researchers)\n- [ ] Research areas are accurate\n- [ ] Tags are appropriate`,
               head: branch,
               base: 'master',
             });

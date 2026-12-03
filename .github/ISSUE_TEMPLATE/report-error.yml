@@ -1,0 +1,37 @@
+name: Report an Error
+description: Wrong data on a profile, a broken link, or a bug on the site
+title: "[Error]: "
+labels: ["report-error"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep CRIYPT accurate. To change **your own** People profile, the [Edit My Profile form](https://github.com/cryptography-research-india/cryptography-research-india.github.io/issues/new?template=edit-researcher.yml) is faster.
+
+  - type: input
+    id: page
+    attributes:
+      label: Page URL
+      placeholder: https://cryptography-research-india.github.io/people/...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem?
+      options:
+        - Wrong or outdated information
+        - Person listed on the wrong list (People vs Emerging Researchers)
+        - Broken link
+        - Site bug or display problem
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: What's wrong, and what should it say?
+    validations:
+      required: true

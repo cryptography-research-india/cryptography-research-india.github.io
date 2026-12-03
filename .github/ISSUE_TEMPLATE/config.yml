@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Not sure which form? Use the contribution guide"
+    url: https://cryptography-research-india.github.io/contribute/
+    about: "Answer one question (your current role) and get sent to the right form: People vs Emerging Researchers, positions, labs, collaborations, posts."
+  - name: Email the maintainers
+    url: mailto:cryptography.research.india@gmail.com
+    about: Prefer not to use GitHub? Send the same details by email.
+  - name: CRIYPT LinkedIn group
+    url: https://www.linkedin.com/groups/12716619/
+    about: Community discussion and announcements.
