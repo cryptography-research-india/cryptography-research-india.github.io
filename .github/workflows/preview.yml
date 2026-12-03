@@ -58,7 +58,7 @@ jobs:
             const existing = comments.find(
               c => c.user.type === 'Bot' && c.body.includes('<!-- cri-preview -->')
             );
-            const body = `<!-- cri-preview -->\n## 🔐 PR Preview\n\nPreview is ready at:\n\n**→ ${url}**\n\n*Updated from commit \`${{ github.sha }}\`*`;
+            const body = `<!-- cri-preview -->\n## 🔐 PR Preview\n\nPreview is ready at:\n\n**→ ${url}**\n\n*Updated from commit \`${{ github.event.pull_request.head.sha }}\`*`;
 
             if (existing) {
               await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });

@@ -81,6 +81,14 @@ groups:
         why: Positions are listed until their deadline, then moved to a "closed" section.
         template: add-position.yml
         title: "[Position]: "
+      - id: close-position
+        label: Close a position
+        hint: Filled or no longer hiring, before its deadline
+        dest: Close a position
+        dest_url: /positions/
+        why: "Paste the link to the position. A PR marks it closed; once merged it moves to closed positions, without the Apply button. Tip: the “Close this position” link on the position's page fills in the link for you."
+        template: close-position.yml
+        title: "[Close Position]: "
       - id: lab
         label: Add or update a lab
         hint: Labs come from the Lab field on People profiles

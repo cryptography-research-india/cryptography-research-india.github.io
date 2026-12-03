@@ -35,11 +35,12 @@ Most content on this site is submitted through GitHub Issue Forms, which trigger
 | **Add Resource** | Suggest a resource for the Resources page |
 | **Submit Blog Post** | Write a post for the community blog |
 | **Close My Collaboration Request** | Close your own collaboration request early (found a collaborator / no longer looking) |
+| **Close a Position** | Close a position before its deadline (filled / no longer hiring) |
 | **Report an Error** | Wrong data, someone on the wrong list, broken links, site bugs |
 
 #### Collaboration requests expire
 
-Each `_collaborations/*.md` file can set `expires: YYYY-MM-DD` (the last day it's shown as open; the form asks "How long should this stay open?" and writes this) and `status: closed` to close it early. Posters do this with the **Close My Collaboration Request** form (also linked from each open request's page): the `close-collaboration` job adds `status: closed`, `closed_on` and `closed_reason` in a PR and says whether the given email matches the request's contact, so a maintainer can confirm before merging. Files without `expires` close 183 days after `date` (`collaborations_default_open_days` in `_config.yml`). Closed requests move to a collapsed "Past collaboration requests" section and their pages show a closed notice. `deploy.yml` rebuilds the site daily so this (and position deadlines) takes effect without a push.
+Each `_collaborations/*.md` file can set `expires: YYYY-MM-DD` (the last day it's shown as open; the form asks "How long should this stay open?" and writes this) and `status: closed` to close it early. Posters do this with the **Close My Collaboration Request** form (also linked from each open request's page); positions work the same way with **Close a Position** (positions close after their `deadline`, or stay open if they have none). The `close-listing` job adds `status: closed`, `closed_on` and `closed_reason` in a PR and says whether the given email matches the request's contact, so a maintainer can confirm before merging. Files without `expires` close 183 days after `date` (`collaborations_default_open_days` in `_config.yml`). Closed requests move to a collapsed "Past collaboration requests" section and their pages show a closed notice. `deploy.yml` rebuilds the site daily so this (and position deadlines) takes effect without a push.
 
 #### People vs Emerging Researchers
 

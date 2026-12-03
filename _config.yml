@@ -68,7 +68,7 @@ defaults:
       layout: page
 
 # Collaboration requests without an `expires` date close this many days
-# after they were posted (see _plugins/collaboration_status.rb).
+# after they were posted (see _plugins/listing_status.rb).
 collaborations_default_open_days: 183
 
 # Giscus comments

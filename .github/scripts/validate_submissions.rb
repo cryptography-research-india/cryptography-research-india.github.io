@@ -163,7 +163,7 @@ if Dir.exist?(collab_dir)
       error(errors, rel, "`webpage` is not a valid http(s) URL: #{webpage}")
     end
 
-    # Optional lifecycle fields (see _plugins/collaboration_status.rb).
+    # Optional lifecycle fields (see _plugins/listing_status.rb).
     if front.key?("expires")
       exp = front["expires"]
       exp = (Date.iso8601(exp) rescue nil) if exp.is_a?(String)
@@ -295,6 +295,17 @@ if Dir.exist?(positions_dir)
     next if front["title"].to_s.strip.empty? || front["organization"].to_s.strip.empty?
 
     key = "#{normalize(front['title'])}::#{normalize(front['organization'])}"
+    # Optional close-early fields (Close a Position form; see _plugins/listing_status.rb).
+    if front.key?("status") && !%w[open closed].include?(front["status"].to_s.strip.downcase)
+      error(errors, rel, "`status` must be `open` or `closed`: #{front['status'].inspect}")
+    end
+    if front.key?("closed_on") && !front["closed_on"].is_a?(Date) && !(Date.iso8601(front["closed_on"].to_s) rescue nil)
+      error(errors, rel, "`closed_on` must be a date like 2027-01-15: #{front['closed_on'].inspect}")
+    end
+    if front["closed_reason"].to_s =~ SUSPICIOUS_RE
+      error(errors, rel, "`closed_reason` contains a suspicious pattern")
+    end
+
     if seen_positions[key]
       error(errors, rel, "duplicate position (same title + organization as #{seen_positions[key]})")
     else

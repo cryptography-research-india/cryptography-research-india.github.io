@@ -1,0 +1,40 @@
+name: Close a Position
+description: Position filled or withdrawn? Close it before its deadline.
+title: "[Close Position]: "
+labels: ["close-position"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This moves the position to **closed positions** on the [Positions page](https://cryptography-research-india.github.io/positions/). It stays visible there for reference, without the "Apply" button.
+
+        A pull request is opened automatically and a maintainer merges it once they've confirmed you posted (or represent) the position.
+
+  - type: input
+    id: position_url
+    attributes:
+      label: Link to the position
+      description: The page of the position you want to close (open it on the site and copy the address).
+      placeholder: https://cryptography-research-india.github.io/positions/your-position/
+    validations:
+      required: true
+
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Why are you closing it?
+      options:
+        - Position filled
+        - No longer hiring
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: contact
+    attributes:
+      label: Contact email on the position (if it has one)
+      description: Used only to confirm the position is yours. If the listing has no contact email, give your institutional email.
+      placeholder: you@institution.ac.in
+    validations:
+      required: true

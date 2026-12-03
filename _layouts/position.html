@@ -11,6 +11,9 @@ layout: default
         Back to Positions
       </a>
       <div class="post-meta-row">
+        {% if page.is_closed %}
+          <span class="badge badge-closed">{% if page.closed_reason == "Position filled" %}Filled{% else %}Closed{% endif %}</span>
+        {% endif %}
         {% if page.deadline %}
           <span class="tag tag-amber">Deadline: {{ page.deadline | date: "%b %d, %Y" }}</span>
         {% elsif page.deadline_display %}
@@ -30,20 +33,38 @@ layout: default
   <div class="post-body-section">
     <div class="container">
       <div class="post-body-inner">
+        {%- if page.is_closed %}
+        <div class="eligibility" role="note" style="margin:0 0 2rem">
+          <div>
+            <p><strong>This position is closed.</strong></p>
+            <p>{% if page.closed_early %}The poster closed it{% if page.closed_on %} on {{ page.closed_on | date: "%B %d, %Y" }}{% endif %}{% if page.closed_reason %} ({{ page.closed_reason | downcase | escape }}){% endif %}.{% else %}The application deadline ({{ page.closes_on | date: "%B %d, %Y" }}) has passed.{% endif %} It's kept here for reference. See <a href="{{ '/positions/' | relative_url }}">open positions</a>.</p>
+          </div>
+        </div>
+        {%- endif %}
         <div class="post-content prose">
           {{ content }}
         </div>
 
         <div class="position-card-footer" style="margin-top:2rem;">
+          {%- unless page.is_closed %}
           <a href="{{ page.link | escape }}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             Apply / Details
           </a>
-          {% if page.contact %}
+          {%- endunless %}
+          {% if page.contact and page.is_closed != true %}
           <a href="mailto:{{ page.contact | escape }}" class="btn btn-ghost btn-sm">Contact</a>
           {% endif %}
         </div>
 
+        {%- unless page.is_closed %}
+        {%- capture close_title %}[Close Position]: {{ page.title }}{% endcapture %}
+        {%- assign close_url = page.url | absolute_url | url_encode %}
+        <p class="muted" style="font-size:0.875rem;margin-top:1.5rem">
+          Posted this position and it's filled or withdrawn?
+          <a href="https://github.com/{{ site.github_username }}/cryptography-research-india.github.io/issues/new?template=close-position.yml&title={{ close_title | url_encode }}&position_url={{ close_url }}" target="_blank" rel="noopener">Close this position</a>.
+        </p>
+        {%- endunless %}
         <div class="share-row">
           {% include share-buttons.html url=page.url title=page.title %}
         </div>
