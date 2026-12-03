@@ -5,6 +5,7 @@ layout: default
 <div class="page-hero">
   <div class="page-hero-overlay"></div>
   <div class="container">
+    <p class="eyebrow">{{ page.eyebrow | default: "CRIYPT" }}</p>
     <h1 class="page-hero-title">{{ page.title }}</h1>
     {% if page.subtitle %}
     <p class="page-hero-subtitle">{{ page.subtitle }}</p>

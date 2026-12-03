@@ -80,7 +80,7 @@ layout: default
 
 <!-- Giscus Comments -->
 <section class="comments-section">
-  <div class="container" style="max-width:860px;">
+  <div class="container"><div style="max-width:760px">
     <h2 class="comments-heading">Discussion</h2>
     {% if site.giscus.repo %}
     <script src="https://giscus.app/client.js"
@@ -101,7 +101,7 @@ layout: default
     </script>
     {% else %}
     <div class="comments-setup-notice glass">
-      <p>💬 Comments powered by <a href="https://giscus.app" target="_blank" rel="noopener">Giscus</a>.</p>
+      <p>Comments powered by <a href="https://giscus.app" target="_blank" rel="noopener">Giscus</a>.</p>
       <p style="font-size:0.85rem;color:var(--text-muted);margin-top:0.5rem;">
         To enable comments: enable GitHub Discussions on this repo, then visit
         <a href="https://giscus.app" target="_blank" rel="noopener">giscus.app</a>
@@ -109,5 +109,5 @@ layout: default
       </p>
     </div>
     {% endif %}
-  </div>
+  </div></div>
 </section>

@@ -7,6 +7,7 @@ permalink: /resources/
 <div class="page-hero">
   <div class="page-hero-overlay"></div>
   <div class="container">
+    <p class="eyebrow">Learning</p>
     <h1 class="page-hero-title">Resources</h1>
     <p class="page-hero-subtitle">Curated learning materials, courses, tools, and community resources for cryptography researchers.</p>
   </div>
@@ -19,7 +20,7 @@ permalink: /resources/
     <div class="topic-pills">
       <span class="filter-label">Explore by topic:</span>
       {% for topic in site.data.resource-topics %}
-        <a href="{{ topic.url | relative_url }}" class="filter-btn topic-pill">{{ topic.icon }} {{ topic.title }}</a>
+        <a href="{{ topic.url | relative_url }}" class="filter-btn topic-pill">{{ topic.title }}</a>
       {% endfor %}
     </div>
 
@@ -160,7 +161,7 @@ permalink: /resources/
 
     </div>
 
-    <div class="glass" style="margin-top:2.5rem;border-radius:var(--radius-lg);padding:2rem;text-align:center;">
+    <div class="panel" style="margin-top:2.5rem">
       <p style="margin-bottom:1rem;font-size:0.95rem;">Know a resource that should be listed here? Let us know!</p>
       <a href="https://github.com/cryptography-research-india/cryptography-research-india.github.io/issues/new?template=add-resource.yml"
          target="_blank" rel="noopener" class="btn btn-primary">

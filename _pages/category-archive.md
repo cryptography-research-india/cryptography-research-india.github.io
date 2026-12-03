@@ -7,6 +7,7 @@ permalink: /categories/
 <div class="page-hero">
   <div class="page-hero-overlay"></div>
   <div class="container">
+    <p class="eyebrow">Posts</p>
     <h1 class="page-hero-title">Posts by Category</h1>
     <p class="page-hero-subtitle">Browse CRIYPT community posts grouped by category.</p>
   </div>

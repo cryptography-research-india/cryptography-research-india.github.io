@@ -5,11 +5,12 @@ layout: default
 <div class="page-hero">
   <div class="page-hero-overlay"></div>
   <div class="container">
+    <p class="eyebrow">Updates</p>
     <h1 class="page-hero-title">{{ page.title }}</h1>
     <p class="page-hero-subtitle">News, announcements and insights from the CRIYPT community.</p>
-    <a href="https://github.com/{{ site.github_username | default: 'cryptography-research-india' }}/cryptography-research-india.github.io/issues/new?template=submit-blogpost.yml"
-       class="btn btn-primary" target="_blank" rel="noopener" style="margin-top:1.25rem;">
-      ✍️ Write a Post
+    <a href="{{ '/contribute/' | relative_url }}?role=post"
+       class="btn btn-primary" style="margin-top:1.25rem;">
+      {% include icons.html name="plus" %} Write a Post
     </a>
   </div>
 </div>

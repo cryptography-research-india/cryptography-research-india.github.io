@@ -34,7 +34,7 @@ description: Recent ePrint papers by researchers listed on CRIYPT, with abstract
       <li class="ledger-row" data-search="{{ paper.id | append: ' ' | append: paper.title | append: ' ' | append: names | append: ' ' | append: paper.category | downcase | escape }}">
         <span class="ledger-id" translate="no">ePrint {{ paper.id }}</span>
         <div>
-          <h2 class="ledger-title"><a href="{{ '/papers/' | append: paper.slug | append: '/' | relative_url }}">{{ paper.title | escape }}</a></h2>
+          <h2 class="ledger-title"><a href="{{ '/papers/' | append: paper.slug | append: '/' | relative_url }}">{{ paper.title | tex_plain | escape }}</a></h2>
           <p class="ledger-authors">{% include author-list.html authors=paper.authors %}</p>
         </div>
         <span class="ledger-meta">

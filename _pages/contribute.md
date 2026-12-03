@@ -43,7 +43,7 @@ scripts: [/assets/js/contribute.js]
         <div class="panel" id="chooser-result" aria-live="polite">
           <p class="chooser-step">Step 2 of 2</p>
           <div id="chooser-empty">
-            <p class="chooser-dest" style="font-size:1.125rem">Pick an option on the left.</p>
+            <p class="chooser-dest" style="font-size:1.125rem">Choose an option to see where you belong.</p>
             <p class="muted">We'll tell you which list you belong on and open the right form with what we can pre-filled.</p>
           </div>
           <div id="chooser-filled" hidden>

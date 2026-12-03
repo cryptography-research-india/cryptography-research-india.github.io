@@ -2,6 +2,8 @@
 layout: page
 title: About
 permalink: /about/
+eyebrow: About
+subtitle: A community-driven platform connecting cryptography researchers from academia and industry, in India and around the world.
 ---
 
 Welcome to **Cryptography Researchers of India (CRIYPT)** — a community-driven platform connecting cryptography researchers from academia and industry, both within India and around the world.

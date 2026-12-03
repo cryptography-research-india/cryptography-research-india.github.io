@@ -11,6 +11,7 @@ permalink: /collaborations/
       <span class="hero-badge-dot"></span>
       <span>Open to the community</span>
     </div>
+    <p class="eyebrow">Community</p>
     <h1 class="page-hero-title">Find Your Next Collaborator</h1>
     <p class="page-hero-subtitle collab-hero-sub">
       Great cryptography is rarely built alone. This space is where researchers share what they're
@@ -97,7 +98,7 @@ permalink: /collaborations/
     <!-- How it works -->
     <div class="collab-howto" id="how-it-works">
       <div class="section-header" style="margin-bottom:2rem;">
-        <div class="section-label">Process</div>
+        <p class="eyebrow">Process</p>
         <h2 class="section-title" style="font-size:1.75rem;">How it works</h2>
       </div>
       <div class="collab-steps">
@@ -129,7 +130,7 @@ permalink: /collaborations/
           </div>
         </div>
       </div>
-      <div style="text-align:center;margin-top:2.5rem;">
+      <div style="margin-top:2rem;">
         <a href="https://github.com/cryptography-research-india/cryptography-research-india.github.io/issues/new?template=collaboration-request.yml"
            class="btn btn-primary" target="_blank" rel="noopener">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>

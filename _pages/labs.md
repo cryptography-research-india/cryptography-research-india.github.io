@@ -51,7 +51,7 @@ permalink: /labs/
     {% else %}
     <div class="empty-results">
       <h2 style="font-size:1.15rem;margin-bottom:0.5rem;">No labs listed yet</h2>
-      <p style="font-size:0.9rem;max-width:420px;margin:0 auto;">
+      <p style="margin:0">
         Labs show up here automatically once a researcher's profile names one &mdash; add or edit yours from the
         <a href="{{ '/people/' | relative_url }}">People</a> page.
       </p>

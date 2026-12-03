@@ -4,33 +4,20 @@ title: Positions
 permalink: /positions/
 ---
 
-<div class="page-hero">
-  <div class="page-hero-overlay"></div>
+<header class="page-head">
   <div class="container">
-    <h1 class="page-hero-title">Open Positions</h1>
-    <p class="page-hero-subtitle">Cryptography research positions in India and at Indian-origin institutions worldwide.</p>
-    <a href="https://github.com/cryptography-research-india/cryptography-research-india.github.io/issues/new?template=add-position.yml"
-       class="btn btn-primary" target="_blank" rel="noopener" style="margin-top:1.25rem;">
-      📢 Post a Position
-    </a>
+    <p class="eyebrow">Opportunities</p>
+    <h1>Open Positions</h1>
+    <p class="lede">Cryptography research positions in India and at Indian-origin institutions worldwide: PhD, postdoc, faculty, industry and internships.</p>
+    <div class="btn-row" style="margin-top:1.25rem">
+      <a href="{{ '/contribute/' | relative_url }}?role=position" class="btn btn-primary">{% include icons.html name="plus" %} Post a Position</a>
+      <a href="mailto:{{ site.author.email }}?subject=Position%20Opening%20Submission" class="btn">Email Us Instead</a>
+    </div>
   </div>
-</div>
+</header>
 
 <section class="page-content-section">
   <div class="container">
-
-    <div class="positions-cta glass">
-      <h2>Post an Opening</h2>
-      <p>Are you hiring cryptography researchers? Share your position with the community by submitting it via a GitHub issue. We will add it to this page promptly.</p>
-      <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
-        <a href="https://github.com/cryptography-research-india/cryptography-research-india.github.io/issues/new?template=add-position.yml"
-           target="_blank" rel="noopener" class="btn btn-primary">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-          Submit a Position
-        </a>
-        <a href="mailto:cryptography.research.india@gmail.com?subject=Position Opening Submission" class="btn btn-ghost">Email Us Instead</a>
-      </div>
-    </div>
 
     {% assign today_ts = 'now' | date: '%s' %}
     {% assign open_dated = "" | split: "," %}
@@ -61,13 +48,13 @@ permalink: /positions/
       {% endfor %}
     </div>
     {% else %}
-    <div class="glass" style="border-radius:var(--radius-lg);padding:2.5rem;text-align:center;">
+    <div class="empty-results">
       <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" style="opacity:0.35;margin:0 auto 1rem;display:block;color:var(--text-muted)">
         <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
         <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
       </svg>
-      <h3 style="font-size:1.15rem;margin-bottom:0.5rem;">No open positions listed yet</h3>
-      <p style="font-size:0.9rem;max-width:400px;margin:0 auto;">
+      <h2 style="font-size:1.15rem;margin-bottom:0.5rem;">No open positions listed yet</h2>
+      <p style="margin:0">
         Check back soon, or subscribe to our community channels to be notified of new openings.
         You can also submit a position using the button above.
       </p>
@@ -97,7 +84,7 @@ permalink: /positions/
       </ul>
 
       <h2>How to submit</h2>
-      <p>Click the "Submit a Position" button above to open a pre-filled GitHub issue. Include the following details:</p>
+      <p>Use “Post a Position” above to open the GitHub form, or email us. Include:</p>
       <ul>
         <li><strong>Position title</strong> (e.g., Postdoc in MPC, PhD in ZK Proofs)</li>
         <li><strong>Institution / Company</strong></li>

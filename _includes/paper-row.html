@@ -5,8 +5,8 @@
   <span class="ledger-id" translate="no">ePrint {{ pid }}</span>
   <div>
     <h3 class="ledger-title">
-      {%- if pslug != "" -%}<a href="{{ '/papers/' | append: pslug | append: '/' | relative_url }}">{{ paper.title | escape }}</a>
-      {%- else -%}<a href="{{ paper.url | escape }}" target="_blank" rel="noopener" class="ext">{{ paper.title | escape }}</a>{%- endif -%}
+      {%- if pslug != "" -%}<a href="{{ '/papers/' | append: pslug | append: '/' | relative_url }}">{{ paper.title | tex_plain | escape }}</a>
+      {%- else -%}<a href="{{ paper.url | escape }}" target="_blank" rel="noopener" class="ext">{{ paper.title | tex_plain | escape }}</a>{%- endif -%}
     </h3>
     <p class="ledger-authors">{% include author-list.html authors=paper.authors %}</p>
   </div>

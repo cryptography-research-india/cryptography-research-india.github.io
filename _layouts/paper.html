@@ -5,10 +5,10 @@ layout: default
 
 <article>
   <header class="page-head">
-    <div class="container container-narrow" style="margin-left:auto;margin-right:auto">
+    <div class="container"><div class="reading">
       <a href="{{ '/papers/' | relative_url }}" class="back-link">{% include icons.html name="back" %} All papers</a>
       <p class="paper-id" translate="no">ePrint {{ paper.id }}{% if paper.category %} <span class="muted">· {{ paper.category | escape }}</span>{% endif %}</p>
-      <h1 class="paper-title">{{ paper.title | escape }}</h1>
+      <h1 class="paper-title">{{ paper.title | tex_plain | escape }}</h1>
       <p class="paper-authors">{% include author-list.html authors=paper.authors %}</p>
       {%- assign affils = "" | split: "," -%}
       {%- for a in paper.authors -%}
@@ -26,11 +26,11 @@ layout: default
       </ul>
       {%- endif %}
       {%- if paper.date %}<p class="muted mono" style="font-size:0.875rem;margin:0">Posted <time datetime="{{ paper.date }}">{{ paper.date | date: "%B %d, %Y" }}</time></p>{% endif %}
-    </div>
+    </div></div>
   </header>
 
   <section class="page-content-section">
-    <div class="container container-narrow" style="margin-left:auto;margin-right:auto">
+    <div class="container"><div class="reading">
       {%- if paper.withdrawn %}
       <p class="eligibility" role="note"><strong>This paper has been withdrawn by its authors.</strong></p>
       {%- endif %}
@@ -64,20 +64,22 @@ layout: default
 
       {%- if paper.abstract %}
       <h2 class="eyebrow" style="margin-top:2.5rem">Abstract</h2>
-      <p class="abstract">{{ paper.abstract | strip | escape }}</p>
+      <p class="abstract">{{ paper.abstract | strip | tex_plain_keep_breaks | escape }}</p>
       {%- endif %}
 
       {%- if paper.bibtex %}
-      <h2 class="eyebrow" style="margin-top:2.5rem" id="bibtex-label">BibTeX</h2>
+      <div class="bibtex-head">
+        <h2 class="eyebrow" id="bibtex-label">BibTeX</h2>
+        <button type="button" class="btn btn-sm copy-btn" data-copy-target="bibtex" aria-label="Copy BibTeX">{% include icons.html name="copy" %} Copy</button>
+      </div>
       <div class="bibtex">
         <pre id="bibtex" translate="no" tabindex="0" aria-labelledby="bibtex-label"><code>{{ paper.bibtex | escape }}</code></pre>
-        <button type="button" class="btn btn-sm copy-btn" data-copy-target="bibtex" aria-label="Copy BibTeX">{% include icons.html name="copy" %} Copy</button>
       </div>
       {%- endif %}
 
       <div class="share-row">
         {% include share-buttons.html url=page.url title=paper.title %}
       </div>
-    </div>
+    </div></div>
   </section>
 </article>

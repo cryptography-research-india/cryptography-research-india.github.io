@@ -19,7 +19,7 @@ sitemap: false
 {%- endfor -%}
 {%- for paper in site.data.papers -%}
   {%- capture names %}{% for a in paper.authors %}{{ a.name }}, {% endfor %}{% endcapture -%}
-  {"k":"Paper","t":{{ paper.title | jsonify }},"u":{{ '/papers/' | append: paper.slug | append: '/' | relative_url | jsonify }},"s":{{ 'ePrint ' | append: paper.id | append: ' · ' | append: names | jsonify }},"x":{{ paper.id | append: ' ' | append: paper.title | append: ' ' | append: names | append: ' ' | append: paper.category | downcase | jsonify }}},
+  {"k":"Paper","t":{{ paper.title | tex_plain | jsonify }},"u":{{ '/papers/' | append: paper.slug | append: '/' | relative_url | jsonify }},"s":{{ 'ePrint ' | append: paper.id | append: ' · ' | append: names | jsonify }},"x":{{ paper.id | append: ' ' | append: paper.title | append: ' ' | append: names | append: ' ' | append: paper.category | downcase | jsonify }}},
 {%- endfor -%}
 {%- for post in site.posts -%}
   {"k":"Post","t":{{ post.title | jsonify }},"u":{{ post.url | relative_url | jsonify }},"s":{{ post.excerpt | strip_html | strip_newlines | truncate: 120 | jsonify }},"x":{{ post.title | append: ' ' | append: post.tags | append: ' ' | append: post.categories | downcase | jsonify }}},

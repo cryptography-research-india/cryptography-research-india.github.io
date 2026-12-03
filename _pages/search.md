@@ -7,19 +7,19 @@ scripts: [/assets/js/search.js]
 ---
 
 <header class="page-head">
-  <div class="container container-narrow" style="margin-left:auto;margin-right:auto">
+  <div class="container"><div class="reading">
     <p class="eyebrow">Search</p>
     <h1>Search CRIYPT</h1>
     <form role="search" action="{{ '/search/' | relative_url }}" method="get" onsubmit="return false" style="margin-top:1.25rem">
       <label class="visually-hidden" for="site-search">Search researchers, labs, papers and posts</label>
       <input type="search" class="input search-input" id="site-search" name="q" placeholder="Name, institution, topic, paper title, ePrint ID…" autocomplete="off" spellcheck="false" style="width:100%;font-size:1.0625rem;min-height:48px">
     </form>
-  </div>
+  </div></div>
 </header>
 
 <div class="search-page">
 <section class="page-content-section">
-  <div class="container container-narrow" style="margin-left:auto;margin-right:auto">
+  <div class="container"><div class="reading">
     <p class="muted" id="search-status" aria-live="polite">Type to search people, emerging researchers, labs, papers, posts, positions and collaborations.</p>
     <ol class="search-results" id="search-results"></ol>
     <noscript>
@@ -30,6 +30,6 @@ scripts: [/assets/js/search.js]
         <a href="{{ '/papers/' | relative_url }}">Papers</a> ·
         <a href="{{ '/posts/' | relative_url }}">Posts</a></p>
     </noscript>
-  </div>
+  </div></div>
 </section>
 </div>

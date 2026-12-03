@@ -39,7 +39,7 @@ module Jekyll
         page = PageWithoutAFile.new(site, site.source, "papers/#{paper['slug']}", "index.html")
         page.data.merge!(
           "layout" => "paper",
-          "title" => paper["title"],
+          "title" => TexPlain.plain(paper["title"]),
           "paper" => paper,
           "description" => paper["abstract"].to_s[0, 300],
           "scripts" => ["/assets/js/paper-viewer.js"]
