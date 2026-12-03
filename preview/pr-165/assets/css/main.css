@@ -2609,8 +2609,26 @@ a.tag:hover, a.topic-tag:hover {
   display: block;
 }
 
-.position-card-closed {
-  opacity: 0.75;
+.position-card-closed, .collab-card-closed {
+  opacity: 0.8;
+}
+
+.collab-card-status {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: -0.25rem;
+}
+
+.badge-open {
+  color: var(--india);
+  border: 1px solid var(--line-strong);
+  background: transparent;
+}
+
+.badge-closed {
+  color: var(--text-2);
+  border: 1px solid var(--line-strong);
+  background: transparent;
 }
 
 .position-badge-closed {
