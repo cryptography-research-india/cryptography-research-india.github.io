@@ -36,6 +36,10 @@ Most content on this site is submitted through GitHub Issue Forms, which trigger
 | **Submit Blog Post** | Write a post for the community blog |
 | **Report an Error** | Wrong data, someone on the wrong list, broken links, site bugs |
 
+#### Collaboration requests expire
+
+Each `_collaborations/*.md` file can set `expires: YYYY-MM-DD` (the last day it's shown as open; the form asks "How long should this stay open?" and writes this) and `status: closed` to close it early. Files without `expires` close 183 days after `date` (`collaborations_default_open_days` in `_config.yml`). Closed requests move to a collapsed "Past collaboration requests" section and their pages show a closed notice. `deploy.yml` rebuilds the site daily so this (and position deadlines) takes effect without a push.
+
 #### People vs Emerging Researchers
 
 Each person appears on **exactly one** list. `validate_submissions.rb` fails CI if the same name (case- and accent-insensitive, ignoring a leading "Dr."/"Prof.") is in both `_data/names-people.yml` and `_data/grad-postdocs.yml`.

@@ -69,6 +69,20 @@ body:
     validations:
       required: true
 
+  - type: dropdown
+    id: duration
+    attributes:
+      label: How long should this stay open?
+      description: "After this, the request moves to Past collaboration requests automatically. To close it earlier, ask a maintainer or open a PR that adds `status: closed` to its file."
+      options:
+        - 6 months
+        - 3 months
+        - 1 month
+        - 12 months
+      default: 0
+    validations:
+      required: true
+
   - type: textarea
     id: description
     attributes:

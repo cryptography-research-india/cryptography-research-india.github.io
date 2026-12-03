@@ -25,7 +25,7 @@ sitemap: false
   {"k":"Post","t":{{ post.title | jsonify }},"u":{{ post.url | relative_url | jsonify }},"s":{{ post.excerpt | strip_html | strip_newlines | truncate: 120 | jsonify }},"x":{{ post.title | append: ' ' | append: post.tags | append: ' ' | append: post.categories | downcase | jsonify }}},
 {%- endfor -%}
 {%- for c in site.collaborations -%}
-  {"k":"Collaboration","t":{{ c.title | jsonify }},"u":{{ c.url | relative_url | jsonify }},"s":{{ c.name | append: ' · ' | append: c.affiliation | jsonify }},"x":{{ c.title | append: ' ' | append: c.name | append: ' ' | append: c.areas | downcase | jsonify }}},
+  {"k":{% if c.is_closed %}"Collaboration (closed)"{% else %}"Collaboration"{% endif %},"t":{{ c.title | jsonify }},"u":{{ c.url | relative_url | jsonify }},"s":{{ c.name | append: ' · ' | append: c.affiliation | jsonify }},"x":{{ c.title | append: ' ' | append: c.name | append: ' ' | append: c.areas | downcase | jsonify }}},
 {%- endfor -%}
 {%- for pos in site.positions -%}
   {"k":"Position","t":{{ pos.title | jsonify }},"u":{{ pos.url | relative_url | jsonify }},"s":{{ pos.organization | jsonify }},"x":{{ pos.title | append: ' ' | append: pos.organization | append: ' ' | append: pos.location | downcase | jsonify }}},

@@ -163,6 +163,20 @@ if Dir.exist?(collab_dir)
       error(errors, rel, "`webpage` is not a valid http(s) URL: #{webpage}")
     end
 
+    # Optional lifecycle fields (see _plugins/collaboration_status.rb).
+    if front.key?("expires")
+      exp = front["expires"]
+      exp = (Date.iso8601(exp) rescue nil) if exp.is_a?(String)
+      if !exp.is_a?(Date)
+        error(errors, rel, "`expires` must be a date like 2027-03-10: #{front['expires'].inspect}")
+      elsif front["date"].is_a?(Date) && exp < front["date"]
+        error(errors, rel, "`expires` (#{exp}) is before `date` (#{front['date']})")
+      end
+    end
+    if front.key?("status") && !%w[open closed].include?(front["status"].to_s.strip.downcase)
+      error(errors, rel, "`status` must be `open` or `closed`: #{front['status'].inspect}")
+    end
+
     next if front["name"].to_s.strip.empty? || front["title"].to_s.strip.empty?
 
     key = "#{normalize(front['name'])}::#{normalize(front['title'])}"

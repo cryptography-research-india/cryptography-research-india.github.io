@@ -94,7 +94,7 @@ groups:
         hint: Co-authors, implementation partners, students
         dest: Collaborations
         dest_url: /collaborations/
-        why: A maintainer reviews the request, then it's published on Collaborations.
+        why: "A maintainer reviews the request, then it's published on Collaborations. You choose how long it stays open (1–12 months, default 6); after that it moves to Past collaboration requests."
         template: collaboration-request.yml
         title: "[Collaboration]: "
       - id: post

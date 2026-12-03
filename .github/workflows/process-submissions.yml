@@ -854,6 +854,7 @@ jobs:
             const description = field('Description');
             const contact     = field('Contact Email');
             const webpage     = field('Personal / Lab Webpage \\(optional\\)');
+            const duration    = field('How long should this stay open\\?');
 
             if (!name || !topic || !description || !contact) {
               await github.rest.issues.createComment({
@@ -883,6 +884,12 @@ jobs:
             }
 
             const date = new Date().toISOString().split('T')[0];
+            // "How long should this stay open?" -> expires (last open day).
+            // Unparseable/missing answers fall back to 6 months.
+            const openMonths = Math.min(12, Math.max(1, parseInt((duration.match(/(\d+)/) || [])[1], 10) || 6));
+            const expiresAt = new Date(date + 'T00:00:00Z');
+            expiresAt.setUTCMonth(expiresAt.getUTCMonth() + openMonths);
+            const expires = expiresAt.toISOString().split('T')[0];
             const slug = topic.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
             const filename = `_collaborations/${date}-${slug}.md`;
 
@@ -896,7 +903,7 @@ jobs:
             }
             frontmatter += `seeking: ${yamlStr(seeking)}\ncontact: ${yamlStr(contact)}\n`;
             if (webpage && webpage !== '_No response_') frontmatter += `webpage: ${yamlStr(webpage)}\n`;
-            frontmatter += `date: ${date}\n---\n\n${escapeHtml(description)}\n`;
+            frontmatter += `date: ${date}\nexpires: ${expires}\n---\n\n${escapeHtml(description)}\n`;
             const content = frontmatter;
 
             const branch = `submission/collaboration-${issue.number}`;
@@ -914,7 +921,7 @@ jobs:
             const pr = await github.rest.pulls.create({
               ...context.repo,
               title: `Collaboration: ${topic}`,
-              body: `Submitted via [Issue #${issue.number}](${issue.html_url}) by @${issue.user.login}.\n\n**Posted by:** ${name} (${affiliation})\n**Seeking:** ${seeking}\n\n### Checklist\n- [ ] Description is appropriate\n- [ ] Contact email is correct\n- [ ] Research areas are accurate`,
+              body: `Submitted via [Issue #${issue.number}](${issue.html_url}) by @${issue.user.login}.\n\n**Posted by:** ${name} (${affiliation})\n**Seeking:** ${seeking}\n**Open until:** ${expires} (${openMonths} month${openMonths === 1 ? '' : 's'})\n\n### Checklist\n- [ ] Description is appropriate\n- [ ] Contact email is correct\n- [ ] Research areas are accurate`,
               head: branch,
               base: 'master',
             });

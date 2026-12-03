@@ -3,6 +3,11 @@ name: Deploy
 on:
   push:
     branches: [master, main]
+  # Daily rebuild so date-based content updates on its own: collaboration
+  # requests move to "Past" after their `expires` date and positions move
+  # to "closed" after their deadline, without anyone pushing a change.
+  schedule:
+    - cron: "17 1 * * *"
   workflow_dispatch:
 
 permissions:

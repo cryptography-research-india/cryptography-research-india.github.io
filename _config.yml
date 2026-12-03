@@ -67,6 +67,10 @@ defaults:
     values:
       layout: page
 
+# Collaboration requests without an `expires` date close this many days
+# after they were posted (see _plugins/collaboration_status.rb).
+collaborations_default_open_days: 183
+
 # Giscus comments
 giscus:
   repo: cryptography-research-india/cryptography-research-india.github.io

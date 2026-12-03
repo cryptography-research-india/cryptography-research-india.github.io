@@ -727,7 +727,10 @@ a.tag:hover, a.topic-tag:hover { border-color: var(--accent); color: var(--text)
 .position-card-org, .collab-card-affil { color: var(--text-2); font-size: 0.875rem; margin: 0.2rem 0 0; display: block; }
 .collab-card-name { font-weight: 600; display: block; }
 .collab-card-meta { display: block; }
-.position-card-closed { opacity: 0.75; }
+.position-card-closed, .collab-card-closed { opacity: 0.8; }
+.collab-card-status { display: flex; gap: 0.4rem; margin-top: -0.25rem; }
+.badge-open { color: var(--india); border: 1px solid var(--line-strong); background: transparent; }
+.badge-closed { color: var(--text-2); border: 1px solid var(--line-strong); background: transparent; }
 .position-badge-closed { color: var(--text-2); border-color: var(--line-strong); }
 .collab-area-tag { font-family: var(--font-mono); font-size: 0.75rem; padding: 0.2rem 0.45rem; border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--text-2); }
 .collab-seeking { display: flex; gap: 0.4rem; align-items: center; font-size: 0.875rem; color: var(--text-2); }
