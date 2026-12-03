@@ -23,6 +23,8 @@ include:
 
 exclude:
   - README.md
+  - LICENSE
+  - LICENSE-CONTENT
   - Gemfile
   - Gemfile.lock
   - vendor

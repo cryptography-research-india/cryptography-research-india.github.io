@@ -20,6 +20,8 @@
 [![Last commit](https://img.shields.io/github/last-commit/cryptography-research-india/cryptography-research-india.github.io?style=flat-square)](https://github.com/cryptography-research-india/cryptography-research-india.github.io/commits)
 [![Contributors](https://img.shields.io/github/contributors/cryptography-research-india/cryptography-research-india.github.io?style=flat-square)](https://github.com/cryptography-research-india/cryptography-research-india.github.io/graphs/contributors)
 [![LinkedIn group](https://img.shields.io/badge/LinkedIn-group-0a66c2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/groups/12716619/)
+[![Code license: MIT](https://img.shields.io/badge/code-MIT-blue?style=flat-square)](LICENSE)
+[![Content license: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey?style=flat-square&logo=creativecommons&logoColor=white)](LICENSE-CONTENT)
 
 [**Visit the site**](https://cryptography-research-india.github.io) ·
 [**Add yourself**](https://cryptography-research-india.github.io/contribute/) ·
@@ -45,6 +47,7 @@
 - [Repository structure](#repository-structure)
 - [Brand assets](#brand-assets)
 - [Contact](#contact)
+- [License](#license)
 
 ## What's on the site
 
@@ -166,6 +169,12 @@ All logos are vector files in [`assets/images/brand/`](assets/images/brand/). Th
 - **Email:** [cryptography.research.india@gmail.com](mailto:cryptography.research.india@gmail.com)
 - **LinkedIn:** [CRIYPT group](https://www.linkedin.com/groups/12716619/)
 - **Issues and ideas:** [open an issue](https://github.com/cryptography-research-india/cryptography-research-india.github.io/issues/new/choose)
+
+## License
+
+- **Code** (layouts, includes, plugins, styles, scripts, workflows) is under the [MIT License](LICENSE).
+- **Content** (directory data, posts, pages, listings, resources and the CRIYPT logos) is under [CC BY 4.0](LICENSE-CONTENT). You can reuse and adapt it, including commercially, if you credit *Cryptography Researchers of India (CRIYPT)* and link to the site.
+- **Not covered:** researcher photos belong to the people pictured. Paper abstracts and PDFs stay under each paper's own license, shown on its page. Using the CRIYPT name or logo must not suggest CRIYPT endorses you. See [`LICENSE-CONTENT`](LICENSE-CONTENT) for details.
 
 <div align="center">
 <sub>Built by the community, for the community · <a href="https://cryptography-research-india.github.io">cryptography-research-india.github.io</a></sub>
