@@ -77,6 +77,7 @@ Then open `http://localhost:4000`.
 - `.github/workflows/fetch-recent-papers.yml` — weekly job that opens a PR with new papers (`recent_papers.yml` + the `papers.yml` archive); `.github/scripts/backfill_papers.py` rebuilds the archive from git history
 - `.github/workflows/fetch-researcher-photos.yml`, `.github/scripts/fetch_photos.py`, `.github/scripts/resize_photo.py` — download and resize researcher photos submitted via issue forms
 - `.github/scripts/validate_submissions.rb` — CI validation run on submission PRs
+- `.github/workflows/preview.yml` — builds every PR and publishes it at `/preview/pr-<number>/` using [rossjrw/pr-preview-action](https://github.com/rossjrw/pr-preview-action), which posts a sticky comment with the link and removes the preview when the PR closes (not available for PRs from forks)
 
 ## Troubleshooting
 

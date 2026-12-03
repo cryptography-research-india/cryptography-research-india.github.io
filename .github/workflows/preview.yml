@@ -1,85 +1,54 @@
 name: PR Preview
 
+# Builds each pull request and publishes it to gh-pages under
+# /preview/pr-<number>/, using rossjrw/pr-preview-action. The action posts a
+# single sticky comment with the preview link and removes the preview when
+# the PR is closed. deploy.yml keeps `preview/` when it redeploys the site
+# (clean-exclude), so previews survive production deploys.
+#
+# Like the previous hand-written workflow, this can't deploy previews for PRs
+# opened from forks (their GITHUB_TOKEN can't write to this repo).
+
 on:
   pull_request:
-    types: [opened, synchronize, reopened, closed]
+    types: [opened, reopened, synchronize, closed]
+
+# One run per PR at a time, so a fast series of pushes can't leave the
+# preview and its comment out of step.
+concurrency: preview-${{ github.ref }}
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: write        # push the preview to gh-pages
+  pull-requests: write   # sticky comment
+  pages: read            # wait-for-pages-deployment polls the Pages builds API
 
 jobs:
-  deploy-preview:
-    if: github.event.action != 'closed'
+  preview:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
 
       - uses: ruby/setup-ruby@v1.230.0
+        if: github.event.action != 'closed'
         with:
           ruby-version: '3.2'
           bundler-cache: true
 
       - name: Build Jekyll preview
+        if: github.event.action != 'closed'
         run: |
           bundle exec jekyll build \
-            --baseurl "/preview/pr-${{ github.event.pull_request.number }}" \
+            --baseurl "/preview/pr-${{ github.event.number }}" \
             --destination _site_preview
         env:
           JEKYLL_ENV: production
 
-      - name: Deploy preview to gh-pages
-        uses: JamesIves/github-pages-deploy-action@v4
+      - name: Deploy or remove preview
+        uses: rossjrw/pr-preview-action@v1.8.2
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          branch: gh-pages
-          folder: _site_preview
-          target-folder: preview/pr-${{ github.event.pull_request.number }}
-          clean: true
-
-      - name: Comment preview URL on PR
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const prNum = context.payload.pull_request.number;
-            const owner = context.repo.owner;
-            const repo  = context.repo.repo;
-            // For user/org pages (repo = owner.github.io) the site lives at the root,
-            // not under a subdirectory — so don't include the repo name in the URL.
-            const isRootPages = repo === `${owner}.github.io`;
-            const base = isRootPages
-              ? `https://${owner}.github.io`
-              : `https://${owner}.github.io/${repo}`;
-            const url = `${base}/preview/pr-${prNum}/`;
-
-            const { data: comments } = await github.rest.issues.listComments({
-              owner, repo, issue_number: prNum,
-            });
-            const existing = comments.find(
-              c => c.user.type === 'Bot' && c.body.includes('<!-- cri-preview -->')
-            );
-            const body = `<!-- cri-preview -->\n## 🔐 PR Preview\n\nPreview is ready at:\n\n**→ ${url}**\n\n*Updated from commit \`${{ github.event.pull_request.head.sha }}\`*`;
-
-            if (existing) {
-              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
-            } else {
-              await github.rest.issues.createComment({ owner, repo, issue_number: prNum, body });
-            }
-
-  cleanup-preview:
-    if: github.event.action == 'closed'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          ref: gh-pages
-          fetch-depth: 0
-
-      - name: Remove preview folder
-        run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          rm -rf preview/pr-${{ github.event.pull_request.number }}
-          git add -A
-          git diff --cached --quiet || git commit -m "Remove preview for PR #${{ github.event.pull_request.number }}"
-          git push
+          source-dir: _site_preview
+          preview-branch: gh-pages
+          umbrella-dir: preview
+          action: auto
+          wait-for-pages-deployment: true
+          qr-code: false
