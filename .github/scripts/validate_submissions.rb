@@ -173,6 +173,12 @@ if Dir.exist?(collab_dir)
         error(errors, rel, "`expires` (#{exp}) is before `date` (#{front['date']})")
       end
     end
+    if front.key?("closed_on") && !front["closed_on"].is_a?(Date) && !(Date.iso8601(front["closed_on"].to_s) rescue nil)
+      error(errors, rel, "`closed_on` must be a date like 2027-01-15: #{front['closed_on'].inspect}")
+    end
+    if front["closed_reason"].to_s =~ SUSPICIOUS_RE
+      error(errors, rel, "`closed_reason` contains a suspicious pattern")
+    end
     if front.key?("status") && !%w[open closed].include?(front["status"].to_s.strip.downcase)
       error(errors, rel, "`status` must be `open` or `closed`: #{front['status'].inspect}")
     end

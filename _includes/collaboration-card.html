@@ -12,7 +12,7 @@
   </div>
   <div class="collab-card-status">
     {%- if collab.is_closed %}
-    <span class="badge badge-closed">Closed{% unless collab.closed_early %} {{ collab.closes_on | date: "%b %d, %Y" }}{% endunless %}</span>
+    <span class="badge badge-closed">Closed {% if collab.closed_early and collab.closed_on %}{{ collab.closed_on | date: "%b %d, %Y" }}{% elsif collab.closed_early %}early{% else %}{{ collab.closes_on | date: "%b %d, %Y" }}{% endif %}</span>
     {%- else %}
     <span class="badge badge-open">Open until {{ collab.closes_on | date: "%b %d, %Y" }}</span>
     {%- endif %}

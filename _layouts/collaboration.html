@@ -37,7 +37,7 @@ layout: default
         <div class="eligibility" role="note" style="margin:0 0 2rem">
           <div>
             <p><strong>This collaboration request is closed.</strong></p>
-            <p>{% if page.closed_early %}The poster has marked it as closed.{% else %}It was open until {{ page.closes_on | date: "%B %d, %Y" }}.{% endif %} It's kept here for reference. See <a href="{{ '/collaborations/' | relative_url }}">open requests</a> or post your own.</p>
+            <p>{% if page.closed_early %}The poster closed it{% if page.closed_on %} on {{ page.closed_on | date: "%B %d, %Y" }}{% endif %}{% if page.closed_reason %} ({{ page.closed_reason | downcase | escape }}){% endif %}.{% else %}It was open until {{ page.closes_on | date: "%B %d, %Y" }}.{% endif %} It's kept here for reference. See <a href="{{ '/collaborations/' | relative_url }}">open requests</a> or post your own.</p>
           </div>
         </div>
         {%- endif %}
@@ -60,6 +60,14 @@ layout: default
           </div>
         </div>
 
+        {%- unless page.is_closed %}
+        {%- capture close_title %}[Close Collaboration]: {{ page.title }}{% endcapture %}
+        {%- assign close_url = page.url | absolute_url | url_encode %}
+        <p class="muted" style="font-size:0.875rem;margin-top:1.5rem">
+          Posted this and no longer looking?
+          <a href="https://github.com/{{ site.github_username }}/cryptography-research-india.github.io/issues/new?template=close-collaboration.yml&title={{ close_title | url_encode }}&collab_url={{ close_url }}" target="_blank" rel="noopener">Close this request</a>.
+        </p>
+        {%- endunless %}
         <div class="share-row">
           {% include share-buttons.html url=page.url title=page.title %}
         </div>
