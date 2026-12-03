@@ -6,7 +6,7 @@ categories:
 tags:
   - webpage
   - update
-  - anouncement
+  - announcement
   - general
 ---
 
