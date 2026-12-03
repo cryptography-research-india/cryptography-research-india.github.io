@@ -258,9 +258,7 @@ a.tag:hover, a.topic-tag:hover { border-color: var(--accent); color: var(--text)
 }
 .navbar-inner { display: flex; align-items: center; gap: 1rem; height: var(--header-h); }
 .navbar-brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--text); flex: none; }
-.brand-logo { width: 40px; height: 40px; object-fit: contain; border-radius: 50%; }
-/* The dark logo is a dark disc: give it an edge so it doesn't dissolve into the background. */
-.logo-dark { box-shadow: 0 0 0 1px rgba(233, 237, 242, 0.28), 0 0 0 4px rgba(62, 224, 143, 0.08); }
+.brand-logo { width: 40px; height: 40px; object-fit: contain; }
 .brand-word { font-family: var(--font-mono); font-weight: 600; font-size: 0.95rem; letter-spacing: 0.06em; }
 .logo-light { display: none; }
 [data-theme="light"] .logo-dark { display: none; }
@@ -476,7 +474,7 @@ a.tag:hover, a.topic-tag:hover { border-color: var(--accent); color: var(--text)
 /* ---------- Mission / contribute band ---------- */
 .band { display: grid; gap: 2rem; }
 @media (min-width: 900px) { .band { grid-template-columns: 1fr 1fr; align-items: start; } }
-.band-logo { width: 72px; height: 72px; object-fit: contain; margin-bottom: 1rem; }
+.band-logo { width: 168px; height: 168px; object-fit: contain; margin-bottom: 1.25rem; }
 .route-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .route-list li a {
   display: flex; justify-content: space-between; align-items: center; gap: 1rem;

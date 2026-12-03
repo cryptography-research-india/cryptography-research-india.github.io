@@ -6,6 +6,11 @@ eyebrow: About
 subtitle: A community-driven platform connecting cryptography researchers from academia and industry, in India and around the world.
 ---
 
+<p>
+  <img src="{{ '/assets/images/brand/criypt-seal-dark.svg' | relative_url }}" alt="CRIYPT seal" width="200" height="200" class="band-logo logo-dark" style="width:200px;height:200px">
+  <img src="{{ '/assets/images/brand/criypt-seal-light.svg' | relative_url }}" alt="CRIYPT seal" width="200" height="200" class="band-logo logo-light" style="width:200px;height:200px">
+</p>
+
 Welcome to **Cryptography Researchers of India (CRIYPT)** — a community-driven platform connecting cryptography researchers from academia and industry, both within India and around the world.
 
 ## Our Mission
