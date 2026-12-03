@@ -7,6 +7,8 @@ permalink: /resources/topics/secure-computation/
 <div class="page-hero">
   <div class="page-hero-overlay"></div>
   <div class="container">
+    <a href="{{ '/resources/' | relative_url }}" class="back-link">{% include icons.html name="back" %} All resources</a>
+    <p class="eyebrow">Resources</p>
     <h1 class="page-hero-title">Secure Computation</h1>
     <p class="page-hero-subtitle">A deep-dive resource list on multi-party computation, secret sharing, and privacy-preserving protocols.</p>
   </div>
@@ -14,10 +16,6 @@ permalink: /resources/topics/secure-computation/
 
 <section class="page-content-section">
   <div class="container">
-
-    <p style="margin-bottom:1.5rem;">
-      <a href="{{ '/resources/' | relative_url }}" style="color:var(--cyan);">&larr; All Resources</a>
-    </p>
 
     <div class="resources-grid">
 

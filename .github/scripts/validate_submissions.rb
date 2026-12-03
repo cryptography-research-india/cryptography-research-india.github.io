@@ -68,11 +68,13 @@ if File.exist?(people_path)
     end
 
     tags = person["tags"] || []
-    unless tags.is_a?(Array) && (tags & VALID_SECTOR_TAGS).any?
-      error(errors, src, "`tags` must include one of #{VALID_SECTOR_TAGS.join(' / ')}")
+    # Exactly one of each: the homepage counters (Academia/Industry,
+    # In India/Global) assume every person lands in exactly one bucket.
+    unless tags.is_a?(Array) && (tags & VALID_SECTOR_TAGS).size == 1
+      error(errors, src, "`tags` must include exactly one of #{VALID_SECTOR_TAGS.join(' / ')}")
     end
-    unless tags.is_a?(Array) && (tags & VALID_LOCATION_TAGS).any?
-      error(errors, src, "`tags` must include one of #{VALID_LOCATION_TAGS.join(' / ')}")
+    unless tags.is_a?(Array) && (tags & VALID_LOCATION_TAGS).size == 1
+      error(errors, src, "`tags` must include exactly one of #{VALID_LOCATION_TAGS.join(' / ')}")
     end
 
     %w[webpage webpagelab scholar dblp linkedin].each do |key|
@@ -161,6 +163,26 @@ if Dir.exist?(collab_dir)
       error(errors, rel, "`webpage` is not a valid http(s) URL: #{webpage}")
     end
 
+    # Optional lifecycle fields (see _plugins/listing_status.rb).
+    if front.key?("expires")
+      exp = front["expires"]
+      exp = (Date.iso8601(exp) rescue nil) if exp.is_a?(String)
+      if !exp.is_a?(Date)
+        error(errors, rel, "`expires` must be a date like 2027-03-10: #{front['expires'].inspect}")
+      elsif front["date"].is_a?(Date) && exp < front["date"]
+        error(errors, rel, "`expires` (#{exp}) is before `date` (#{front['date']})")
+      end
+    end
+    if front.key?("closed_on") && !front["closed_on"].is_a?(Date) && !(Date.iso8601(front["closed_on"].to_s) rescue nil)
+      error(errors, rel, "`closed_on` must be a date like 2027-01-15: #{front['closed_on'].inspect}")
+    end
+    if front["closed_reason"].to_s =~ SUSPICIOUS_RE
+      error(errors, rel, "`closed_reason` contains a suspicious pattern")
+    end
+    if front.key?("status") && !%w[open closed].include?(front["status"].to_s.strip.downcase)
+      error(errors, rel, "`status` must be `open` or `closed`: #{front['status'].inspect}")
+    end
+
     next if front["name"].to_s.strip.empty? || front["title"].to_s.strip.empty?
 
     key = "#{normalize(front['name'])}::#{normalize(front['title'])}"
@@ -211,6 +233,29 @@ else
   puts "SKIP  #{grad_path} not found"
 end
 
+# ── Cross-list check: nobody on both People and Emerging Researchers ─────
+# Names are compared accent-folded, case-insensitive, ignoring a leading
+# "Dr."/"Prof.". To move someone, remove the Emerging Researchers entry in the
+# same PR that adds them to People (the add-researcher form does this when
+# "Remove my Emerging Researchers entry" is ticked).
+def person_key(name)
+  name.to_s.unicode_normalize(:nfkd).gsub(/\p{Mn}/, "")
+      .sub(/\A(dr|prof)\.?\s+/i, "").strip.downcase.gsub(/\s+/, " ")
+end
+
+if File.exist?(people_path) && File.exist?(grad_path)
+  people_keys = {}
+  (YAML.safe_load_file(people_path, permitted_classes: [Date], aliases: true) || []).each do |p|
+    people_keys[person_key(p["name"])] = p["name"] unless p["name"].to_s.strip.empty?
+  end
+  (YAML.safe_load_file(grad_path, permitted_classes: [Date], aliases: true) || []).each do |g|
+    k = person_key(g["name"])
+    next if k.empty? || !people_keys.key?(k)
+    error(errors, "_data/grad-postdocs.yml (#{g['name']})",
+          "is also listed in _data/names-people.yml as #{people_keys[k].inspect}. Each person belongs on exactly one list: remove the Emerging Researchers entry if they now hold a faculty / permanent / industry role, or the People entry if they are a student, pre-doc or postdoc.")
+  end
+end
+
 # ── _positions/*.md ────────────────────────────────────────────────────────
 positions_dir = File.join(ROOT, "_positions")
 if Dir.exist?(positions_dir)
@@ -250,6 +295,17 @@ if Dir.exist?(positions_dir)
     next if front["title"].to_s.strip.empty? || front["organization"].to_s.strip.empty?
 
     key = "#{normalize(front['title'])}::#{normalize(front['organization'])}"
+    # Optional close-early fields (Close a Position form; see _plugins/listing_status.rb).
+    if front.key?("status") && !%w[open closed].include?(front["status"].to_s.strip.downcase)
+      error(errors, rel, "`status` must be `open` or `closed`: #{front['status'].inspect}")
+    end
+    if front.key?("closed_on") && !front["closed_on"].is_a?(Date) && !(Date.iso8601(front["closed_on"].to_s) rescue nil)
+      error(errors, rel, "`closed_on` must be a date like 2027-01-15: #{front['closed_on'].inspect}")
+    end
+    if front["closed_reason"].to_s =~ SUSPICIOUS_RE
+      error(errors, rel, "`closed_reason` contains a suspicious pattern")
+    end
+
     if seen_positions[key]
       error(errors, rel, "duplicate position (same title + organization as #{seen_positions[key]})")
     else
@@ -350,6 +406,40 @@ if File.exist?(papers_path)
   end
 else
   puts "SKIP  #{papers_path} not found"
+end
+
+# ── _data/papers.yml (append-only archive, written by the papers bot) ────
+archive_path = File.join(ROOT, "_data/papers.yml")
+if File.exist?(archive_path)
+  archive = YAML.safe_load_file(archive_path, permitted_classes: [Date], aliases: true) || []
+  seen_ids = {}
+  archive.each_with_index do |paper, i|
+    src = "_data/papers.yml entry ##{i + 1} (#{paper['id'] || 'no id'})"
+    error(errors, src, "`id` must look like YYYY/NNN") unless paper["id"].to_s =~ %r{\A\d{4}/\d{3,}\z}
+    error(errors, src, "`slug` must be the id with / replaced by -") unless paper["slug"].to_s == paper["id"].to_s.tr("/", "-")
+    error(errors, src, "missing `title`") if paper["title"].to_s.strip.empty?
+    if seen_ids[paper["id"]]
+      error(errors, src, "duplicate paper id (also entry ##{seen_ids[paper['id']]})")
+    else
+      seen_ids[paper["id"]] = i + 1
+    end
+    %w[eprint_url mirror_url pdf_url].each do |key|
+      v = paper[key]
+      error(errors, src, "`#{key}` is not a valid http(s) URL: #{v}") if v && v.to_s !~ URL_RE
+    end
+    %w[title abstract bibtex].each do |key|
+      error(errors, src, "`#{key}` contains a suspicious pattern") if paper[key].to_s =~ SUSPICIOUS_RE
+    end
+    (paper["authors"] || []).each do |a|
+      next unless a.is_a?(Hash)
+      error(errors, src, "author name contains a suspicious pattern: #{a['name'].inspect}") if a["name"].to_s =~ SUSPICIOUS_RE
+      if a["list"] && !%w[people emerging].include?(a["list"])
+        error(errors, src, "author `list` must be people, emerging or null: #{a['list'].inspect}")
+      end
+    end
+  end
+else
+  puts "SKIP  #{archive_path} not found"
 end
 
 # ── Resource lists (_pages/resources.md, _resources/topics/*.md) ──────────

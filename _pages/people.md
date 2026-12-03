@@ -1,76 +1,93 @@
 ---
 layout: default
-title: Researchers
+title: People
 permalink: /people/
+description: A searchable directory of cryptography researchers of India — faculty, permanent researchers and industry researchers, in India and abroad.
 ---
+{%- assign sorted_people = site.data.names-people | sort: "name" -%}
+{%- assign total = sorted_people | size -%}
 
-<div class="page-hero">
-  <div class="page-hero-overlay"></div>
+<header class="page-head">
   <div class="container">
-    <h1 class="page-hero-title">Researchers</h1>
-    <p class="page-hero-subtitle">India's cryptography community — spanning academia, industry, and across the globe.</p>
-    <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;margin-top:1.25rem;">
-      <a href="https://github.com/cryptography-research-india/cryptography-research-india.github.io/issues/new?template=add-researcher.yml"
-         class="btn btn-primary" target="_blank" rel="noopener">
-        ➕ Add Yourself
-      </a>
+    <p class="eyebrow">Directory</p>
+    <h1>People</h1>
+    <p class="lede">Faculty, permanent researchers and industry researchers working in cryptography — in India and across the world.</p>
+
+    <div class="eligibility" role="note" aria-label="Who this page is for">
+      <div>
+        <p><strong>This page is for faculty, permanent research staff and industry researchers.</strong></p>
+        <p>PhD student, pre-doc or postdoc? You belong on <a href="{{ '/emerging-researchers/' | relative_url }}">Emerging Researchers</a> instead. Not sure? The <a href="{{ '/contribute/' | relative_url }}">contribution guide</a> will route you.</p>
+      </div>
+      <div class="btn-row">
+        <a href="{{ '/contribute/' | relative_url }}" class="btn btn-primary btn-sm">{% include icons.html name="plus" %} Add Yourself</a>
+        <a href="{{ '/labs/' | relative_url }}" class="btn btn-sm">Browse by Lab</a>
+      </div>
     </div>
-    <p style="color:var(--text-muted);font-size:0.85rem;margin-top:1rem;max-width:560px;margin-left:auto;margin-right:auto;">
-      This directory focuses on faculty and industry researchers actively leading work in the field. If you're a graduate student, pre-doc, or postdoc, you're listed separately on
-      <a href="{{ '/emerging-researchers/' | relative_url }}" style="color:var(--cyan)">Emerging Researchers</a> — or check out
-      <a href="{{ '/collaborations/' | relative_url }}" style="color:var(--cyan)">Collaborations</a> to connect with people working in your area, or
-      <a href="{{ '/positions/' | relative_url }}" style="color:var(--cyan)">Positions</a> if you're looking for one. Prefer to browse by group instead?
-      <a href="{{ '/labs/' | relative_url }}" style="color:var(--cyan)">See researchers by Lab</a>.
-    </p>
   </div>
-</div>
+</header>
 
 <section class="page-content-section">
   <div class="container">
 
-    <p style="color:var(--text-muted);margin-bottom:1.5rem;font-size:0.9rem;">
-      This list is continuously updated. Missing yourself? Use the ➕ Add Yourself button above — it only takes a minute. Spotted an error? Use the ⚙️ Edit button on the person's card. Missing a colleague? Please
-      <a href="https://github.com/cryptography-research-india/cryptography-research-india.github.io/pulls" target="_blank" style="color:var(--cyan)">submit a pull request</a>
-      or email us at
-      <a href="mailto:cryptography.research.india@gmail.com" style="color:var(--cyan)">cryptography.research.india@gmail.com</a>.
+    <form class="filters js-only" id="people-filters" role="search" aria-label="Filter researchers" onsubmit="return false">
+      <div class="filters-row">
+        <div class="seg" role="group" aria-label="Sector" data-filter-group="sector">
+          <button type="button" data-value="" aria-pressed="true">All</button>
+          <button type="button" data-value="ACADEMIA" aria-pressed="false">Academia</button>
+          <button type="button" data-value="INDUSTRY" aria-pressed="false">Industry</button>
+        </div>
+        <div class="seg" role="group" aria-label="Location" data-filter-group="loc">
+          <button type="button" data-value="" aria-pressed="true">Anywhere</button>
+          <button type="button" data-value="WORKING_IN_INDIA" aria-pressed="false">In India</button>
+          <button type="button" data-value="WORKING_ABROAD" aria-pressed="false">Abroad</button>
+        </div>
+        <label class="visually-hidden" for="filter-topic">Research topic</label>
+        <select class="select" id="filter-topic" name="topic" data-filter-select="topic">
+          <option value="">All topics</option>
+          {%- for topic in site.data.topics %}
+          <option value="{{ topic.code }}">{{ topic.label }}</option>
+          {%- endfor %}
+        </select>
+        <label class="visually-hidden" for="filter-q">Search by name, institution, lab or research area</label>
+        <input type="search" class="input search-input" id="filter-q" name="q" data-filter-search placeholder="Name, institution, lab, area…" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="filters-status">
+        <span><span class="count" id="people-count" aria-live="polite">{{ total }} of {{ total }}</span> researchers</span>
+        <button type="button" class="linkish" data-filter-reset hidden>Clear Filters</button>
+      </div>
+    </form>
+
+    <ul class="dir-list" id="people-list" data-filter-list data-total="{{ total }}">
+      {%- for person in sorted_people %}
+        {%- assign slug = person.name | slugify %}
+        {%- assign sector = "" -%}{%- assign loc = "" -%}
+        {%- if person.tags contains "ACADEMIA" %}{% assign sector = "ACADEMIA" %}{% elsif person.tags contains "INDUSTRY" %}{% assign sector = "INDUSTRY" %}{% endif -%}
+        {%- if person.tags contains "WORKING_IN_INDIA" %}{% assign loc = "WORKING_IN_INDIA" %}{% elsif person.tags contains "WORKING_ABROAD" %}{% assign loc = "WORKING_ABROAD" %}{% endif %}
+      <li class="person-row" id="{{ slug }}"
+          data-sector="{{ sector }}" data-loc="{{ loc }}" data-topic="{{ person.topics | join: ' ' }}"
+          data-search="{{ person.name | append: ' ' | append: person.designation | append: ' ' | append: person.affiliation | append: ' ' | append: person.research | append: ' ' | append: person.lab | downcase | escape }}">
+        {% include avatar.html person=person %}
+        <div>
+          <a class="person-row-name" href="{{ '/people/' | append: slug | append: '/' | relative_url }}">{{ person.name | escape }}</a>
+          <span class="person-row-role">{{ person.designation | escape }}</span>
+          <span class="person-row-inst">{{ person.affiliation | escape }}</span>
+        </div>
+        {% include person-badges.html person=person %}
+        {%- if person.topics %}
+        <div class="person-row-topics" aria-label="Topics">
+          {%- for code in person.topics %}<span class="tag tag-sm" title="{{ site.data.topics | where: 'code', code | map: 'label' | first }}">{{ code }}</span>{% endfor %}
+        </div>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+    <p class="empty-results" id="people-empty" hidden>No researchers match these filters. <button type="button" class="linkish" data-filter-reset>Clear filters</button></p>
+
+    <p class="muted" style="margin-top:2rem;font-size:0.9375rem">
+      Spotted an error on a profile? Use “Suggest an edit” on that person's page. Missing a colleague? Use the
+      <a href="{{ '/contribute/' | relative_url }}">contribution guide</a>, open a
+      <a href="https://github.com/cryptography-research-india/cryptography-research-india.github.io/pulls" target="_blank" rel="noopener">pull request</a>, or email
+      <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>.
     </p>
-
-    <!-- Filters -->
-    <div class="people-filters">
-      <span class="filter-label">Filter:</span>
-      <div class="filter-group">
-        <button class="filter-btn active" data-filter="ALL">All</button>
-        <button class="filter-btn" data-filter="ACADEMIA">Academia</button>
-        <button class="filter-btn" data-filter="INDUSTRY">Industry</button>
-      </div>
-      <div class="filter-group">
-        <button class="filter-btn" data-filter="WORKING_IN_INDIA">In India</button>
-        <button class="filter-btn" data-filter="WORKING_ABROAD">Abroad</button>
-      </div>
-      <input type="search" id="search-people" placeholder="Search by name or area..." autocomplete="off">
-      <span class="people-count" id="people-count"></span>
-    </div>
-
-    {% if site.data.topics.size > 0 %}
-    <details class="topic-filter-details">
-      <summary>Filter by topic</summary>
-      <div class="topic-filter-pills">
-        {% for topic in site.data.topics %}
-          <button class="filter-btn" data-filter="{{ topic.code }}">{{ topic.label }}</button>
-        {% endfor %}
-      </div>
-    </details>
-    {% endif %}
-
-    <!-- People Grid -->
-    {% assign sorted_people = site.data.names-people | sort: "name" %}
-    <div class="people-grid" id="people-grid">
-      {% for person in sorted_people %}
-        {% include person-card.html person=person %}
-      {% endfor %}
-    </div>
-
   </div>
 </section>
-
-{% include person-modal.html %}

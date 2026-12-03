@@ -7,6 +7,8 @@ permalink: /resources/topics/zero-knowledge-proofs/
 <div class="page-hero">
   <div class="page-hero-overlay"></div>
   <div class="container">
+    <a href="{{ '/resources/' | relative_url }}" class="back-link">{% include icons.html name="back" %} All resources</a>
+    <p class="eyebrow">Resources</p>
     <h1 class="page-hero-title">Zero-Knowledge Proofs</h1>
     <p class="page-hero-subtitle">A deep-dive resource list on proving statements without revealing why they're true — coming soon.</p>
   </div>
@@ -15,11 +17,7 @@ permalink: /resources/topics/zero-knowledge-proofs/
 <section class="page-content-section">
   <div class="container">
 
-    <p style="margin-bottom:1.5rem;">
-      <a href="{{ '/resources/' | relative_url }}" style="color:var(--cyan);">&larr; All Resources</a>
-    </p>
-
-    <div class="glass" style="border-radius:var(--radius-lg);padding:2.5rem;text-align:center;">
+    <div class="panel">
       <p style="margin-bottom:1rem;font-size:0.95rem;">This page is under construction. A curated set of courses, papers, textbooks, and libraries on Zero-Knowledge Proofs will be added here soon.</p>
       <p style="margin-bottom:1rem;font-size:0.95rem;">Have a resource to suggest in the meantime? Let us know!</p>
       <a href="https://github.com/cryptography-research-india/cryptography-research-india.github.io/issues/new?template=add-resource.yml"

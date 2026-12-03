@@ -1,689 +1,358 @@
+/* CRIYPT site behaviour. Plain ES5-compatible JS, no dependencies.
+ * Every feature is progressive: without JS the pages show full, unfiltered
+ * content and every control has a plain-link equivalent. */
 (function () {
   'use strict';
 
+  var root = document.documentElement;
+  var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
+  var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
+
+  /* ---------- Live announcements for screen readers ---------- */
+  var live = document.getElementById('live-region');
+  function announce(msg) {
+    if (!live) return;
+    live.textContent = '';
+    setTimeout(function () { live.textContent = msg; }, 30);
+  }
+
   /* ============================================================
-     THEME SWITCHER
+     THEME (Dark / Light / Auto), persisted in localStorage
      ============================================================ */
   var THEME_KEY = 'criypt-theme';
-  var THEME_ICONS = { dark: '🌙', light: '☀️', auto: '💻' };
-
-  var themeToggle = document.getElementById('theme-toggle');
-  var themeToggleBtn = document.getElementById('theme-toggle-btn');
-  var themeToggleIcon = document.getElementById('theme-toggle-icon');
+  var themeBtn = document.getElementById('theme-toggle-btn');
   var themeMenu = document.getElementById('theme-menu');
 
   function applyTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem(THEME_KEY, theme);
-    document.querySelectorAll('[data-theme-btn]').forEach(function (btn) {
-      btn.classList.toggle('active', btn.getAttribute('data-theme-btn') === theme);
+    if (['dark', 'light', 'auto'].indexOf(theme) === -1) theme = 'dark';
+    root.setAttribute('data-theme', theme);
+    try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* private mode */ }
+    $$('[data-theme-btn]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-btn') === theme));
     });
-    if (themeToggleIcon) themeToggleIcon.textContent = THEME_ICONS[theme] || THEME_ICONS.dark;
+    $$('[data-theme-icon]').forEach(function (i) { i.hidden = i.getAttribute('data-theme-icon') !== theme; });
+    if (themeBtn) themeBtn.setAttribute('aria-label', 'Colour theme: ' + theme);
   }
-
-  function closeThemeMenu() {
-    if (!themeMenu) return;
+  function closeThemeMenu(returnFocus) {
+    if (!themeMenu || !themeMenu.classList.contains('open')) return;
     themeMenu.classList.remove('open');
-    if (themeToggleBtn) themeToggleBtn.setAttribute('aria-expanded', 'false');
+    themeBtn.setAttribute('aria-expanded', 'false');
+    if (returnFocus) themeBtn.focus();
   }
-
-  // Restore saved theme on load (before paint to avoid flash)
-  var saved = localStorage.getItem(THEME_KEY) || 'dark';
-  applyTheme(saved);
-
-  // Wire up the toggle button to open/close the theme menu
-  if (themeToggleBtn && themeMenu) {
-    themeToggleBtn.addEventListener('click', function (e) {
+  applyTheme(root.getAttribute('data-theme'));
+  if (themeBtn && themeMenu) {
+    themeBtn.addEventListener('click', function (e) {
       e.stopPropagation();
-      var isOpen = themeMenu.classList.toggle('open');
-      themeToggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      var open = themeMenu.classList.toggle('open');
+      themeBtn.setAttribute('aria-expanded', String(open));
+      if (open) { var cur = $('[aria-pressed="true"]', themeMenu) || $('button', themeMenu); cur.focus(); }
     });
-
-    document.addEventListener('click', function (e) {
-      if (themeToggle && !themeToggle.contains(e.target)) closeThemeMenu();
+    themeMenu.addEventListener('keydown', function (e) {
+      var items = $$('button', themeMenu);
+      var i = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
     });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeThemeMenu();
-    });
+    document.addEventListener('click', function (e) { if (!themeMenu.contains(e.target)) closeThemeMenu(false); });
   }
-
-  // Wire up theme option buttons
-  document.querySelectorAll('[data-theme-btn]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      applyTheme(btn.getAttribute('data-theme-btn'));
-      closeThemeMenu();
+  $$('[data-theme-btn]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      applyTheme(b.getAttribute('data-theme-btn'));
+      if (themeMenu && themeMenu.contains(b)) closeThemeMenu(true);
+      announce('Theme set to ' + b.textContent.trim());
     });
   });
 
   /* ============================================================
-     MOBILE NAV TOGGLE
+     MOBILE NAV
      ============================================================ */
-  var toggle = document.getElementById('nav-toggle');
+  var navToggle = document.getElementById('nav-toggle');
   var navLinks = document.getElementById('nav-links');
-
-  if (toggle && navLinks) {
-    toggle.addEventListener('click', function () {
-      var isOpen = navLinks.classList.toggle('open');
-      toggle.classList.toggle('active', isOpen);
-      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    });
-
-    // Close nav when a link is clicked (mobile)
-    navLinks.querySelectorAll('.nav-link').forEach(function (link) {
-      link.addEventListener('click', function () {
-        navLinks.classList.remove('open');
-        toggle.classList.remove('active');
-        toggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-
-    // Close nav on outside click
+  function setNav(open, focusToggle) {
+    navLinks.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+    if (open) { var first = $('a', navLinks); if (first) first.focus(); }
+    else if (focusToggle) navToggle.focus();
+  }
+  if (navToggle && navLinks) {
+    navToggle.addEventListener('click', function (e) { e.stopPropagation(); setNav(!navLinks.classList.contains('open')); });
     document.addEventListener('click', function (e) {
-      if (!toggle.contains(e.target) && !navLinks.contains(e.target)) {
-        navLinks.classList.remove('open');
-        toggle.classList.remove('active');
-        toggle.setAttribute('aria-expanded', 'false');
-      }
+      if (navLinks.classList.contains('open') && !navLinks.contains(e.target)) setNav(false);
     });
   }
 
-  /* ============================================================
-     SMOOTH SCROLL
-     ============================================================ */
-  document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
-    anchor.addEventListener('click', function (e) {
-      var target = document.querySelector(this.getAttribute('href'));
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      closeThemeMenu(true);
+      if (navLinks && navLinks.classList.contains('open')) setNav(false, true);
+    }
+    // "/" jumps to search (unless typing in a field)
+    if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      var t = e.target;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      var onPage = $('[data-filter-search]') || $('#site-search');
+      e.preventDefault();
+      if (onPage) { onPage.focus(); onPage.select && onPage.select(); }
+      else { var s = document.getElementById('search-trigger'); if (s) location.href = s.href; }
+    }
   });
 
   /* ============================================================
-     CLIPBOARD COPY (shared helper — used by the researcher modal's
-     Copy Email button and the share buttons' Copy Link button)
+     COPY TO CLIPBOARD (emails, BibTeX, share links)
+     [data-copy]="text" | [data-copy-enc]="base64" | [data-copy-target]="id"
+     | .share-btn-copy[data-share-url]
      ============================================================ */
-  function copyTextToClipboard(text, onSuccess, onFail) {
-    // Fallback for browsers/contexts that reject the async Clipboard API
-    // (no permission granted, insecure context, older browser). execCommand
-    // is deprecated but still works synchronously inside a real user
-    // gesture, which every caller of this function is.
-    function fallbackCopy() {
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
       var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      var ok = false;
-      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       document.body.removeChild(ta);
-      return ok;
-    }
-
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(onSuccess, function () {
-        if (fallbackCopy()) onSuccess(); else onFail();
-      });
-    } else if (fallbackCopy()) {
-      onSuccess();
-    } else {
-      onFail();
-    }
+      ok ? resolve() : reject();
+    });
   }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-copy], [data-copy-enc], [data-copy-target], .share-btn-copy');
+    if (!btn) return;
+    var text = btn.getAttribute('data-copy') || btn.getAttribute('data-share-url');
+    var what = 'Text';
+    if (btn.hasAttribute('data-copy-enc')) {
+      try { text = atob(btn.getAttribute('data-copy-enc')); what = 'Email address'; } catch (err) { text = ''; }
+    } else if (btn.hasAttribute('data-copy-target')) {
+      var el = document.getElementById(btn.getAttribute('data-copy-target'));
+      text = el ? el.textContent : ''; what = 'BibTeX';
+    } else if (btn.hasAttribute('data-share-url')) { what = 'Link'; }
+    else if (text && text.indexOf('@') > 0) { what = 'Email address'; }
+    if (!text) return;
+    copyText(text.trim()).then(function () {
+      btn.classList.add('is-copied');
+      announce(what + ' copied to clipboard');
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(function () { btn.classList.remove('is-copied'); }, 1800);
+    }, function () { announce('Copy failed. Select the text and copy it manually.'); });
+  });
 
   /* ============================================================
-     PEOPLE FILTERING
+     DIRECTORY FILTERS (People, Emerging Researchers, Papers)
+     Segmented groups:  [data-filter-group=name] > button[data-value]
+                        -> exact match on item's data-<name>
+     Selects:           [data-filter-select=name] -> token match on data-<name>
+     Search:            [data-filter-search] -> every word in data-search
+     State is mirrored to the query string (?sector=&loc=&topic=&stage=&q=).
      ============================================================ */
-  var filterBtns = document.querySelectorAll('.filter-btn');
-  var personCards = document.querySelectorAll('.person-card');
-  var countDisplay = document.getElementById('people-count');
-  var searchInput = document.getElementById('search-people');
+  var list = $('[data-filter-list]');
+  var form = list ? $('form.filters') : null;
+  if (list && form) {
+    var items = $$(':scope > *', list);
+    var total = items.length;
+    var groups = $$('[data-filter-group]', form);
+    var selects = $$('[data-filter-select]', form);
+    var search = $('[data-filter-search]', form);
+    var countEl = $('.count', form);
+    var empty = list.parentNode.querySelector('.empty-results[id]');
+    var resets = $$('[data-filter-reset]');
+    var state = {};
+    var countTimer;
 
-  function getInitials(name) {
-    return name.split(' ').map(function(w){ return w[0]; }).join('').slice(0,2).toUpperCase();
-  }
-
-  if (filterBtns.length && personCards.length) {
-    var FILTER_GROUPS = [
-      ['ACADEMIA', 'INDUSTRY'],
-      ['WORKING_IN_INDIA', 'WORKING_ABROAD']
-    ];
-
-    // Topic codes (MPC, ZKP, ...) form their own OR-group, read directly off
-    // whatever buttons are actually on the page — the canonical list lives
-    // in _data/topics.yml, not duplicated here.
-    var topicFilterBtns = document.querySelectorAll('.topic-filter-pills [data-filter]');
-    if (topicFilterBtns.length) {
-      FILTER_GROUPS.push(Array.prototype.map.call(topicFilterBtns, function (b) {
-        return b.dataset.filter;
-      }));
+    function readUrl() {
+      var p = new URLSearchParams(location.search);
+      groups.forEach(function (g) { state[g.getAttribute('data-filter-group')] = p.get(g.getAttribute('data-filter-group')) || ''; });
+      selects.forEach(function (s) { state[s.getAttribute('data-filter-select')] = p.get(s.getAttribute('data-filter-select')) || ''; });
+      state.q = p.get('q') || '';
     }
-
-    var activeFilters = new Set();
-
-    // Assign gradient colors to avatars based on index
-    personCards.forEach(function (card, idx) {
-      var avatar = card.querySelector('.person-avatar');
-      if (avatar) {
-        var colors = [
-          'linear-gradient(135deg,#7c3aed,#06b6d4)',
-          'linear-gradient(135deg,#00ff88,#06b6d4)',
-          'linear-gradient(135deg,#f59e0b,#7c3aed)',
-          'linear-gradient(135deg,#06b6d4,#7c3aed)',
-          'linear-gradient(135deg,#7c3aed,#00ff88)',
-          'linear-gradient(135deg,#f59e0b,#06b6d4)'
-        ];
-        avatar.style.background = colors[idx % colors.length];
-      }
-    });
-
-    function updateCards() {
-      var searchQuery = searchInput ? searchInput.value.toLowerCase().trim() : '';
-      var visible = 0;
-
-      personCards.forEach(function (card) {
-        var tags = (card.dataset.tags || '').split(' ');
-        var name = card.dataset.name || '';
-        var research = card.dataset.research || '';
-
-        // Filter check: OR within a group (e.g. Academia + Industry),
-        // AND across groups (e.g. Academia AND In India)
-        var passesFilter = true;
-        FILTER_GROUPS.forEach(function (group) {
-          var groupFilters = group.filter(function (f) { return activeFilters.has(f); });
-          if (groupFilters.length === 0) return;
-          var matchesGroup = groupFilters.some(function (f) { return tags.indexOf(f) !== -1; });
-          if (!matchesGroup) passesFilter = false;
-        });
-
-        // Search check
-        var passesSearch = true;
-        if (searchQuery) {
-          passesSearch = name.indexOf(searchQuery) !== -1 || research.indexOf(searchQuery) !== -1;
-        }
-
-        if (passesFilter && passesSearch) {
-          card.classList.remove('hidden');
-          visible++;
-        } else {
-          card.classList.add('hidden');
-        }
+    function writeUrl() {
+      var p = new URLSearchParams(location.search);
+      Object.keys(state).forEach(function (k) { state[k] ? p.set(k, state[k]) : p.delete(k); });
+      var qs = p.toString();
+      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+    }
+    function syncControls() {
+      groups.forEach(function (g) {
+        var name = g.getAttribute('data-filter-group');
+        $$('button', g).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-value') === state[name])); });
       });
-
-      if (countDisplay) {
-        countDisplay.textContent = visible + ' researcher' + (visible !== 1 ? 's' : '');
-      }
+      selects.forEach(function (s) { s.value = state[s.getAttribute('data-filter-select')]; });
+      if (search) search.value = state.q;
     }
-
-    filterBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var filter = this.dataset.filter;
-
-        if (filter === 'ALL') {
-          activeFilters.clear();
-          filterBtns.forEach(function (b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-        } else {
-          // Deactivate ALL button
-          filterBtns.forEach(function (b) {
-            if (b.dataset.filter === 'ALL') b.classList.remove('active');
-          });
-
-          if (this.classList.contains('active')) {
-            this.classList.remove('active');
-            activeFilters.delete(filter);
-            // If nothing active, reactivate ALL
-            if (activeFilters.size === 0) {
-              filterBtns.forEach(function (b) {
-                if (b.dataset.filter === 'ALL') b.classList.add('active');
-              });
-            }
-          } else {
-            this.classList.add('active');
-            activeFilters.add(filter);
+    function matches(item) {
+      for (var i = 0; i < groups.length; i++) {
+        var name = groups[i].getAttribute('data-filter-group');
+        if (state[name] && item.getAttribute('data-' + name) !== state[name]) return false;
+      }
+      for (var j = 0; j < selects.length; j++) {
+        var sname = selects[j].getAttribute('data-filter-select');
+        if (state[sname] && (' ' + (item.getAttribute('data-' + sname) || '') + ' ').indexOf(' ' + state[sname] + ' ') === -1) return false;
+      }
+      if (state.q) {
+        var hay = item.getAttribute('data-search') || '';
+        var words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+        for (var k = 0; k < words.length; k++) if (hay.indexOf(words[k]) === -1) return false;
+      }
+      return true;
+    }
+    function apply(fromUser) {
+      var shown = 0;
+      items.forEach(function (item) {
+        var ok = matches(item);
+        if (ok) {
+          shown++;
+          if (item.hidden && fromUser && !reduceMotion) {
+            item.classList.remove('is-entering'); void item.offsetWidth; item.classList.add('is-entering');
           }
         }
+        item.hidden = !ok;
+      });
+      var active = Object.keys(state).some(function (k) { return state[k]; });
+      resets.forEach(function (r) { if (r.closest('form')) r.hidden = !active; });
+      if (empty) empty.hidden = shown !== 0;
+      if (countEl) {
+        // Debounce the live-region text so screen readers aren't flooded while typing.
+        clearTimeout(countTimer);
+        countTimer = setTimeout(function () { countEl.textContent = shown + ' of ' + total; }, fromUser ? 250 : 0);
+      }
+      if (fromUser) writeUrl();
+    }
 
-        updateCards();
+    groups.forEach(function (g) {
+      g.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-value]'); if (!b) return;
+        state[g.getAttribute('data-filter-group')] = b.getAttribute('data-value');
+        syncControls(); apply(true);
+      });
+    });
+    selects.forEach(function (s) {
+      s.addEventListener('change', function () { state[s.getAttribute('data-filter-select')] = s.value; apply(true); });
+    });
+    if (search) search.addEventListener('input', function () { state.q = search.value.trim(); apply(true); });
+    resets.forEach(function (r) {
+      r.addEventListener('click', function () {
+        Object.keys(state).forEach(function (k) { state[k] = ''; });
+        syncControls(); apply(true);
+        (search || $('button', form)).focus();
       });
     });
 
-    // Search
-    if (searchInput) {
-      searchInput.addEventListener('input', updateCards);
-    }
+    readUrl(); syncControls(); apply(false);
 
-    // Initial state
-    updateCards();
+    /* ----- Deep links: /people/#slug, /emerging-researchers/#slug ----- */
+    function highlightHash() {
+      if (!location.hash) return;
+      var id = decodeURIComponent(location.hash.slice(1));
+      var target = document.getElementById(id);
+      if (!target || target.parentNode !== list) return;
+      if (target.hidden) { Object.keys(state).forEach(function (k) { state[k] = ''; }); syncControls(); apply(true); }
+      $$('.is-target', list).forEach(function (el) { el.classList.remove('is-target'); });
+      // Rows use content-visibility:auto; an off-screen (skipped) row can't take
+      // focus, so render this one before scrolling/focusing it.
+      target.style.contentVisibility = 'visible';
+      void target.offsetWidth;
+      target.classList.add('is-target');
+      target.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+      var link = $('a', target);
+      (link || target).focus({ preventScroll: true });
+    }
+    window.addEventListener('hashchange', highlightHash);
+    // On first load the browser runs its own fragment scroll after our
+    // deferred script, which drops focus back to <body>; highlight after it.
+    if (document.readyState === 'complete') highlightHash();
+    else window.addEventListener('load', function () { setTimeout(highlightHash, 0); });
   }
 
   /* ============================================================
-     RESEARCHER DETAIL MODAL
+     MOTION: reveal-on-scroll and stat counters.
+     Skipped entirely under prefers-reduced-motion (final values are
+     already in the HTML).
      ============================================================ */
-  var modalOverlay = document.getElementById('person-modal-overlay');
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    var revealEls = $$('[data-reveal]');
+    var vh = window.innerHeight;
+    // Content already on screen at load is shown immediately (no animation),
+    // so nothing above the fold waits on JS.
+    revealEls.forEach(function (el) { if (el.getBoundingClientRect().top < vh) el.classList.add('is-in'); });
+    root.classList.add('motion-ready');
+    var ro = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); ro.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    revealEls.forEach(function (el) { if (!el.classList.contains('is-in')) ro.observe(el); });
 
-  if (modalOverlay && personCards.length) {
-    var modalAvatar = document.getElementById('person-modal-avatar');
-    var modalName = document.getElementById('person-modal-name');
-    var modalDesignation = document.getElementById('person-modal-designation');
-    var modalAffiliation = document.getElementById('person-modal-affiliation');
-    var modalTags = document.getElementById('person-modal-tags');
-    var modalResearch = document.getElementById('person-modal-research');
-    var modalFooter = document.getElementById('person-modal-footer');
-    var modalCloseBtn = document.getElementById('person-modal-close');
-    var modalEditBtn = document.getElementById('person-modal-edit');
-    var lastFocused = null;
-
-    var EDIT_ISSUE_BASE = 'https://github.com/cryptography-research-india/cryptography-research-india.github.io/issues/new';
-
-    // Builds a link to the "Edit My Profile" issue form. Deliberately
-    // pre-fills ONLY the title and name — just enough for the automation to
-    // identify the right researcher — rather than every known field.
-    //
-    // An earlier version pre-filled every field GitHub's issue-form
-    // query-param mechanism supports (email, ORCID, links, etc.), but
-    // GitHub's issue-forms client has a bug where a pre-filled field fights
-    // edits: typing a replacement value gets silently reverted back to the
-    // pre-filled one, even well after the page has settled (confirmed by
-    // hand, not just a load-time race). That makes pre-filling actively
-    // harmful for the most common edit case — changing a value that's
-    // already wrong — so anything beyond name/title is intentionally left
-    // for the person to type themselves.
-    function buildEditProfileUrl(person) {
-      var params = ['template=edit-researcher.yml'];
-      function add(id, value) {
-        if (value) params.push(id + '=' + encodeURIComponent(value));
-      }
-      add('title', person.name ? '[Edit Profile]: ' + person.name : null);
-      add('name', person.name);
-      return EDIT_ISSUE_BASE + '?' + params.join('&');
-    }
-
-    var TAG_LABELS = {
-      ACADEMIA: ['Academia', 'badge-purple'],
-      INDUSTRY: ['Industry', 'badge-amber'],
-      WORKING_IN_INDIA: ['In India', 'badge-green'],
-      WORKING_ABROAD: ['Abroad', 'badge-cyan']
-    };
-
-    function websiteIcon() {
-      return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
-    }
-
-    function labIcon() {
-      return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>';
-    }
-
-    function linkedinIcon() {
-      return '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>';
-    }
-
-    function copyIcon() {
-      return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
-    }
-
-    function checkIcon() {
-      return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>';
-    }
-
-    function openModal(person, avatarBackground, card) {
-      modalName.textContent = person.name || '';
-      modalDesignation.textContent = person.designation || '';
-      modalAffiliation.textContent = person.affiliation || '';
-
-      modalAvatar.innerHTML = '';
-      modalAvatar.style.background = avatarBackground || '';
-      if (person.photo) {
-        var img = document.createElement('img');
-        img.src = person.photo;
-        img.alt = person.name || '';
-        img.className = 'avatar-photo';
-        modalAvatar.appendChild(img);
-      } else {
-        var span = document.createElement('span');
-        span.className = 'avatar-initials';
-        span.textContent = getInitials(person.name || '');
-        modalAvatar.appendChild(span);
-      }
-
-      modalTags.innerHTML = '';
-      (person.tags || []).forEach(function (tag) {
-        var info = TAG_LABELS[tag];
-        if (!info) return;
-        var el = document.createElement('span');
-        el.className = 'badge ' + info[1];
-        el.textContent = info[0];
-        modalTags.appendChild(el);
-      });
-
-      modalResearch.innerHTML = '';
-      (person.research ? person.research.split(', ') : []).forEach(function (area) {
-        var el = document.createElement('span');
-        el.className = 'tag tag-research';
-        el.textContent = area;
-        modalResearch.appendChild(el);
-      });
-
-      modalFooter.innerHTML = '';
-
-      function addLink(href, label, iconSvg) {
-        if (!href) return;
-        var a = document.createElement('a');
-        a.href = href;
-        a.target = '_blank';
-        a.rel = 'noopener';
-        a.className = 'btn btn-ghost btn-sm';
-        a.innerHTML = iconSvg + ' ' + label;
-        modalFooter.appendChild(a);
-      }
-
-      addLink(person.webpage, 'Website', websiteIcon());
-      addLink(person.webpagelab, 'Lab', labIcon());
-      addLink(person.scholar, 'Google Scholar', websiteIcon());
-      addLink(person.dblp, 'DBLP', websiteIcon());
-      if (person.orcid) {
-        var orcidHref = /^https?:\/\//.test(person.orcid) ? person.orcid : 'https://orcid.org/' + person.orcid;
-        addLink(orcidHref, 'ORCID', websiteIcon());
-      }
-      addLink('https://eprint.iacr.org/search?q=' + encodeURIComponent(person.name || ''), 'ePrint', websiteIcon());
-      addLink(person.linkedin, 'LinkedIn', linkedinIcon());
-
-      // Email is deliberately never present in `person` — it's excluded from
-      // the data-person JSON blob (see person-card.html and
-      // _plugins/person_filters.rb) so it never sits in plain HTML. It's
-      // decoded here, only at the moment this specific modal opens, from the
-      // card's own base64 attribute, and rendered as copy-to-clipboard rather
-      // than a mailto: link or visible text.
-      var emailEnc = card ? card.dataset.emailEnc : '';
-      var email = '';
-      if (emailEnc) {
-        try { email = atob(emailEnc); } catch (e) { email = ''; }
-        if (email) {
-          var copyBtn = document.createElement('button');
-          copyBtn.type = 'button';
-          copyBtn.className = 'btn btn-ghost btn-sm';
-          copyBtn.innerHTML = copyIcon() + ' Copy Email';
-
-          copyBtn.addEventListener('click', function () {
-            copyTextToClipboard(email, function () {
-              copyBtn.innerHTML = checkIcon() + ' Copied!';
-              setTimeout(function () {
-                copyBtn.innerHTML = copyIcon() + ' Copy Email';
-              }, 1800);
-            }, function () {
-              copyBtn.textContent = 'Copy failed — ' + email;
-            });
-          });
-          modalFooter.appendChild(copyBtn);
+    var counters = $$('[data-count]');
+    var co = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        co.unobserve(en.target);
+        var el = en.target, end = parseInt(el.getAttribute('data-count'), 10), start = null, dur = 900;
+        if (!(end > 0)) return;
+        // Reserve the final width so the count-up never shifts layout.
+        el.style.minWidth = el.offsetWidth + 'px';
+        if (getComputedStyle(el).display === 'inline') el.style.display = 'inline-block';
+        function step(ts) {
+          if (start === null) start = ts;
+          var t = Math.min(1, (ts - start) / dur);
+          var eased = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+          el.textContent = String(Math.round(end * eased));
+          if (t < 1) requestAnimationFrame(step); else el.textContent = String(end);
         }
-      }
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(function (c) { co.observe(c); });
+  }
 
-      if (modalEditBtn) {
-        modalEditBtn.href = buildEditProfileUrl(person);
-      }
+  /* ============================================================
+     RESOURCES: "Show all" dialog for long categories
+     ============================================================ */
+  var LIMIT = 5;
+  var overlay = document.getElementById('resource-modal-overlay');
+  var rCards = $$('.resource-card.capped');
+  if (overlay && rCards.length) {
+    var mIcon = document.getElementById('resource-modal-icon');
+    var mTitle = document.getElementById('resource-modal-title');
+    var mDesc = document.getElementById('resource-modal-desc');
+    var mList = document.getElementById('resource-modal-list');
+    var mClose = document.getElementById('resource-modal-close');
+    var lastFocus = null;
 
-      if (card && card.dataset.slug) {
-        history.replaceState(null, '', '#' + card.dataset.slug);
-      }
-
-      lastFocused = document.activeElement;
-      modalOverlay.classList.add('open');
-      document.body.classList.add('modal-open');
-      modalCloseBtn.focus();
+    function openModal(card) {
+      var icon = $('.resource-card-icon', card), title = $('h3', card), desc = $('p', card), ul = $('.resource-list', card);
+      mIcon.innerHTML = icon ? icon.innerHTML : '';
+      mTitle.textContent = title ? title.textContent : '';
+      mDesc.textContent = desc ? desc.textContent : '';
+      mList.innerHTML = ul ? ul.innerHTML : '';
+      lastFocus = document.activeElement;
+      overlay.classList.add('open');
+      overlay.removeAttribute('aria-hidden');
+      mClose.focus();
     }
-
     function closeModal() {
-      modalOverlay.classList.remove('open');
-      document.body.classList.remove('modal-open');
-      if (location.hash) {
-        history.replaceState(null, '', location.pathname + location.search);
-      }
-      if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden', 'true');
+      if (lastFocus) lastFocus.focus();
     }
-
-    function openCardModal(card) {
-      var raw = card.dataset.person;
-      if (!raw) return;
-      var person;
-      try {
-        person = JSON.parse(raw);
-      } catch (e) {
-        return;
-      }
-      var avatar = card.querySelector('.person-avatar');
-      openModal(person, avatar ? avatar.style.background : '', card);
-    }
-
-    // Each card is a real <a href="/people/#slug"> (see person-card.html) so
-    // it works with no JS at all — right-click/middle-click/ctrl-click all
-    // behave exactly as a link should, and on pages without a modal (the
-    // homepage's featured grid) it's just a normal navigation to that
-    // person's deep-linked profile. Here, where a modal exists, the click is
-    // intercepted to open it in place instead of navigating away. Native
-    // anchor behavior already fires this same 'click' handler for Enter, so
-    // no separate keydown handling is needed.
-    personCards.forEach(function (card) {
-      card.addEventListener('click', function (e) {
-        e.preventDefault();
-        openCardModal(card);
-      });
+    overlay.setAttribute('aria-hidden', 'true');
+    rCards.forEach(function (card) {
+      var n = $$('.resource-list li', card).length;
+      if (n <= LIMIT) return;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn btn-sm resource-more';
+      b.textContent = 'Show all ' + n;
+      b.setAttribute('aria-haspopup', 'dialog');
+      b.addEventListener('click', function () { openModal(card); });
+      card.appendChild(b);
     });
-
-    modalCloseBtn.addEventListener('click', closeModal);
-
-    modalOverlay.addEventListener('click', function (e) {
-      if (e.target === modalOverlay) closeModal();
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && modalOverlay.classList.contains('open')) closeModal();
-    });
-
-    // Deep-linkable profiles: /people/#slug (or the homepage's featured
-    // grid, which uses the same cards) opens that researcher's modal
-    // directly on load.
-    if (location.hash) {
-      var initialSlug = decodeURIComponent(location.hash.slice(1));
-      for (var ci = 0; ci < personCards.length; ci++) {
-        if (personCards[ci].dataset.slug === initialSlug) {
-          openCardModal(personCards[ci]);
-          break;
-        }
-      }
-    }
-  }
-
-  /* ============================================================
-     RESOURCE CATEGORY MODAL
-     ============================================================ */
-  var RESOURCE_VISIBLE_LIMIT = 5;
-  var resourceCards = document.querySelectorAll('.resource-card.capped');
-  var resourceModalOverlay = document.getElementById('resource-modal-overlay');
-
-  if (resourceModalOverlay && resourceCards.length) {
-    var resourceModalIcon = document.getElementById('resource-modal-icon');
-    var resourceModalTitle = document.getElementById('resource-modal-title');
-    var resourceModalDesc = document.getElementById('resource-modal-desc');
-    var resourceModalList = document.getElementById('resource-modal-list');
-    var resourceModalCloseBtn = document.getElementById('resource-modal-close');
-    var resourceLastFocused = null;
-
-    resourceCards.forEach(function (card) {
-      var links = card.querySelectorAll('.resource-list li');
-      if (links.length > RESOURCE_VISIBLE_LIMIT) {
-        var hint = document.createElement('span');
-        hint.className = 'resource-more-hint';
-        hint.textContent = '+' + (links.length - RESOURCE_VISIBLE_LIMIT) + ' more — click to view all';
-        card.appendChild(hint);
+    mClose.addEventListener('click', closeModal);
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
+    overlay.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'Tab') { // keep focus inside the dialog
+        var f = $$('a, button', overlay), first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     });
-
-    function openResourceModal(card) {
-      var icon = card.querySelector('.resource-card-icon');
-      var title = card.querySelector('h3');
-      var desc = card.querySelector('p');
-      var list = card.querySelector('.resource-list');
-
-      resourceModalIcon.innerHTML = icon ? icon.innerHTML : '';
-      resourceModalIcon.style.background = icon ? icon.style.background : '';
-      resourceModalTitle.textContent = title ? title.textContent : '';
-      resourceModalDesc.textContent = desc ? desc.textContent : '';
-      resourceModalList.innerHTML = list ? list.innerHTML : '';
-
-      resourceLastFocused = document.activeElement;
-      resourceModalOverlay.classList.add('open');
-      document.body.classList.add('modal-open');
-      resourceModalCloseBtn.focus();
-    }
-
-    function closeResourceModal() {
-      resourceModalOverlay.classList.remove('open');
-      document.body.classList.remove('modal-open');
-      if (resourceLastFocused && typeof resourceLastFocused.focus === 'function') resourceLastFocused.focus();
-    }
-
-    resourceCards.forEach(function (card) {
-      card.addEventListener('click', function (e) {
-        if (e.target.closest('a')) return;
-        openResourceModal(card);
-      });
-
-      card.addEventListener('keydown', function (e) {
-        if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('a')) {
-          e.preventDefault();
-          openResourceModal(card);
-        }
-      });
-    });
-
-    resourceModalCloseBtn.addEventListener('click', closeResourceModal);
-
-    resourceModalOverlay.addEventListener('click', function (e) {
-      if (e.target === resourceModalOverlay) closeResourceModal();
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && resourceModalOverlay.classList.contains('open')) closeResourceModal();
-    });
   }
-
-  /* ============================================================
-     SHUFFLE FEATURED PEOPLE (home page only)
-     ============================================================ */
-  var featuredGrid = document.getElementById('featured-grid');
-  if (featuredGrid) {
-    var cards = Array.from(featuredGrid.querySelectorAll('.person-card'));
-    // Fisher-Yates shuffle
-    for (var i = cards.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var tmp = cards[i]; cards[i] = cards[j]; cards[j] = tmp;
-    }
-    // Re-append in shuffled order, show only first 6
-    cards.forEach(function (card, i) {
-      card.style.display = i < 6 ? '' : 'none';
-      featuredGrid.appendChild(card);
-    });
-  }
-
-  /* ============================================================
-     STAGGER ANIMATION ON CARDS
-     ============================================================ */
-  var animCards = document.querySelectorAll('.person-card, .post-card, .resource-card');
-  animCards.forEach(function (card, i) {
-    card.style.animationDelay = (i * 60) + 'ms';
-  });
-
-  /* ============================================================
-     NAVBAR SCROLL SHADOW
-     ============================================================ */
-  var header = document.getElementById('site-header');
-  if (header) {
-    window.addEventListener('scroll', function () {
-      if (window.scrollY > 10) {
-        header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.4)';
-      } else {
-        header.style.boxShadow = '';
-      }
-    }, { passive: true });
-  }
-
-  /* ============================================================
-     SHARE BUTTONS — Copy Link
-     (the X/LinkedIn/WhatsApp buttons are plain share-intent links
-     and need no JS; only Copy Link needs one)
-     ============================================================ */
-  document.querySelectorAll('.share-btn-copy').forEach(function (btn) {
-    var url = btn.getAttribute('data-share-url');
-    if (!url) return;
-
-    btn.addEventListener('click', function () {
-      copyTextToClipboard(url, function () {
-        btn.classList.add('copied');
-        btn.setAttribute('aria-label', 'Link copied');
-        setTimeout(function () {
-          btn.classList.remove('copied');
-          btn.setAttribute('aria-label', 'Copy link');
-        }, 1800);
-      }, function () {
-        btn.setAttribute('aria-label', 'Copy failed — select and copy the URL manually');
-      });
-    });
-  });
-
-  /* ============================================================
-     EMERGING RESEARCHERS — filter + search
-     A separate, self-contained block rather than reusing the People
-     page's filter/search (which is keyed to `.person-card`/`.filter-btn`
-     and gates its own setup on both existing — reusing those classes
-     here would either misfire that logic or silently no-op since this
-     page has no `.person-card` elements).
-     ============================================================ */
-  var emergingFilterBtns = document.querySelectorAll('.emerging-filter-btn');
-  var emergingRows = document.querySelectorAll('.emerging-row');
-
-  if (emergingRows.length) {
-    var emergingSearch = document.getElementById('emerging-search');
-    var emergingCount = document.getElementById('emerging-count');
-    var activeEmergingFilter = 'ALL';
-
-    function updateEmergingRows() {
-      var query = emergingSearch ? emergingSearch.value.toLowerCase().trim() : '';
-      var visible = 0;
-
-      emergingRows.forEach(function (row) {
-        var passesFilter = activeEmergingFilter === 'ALL' || row.dataset.position === activeEmergingFilter;
-        var passesSearch = !query
-          || (row.dataset.name || '').indexOf(query) !== -1
-          || (row.dataset.institution || '').indexOf(query) !== -1
-          || (row.dataset.research || '').indexOf(query) !== -1;
-
-        if (passesFilter && passesSearch) {
-          row.classList.remove('hidden');
-          visible++;
-        } else {
-          row.classList.add('hidden');
-        }
-      });
-
-      if (emergingCount) emergingCount.textContent = visible + ' researcher' + (visible !== 1 ? 's' : '');
-    }
-
-    emergingFilterBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        emergingFilterBtns.forEach(function (b) { b.classList.remove('active'); });
-        btn.classList.add('active');
-        activeEmergingFilter = btn.dataset.filter;
-        updateEmergingRows();
-      });
-    });
-
-    if (emergingSearch) emergingSearch.addEventListener('input', updateEmergingRows);
-
-    updateEmergingRows();
-  }
-
 })();

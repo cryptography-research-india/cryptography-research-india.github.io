@@ -1,0 +1,34 @@
+---
+layout: null
+permalink: /search.json
+sitemap: false
+---
+{%- assign out = "" | split: "," -%}
+[
+{%- for p in site.data.names-people -%}
+  {%- assign slug = p.name | slugify -%}
+  {"k":"Person","t":{{ p.name | jsonify }},"u":{{ '/people/' | append: slug | append: '/' | relative_url | jsonify }},"s":{{ p.designation | append: ' · ' | append: p.affiliation | jsonify }},"x":{{ p.name | append: ' ' | append: p.affiliation | append: ' ' | append: p.research | append: ' ' | append: p.lab | append: ' ' | append: p.topics | downcase | jsonify }}},
+{%- endfor -%}
+{%- for e in site.data.grad-postdocs -%}
+  {%- assign slug = e.name | slugify -%}
+  {"k":"Emerging researcher","t":{{ e.name | jsonify }},"u":{{ '/emerging-researchers/' | relative_url | append: '#' | append: slug | jsonify }},"s":{{ e.position | append: ' · ' | append: e.institution | jsonify }},"x":{{ e.name | append: ' ' | append: e.institution | append: ' ' | append: e.research | append: ' ' | append: e.advisor | downcase | jsonify }}},
+{%- endfor -%}
+{%- assign labs = site.data.names-people | where_exp: "p", "p.lab" | group_by: "lab" -%}
+{%- for g in labs -%}
+  {"k":"Lab","t":{{ g.name | jsonify }},"u":{{ '/labs/' | relative_url | append: '#lab-' | append: g.name | slugify | jsonify }},"s":{{ g.items.first.affiliation | jsonify }},"x":{{ g.name | append: ' ' | append: g.items.first.affiliation | downcase | jsonify }}},
+{%- endfor -%}
+{%- for paper in site.data.papers -%}
+  {%- capture names %}{% for a in paper.authors %}{{ a.name }}, {% endfor %}{% endcapture -%}
+  {"k":"Paper","t":{{ paper.title | tex_plain | jsonify }},"u":{{ '/papers/' | append: paper.slug | append: '/' | relative_url | jsonify }},"s":{{ 'ePrint ' | append: paper.id | append: ' · ' | append: names | jsonify }},"x":{{ paper.id | append: ' ' | append: paper.title | append: ' ' | append: names | append: ' ' | append: paper.category | downcase | jsonify }}},
+{%- endfor -%}
+{%- for post in site.posts -%}
+  {"k":"Post","t":{{ post.title | jsonify }},"u":{{ post.url | relative_url | jsonify }},"s":{{ post.excerpt | strip_html | strip_newlines | truncate: 120 | jsonify }},"x":{{ post.title | append: ' ' | append: post.tags | append: ' ' | append: post.categories | downcase | jsonify }}},
+{%- endfor -%}
+{%- for c in site.collaborations -%}
+  {"k":{% if c.is_closed %}"Collaboration (closed)"{% else %}"Collaboration"{% endif %},"t":{{ c.title | jsonify }},"u":{{ c.url | relative_url | jsonify }},"s":{{ c.name | append: ' · ' | append: c.affiliation | jsonify }},"x":{{ c.title | append: ' ' | append: c.name | append: ' ' | append: c.areas | downcase | jsonify }}},
+{%- endfor -%}
+{%- for pos in site.positions -%}
+  {"k":{% if pos.is_closed %}"Position (closed)"{% else %}"Position"{% endif %},"t":{{ pos.title | jsonify }},"u":{{ pos.url | relative_url | jsonify }},"s":{{ pos.organization | jsonify }},"x":{{ pos.title | append: ' ' | append: pos.organization | append: ' ' | append: pos.location | downcase | jsonify }}},
+{%- endfor -%}
+{"k":"Page","t":"Contribute","u":{{ '/contribute/' | relative_url | jsonify }},"s":"Add yourself or contribute a position, lab, collaboration, post or resource","x":"contribute add yourself submit join people emerging researchers students"}
+]

@@ -1,0 +1,40 @@
+name: Close My Collaboration Request
+description: Found a collaborator or no longer looking? Close your request before its "open until" date.
+title: "[Close Collaboration]: "
+labels: ["close-collaboration"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This moves your request to **Past collaboration requests** on the [Collaborations page](https://cryptography-research-india.github.io/collaborations/). It stays visible there for reference, without the "Get in touch" button.
+
+        A pull request is opened automatically and a maintainer merges it once they've confirmed the request is yours.
+
+  - type: input
+    id: collab_url
+    attributes:
+      label: Link to your collaboration request
+      description: The page of the request you want to close (open it on the site and copy the address).
+      placeholder: https://cryptography-research-india.github.io/collaborations/your-request/
+    validations:
+      required: true
+
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Why are you closing it?
+      options:
+        - Found a collaborator
+        - No longer looking
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: contact
+    attributes:
+      label: Contact email on the request
+      description: The email address you used when posting it. It's only used to confirm the request is yours.
+      placeholder: you@institution.ac.in
+    validations:
+      required: true

@@ -21,6 +21,15 @@ paginate_path: /posts/page:num/
 include:
   - _pages
 
+exclude:
+  - README.md
+  - LICENSE
+  - LICENSE-CONTENT
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
+
 # Plugins
 plugins:
   - jekyll-paginate
@@ -59,6 +68,10 @@ defaults:
       path: "_pages"
     values:
       layout: page
+
+# Collaboration requests without an `expires` date close this many days
+# after they were posted (see _plugins/listing_status.rb).
+collaborations_default_open_days: 183
 
 # Giscus comments
 giscus:

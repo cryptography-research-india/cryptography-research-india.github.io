@@ -7,6 +7,8 @@ on:
       - "_data/topics.yml"
       - "_data/grad-postdocs.yml"
       - "_data/recent_papers.yml"
+      - "_data/papers.yml"
+      - ".github/scripts/validate_submissions.rb"
       - "_collaborations/**"
       - "_positions/**"
       - "_posts/**"

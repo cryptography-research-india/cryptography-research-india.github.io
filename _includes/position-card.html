@@ -1,5 +1,5 @@
 {% assign pos = include.position %}
-{% assign closed = include.closed %}
+{% assign closed = pos.is_closed %}
 {% assign pos_anchor = "position-" | append: pos.slug %}
 <article class="position-card glass{% if closed %} position-card-closed{% endif %}" id="{{ pos_anchor }}">
   <div class="position-card-header">
@@ -8,11 +8,11 @@
       <p class="position-card-org">{{ pos.organization | escape }}{% if pos.location %} &middot; {{ pos.location | escape }}{% endif %}</p>
     </div>
     {% if closed %}
-      <span class="badge position-badge-closed">Closed</span>
+      <span class="badge badge-closed">{% if pos.closed_reason == "Position filled" %}Filled{% else %}Closed{% endif %}</span>
     {% elsif pos.deadline %}
-      <span class="badge badge-green">Open</span>
+      <span class="badge badge-open">Open</span>
     {% else %}
-      <span class="badge badge-cyan">Rolling</span>
+      <span class="badge badge-open">Rolling</span>
     {% endif %}
   </div>
 
@@ -31,11 +31,13 @@
 
   <div class="position-card-footer">
     <a href="{{ pos.url | relative_url }}" class="btn btn-ghost btn-sm">Read more</a>
+    {%- unless closed %}
     <a href="{{ pos.link | escape }}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
       Apply
     </a>
-    {% if pos.contact %}
+    {%- endunless %}
+    {% if pos.contact and closed != true %}
     <a href="mailto:{{ pos.contact | escape }}" class="btn btn-ghost btn-sm">Contact</a>
     {% endif %}
   </div>

@@ -219,11 +219,46 @@ jobs:
               });
             }
 
+            // "Moving from Emerging Researchers": remove the matching entry from
+            // _data/grad-postdocs.yml in the same PR, so nobody is on both lists
+            // (validate_submissions.rb fails CI if they are).
+            const role = field('Current position');
+            const graduating = checkedOptions('Moving from Emerging Researchers').length > 0;
+            let gradNote = '';
+            if (graduating) {
+              const norm = s => String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+                .replace(/^(dr|prof)\.?\s+/i, '').replace(/\s+/g, ' ').trim().toLowerCase();
+              const { data: gradFile } = await github.rest.repos.getContent({
+                ...context.repo, path: '_data/grad-postdocs.yml', ref: branch,
+              });
+              const gradText = Buffer.from(gradFile.content, 'base64').toString('utf8');
+              const parts = gradText.split(/\n(?=- name:)/);
+              const kept = parts.filter(part => {
+                if (!part.startsWith('- name:')) return true; // header comments
+                const m = part.match(/^- name:\s*(.+)$/m);
+                const entryName = m ? m[1].trim().replace(/^["']|["']$/g, '') : '';
+                return norm(entryName) !== norm(name);
+              });
+              if (kept.length < parts.length) {
+                await github.rest.repos.createOrUpdateFileContents({
+                  ...context.repo,
+                  path: '_data/grad-postdocs.yml',
+                  message: `Move ${name} from Emerging Researchers to People`,
+                  content: Buffer.from(kept.join('\n')).toString('base64'),
+                  sha: gradFile.sha,
+                  branch,
+                });
+                gradNote = `\n\n**Moved from Emerging Researchers:** the matching entry in \`_data/grad-postdocs.yml\` is removed in this PR.`;
+              } else {
+                gradNote = `\n\n⚠️ **Asked to remove an Emerging Researchers entry, but none named "${name}" was found.** Check \`_data/grad-postdocs.yml\` by hand; CI fails if the same person is on both lists.`;
+              }
+            }
+
             // Open PR
             const pr = await github.rest.pulls.create({
               ...context.repo,
               title: `Add researcher: ${name}`,
-              body: `Submitted via [Issue #${issue.number}](${issue.html_url}) by @${issue.user.login}.\n\n**Entry preview:**\n\`\`\`yaml\n${yaml}\`\`\`\n\n### Checklist\n- [ ] Name and affiliation are correct\n- [ ] Research areas are accurate\n- [ ] Tags are appropriate`,
+              body: `Submitted via [Issue #${issue.number}](${issue.html_url}) by @${issue.user.login}.\n\n**Current position (from form):** ${role || 'not given'}${gradNote}\n\n**Entry preview:**\n\`\`\`yaml\n${yaml}\`\`\`\n\n### Checklist\n- [ ] Name and affiliation are correct\n- [ ] Person is faculty / permanent / industry (students, pre-docs and postdocs belong on Emerging Researchers)\n- [ ] Research areas are accurate\n- [ ] Tags are appropriate`,
               head: branch,
               base: 'master',
             });
@@ -819,6 +854,7 @@ jobs:
             const description = field('Description');
             const contact     = field('Contact Email');
             const webpage     = field('Personal / Lab Webpage \\(optional\\)');
+            const duration    = field('How long should this stay open\\?');
 
             if (!name || !topic || !description || !contact) {
               await github.rest.issues.createComment({
@@ -848,6 +884,12 @@ jobs:
             }
 
             const date = new Date().toISOString().split('T')[0];
+            // "How long should this stay open?" -> expires (last open day).
+            // Unparseable/missing answers fall back to 6 months.
+            const openMonths = Math.min(12, Math.max(1, parseInt((duration.match(/(\d+)/) || [])[1], 10) || 6));
+            const expiresAt = new Date(date + 'T00:00:00Z');
+            expiresAt.setUTCMonth(expiresAt.getUTCMonth() + openMonths);
+            const expires = expiresAt.toISOString().split('T')[0];
             const slug = topic.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
             const filename = `_collaborations/${date}-${slug}.md`;
 
@@ -861,7 +903,7 @@ jobs:
             }
             frontmatter += `seeking: ${yamlStr(seeking)}\ncontact: ${yamlStr(contact)}\n`;
             if (webpage && webpage !== '_No response_') frontmatter += `webpage: ${yamlStr(webpage)}\n`;
-            frontmatter += `date: ${date}\n---\n\n${escapeHtml(description)}\n`;
+            frontmatter += `date: ${date}\nexpires: ${expires}\n---\n\n${escapeHtml(description)}\n`;
             const content = frontmatter;
 
             const branch = `submission/collaboration-${issue.number}`;
@@ -879,7 +921,7 @@ jobs:
             const pr = await github.rest.pulls.create({
               ...context.repo,
               title: `Collaboration: ${topic}`,
-              body: `Submitted via [Issue #${issue.number}](${issue.html_url}) by @${issue.user.login}.\n\n**Posted by:** ${name} (${affiliation})\n**Seeking:** ${seeking}\n\n### Checklist\n- [ ] Description is appropriate\n- [ ] Contact email is correct\n- [ ] Research areas are accurate`,
+              body: `Submitted via [Issue #${issue.number}](${issue.html_url}) by @${issue.user.login}.\n\n**Posted by:** ${name} (${affiliation})\n**Seeking:** ${seeking}\n**Open until:** ${expires} (${openMonths} month${openMonths === 1 ? '' : 's'})\n\n### Checklist\n- [ ] Description is appropriate\n- [ ] Contact email is correct\n- [ ] Research areas are accurate`,
               head: branch,
               base: 'master',
             });
@@ -889,6 +931,132 @@ jobs:
               issue_number: issue.number,
               body: `✅ Your collaboration post has been submitted for review: ${pr.data.html_url}\n\nOnce merged, it will appear on the [Collaborations page](https://cryptography-research-india.github.io/collaborations/). Thank you for sharing your work with the community! 🤝`,
             });
+
+  # ── Close a collaboration request / position early ─────────────────────────
+  # One job for both "Close My Collaboration Request" and "Close a Position".
+  # Adds `status: closed` (+ closed_on / closed_reason) to the listing's file
+  # in a PR. A maintainer merges it after confirming the issue author posted
+  # it; the email match below is a hint, not authentication.
+  close-listing:
+    if: contains(github.event.issue.labels.*.name, 'close-collaboration') || contains(github.event.issue.labels.*.name, 'close-position')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Parse issue and create closing PR
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const body  = issue.body || '';
+            const labels = (issue.labels || []).map(l => l.name);
+            const KINDS = {
+              'close-collaboration': {
+                dir: '_collaborations', path: 'collaborations', noun: 'collaboration request',
+                linkLabel: 'Link to your collaboration request', emailLabel: 'Contact email on the request',
+                page: 'https://cryptography-research-india.github.io/collaborations/',
+                pastLabel: '*Past collaboration requests*', button: '"Get in touch"', prTitle: 'Close collaboration', issueTag: 'Close Collaboration',
+              },
+              'close-position': {
+                dir: '_positions', path: 'positions', noun: 'position',
+                linkLabel: 'Link to the position', emailLabel: 'Contact email on the position \\(if it has one\\)',
+                page: 'https://cryptography-research-india.github.io/positions/',
+                pastLabel: '*closed positions*', button: '"Apply"', prTitle: 'Close position', issueTag: 'Close Position',
+              },
+            };
+            const kind = KINDS[labels.find(l => KINDS[l])];
+            if (!kind) return;
+
+            function field(label) {
+              const re = new RegExp(`### ${label}\\s*\\n+([\\s\\S]*?)(?=\\n### |$)`, 'i');
+              const m  = body.match(re);
+              const v  = m ? m[1].trim() : '';
+              return v === '_No response_' ? '' : v;
+            }
+            function slugFromUrl(u) {
+              const m = String(u).match(new RegExp(`/${kind.path}/([a-z0-9][a-z0-9-]*)/?(?:[?#].*)?$`, 'i'));
+              return m ? m[1].toLowerCase() : null;
+            }
+            function fileSlug(filename) {
+              return filename.replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-/, '').toLowerCase();
+            }
+            function frontMatterValue(text, key) {
+              const fm = (text.match(/^---\n([\s\S]*?)\n---/) || [])[1] || '';
+              const m = fm.match(new RegExp(`^${key}:\\s*(.*)$`, 'm'));
+              return m ? m[1].trim().replace(/^["']|["']$/g, '') : '';
+            }
+            function closeFrontMatter(text, date, reason) {
+              const m = text.match(/^---\n([\s\S]*?)\n---\n/);
+              if (!m) return null;
+              const lines = m[1].split('\n').filter(l => !/^(status|closed_on|closed_reason):/.test(l));
+              lines.push('status: closed', `closed_on: ${date}`, `closed_reason: ${JSON.stringify(reason)}`);
+              return `---\n${lines.join('\n')}\n---\n` + text.slice(m[0].length);
+            }
+            async function reply(text) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: text });
+            }
+
+            const url     = field(kind.linkLabel);
+            const reason  = field('Why are you closing it\\?') || 'Other';
+            const contact = field(kind.emailLabel);
+            const slug    = slugFromUrl(url);
+
+            if (!slug) {
+              await reply(`❌ That doesn't look like a ${kind.noun} link. Open it on [the site](${kind.page}), copy the address (it looks like \`.../${kind.path}/its-name/\`), and open a new issue with that link.`);
+              return;
+            }
+
+            const { data: listing } = await github.rest.repos.getContent({ ...context.repo, path: kind.dir, ref: 'master' });
+            const match = (Array.isArray(listing) ? listing : []).find(f => f.type === 'file' && f.name.endsWith('.md') && fileSlug(f.name) === slug);
+            if (!match) {
+              await reply(`❌ No ${kind.noun} matches \`${slug}\`. Check the link and open a new issue, or reply here and a maintainer will help.`);
+              return;
+            }
+
+            const { data: file } = await github.rest.repos.getContent({ ...context.repo, path: match.path, ref: 'master' });
+            const text = Buffer.from(file.content, 'base64').toString('utf8');
+            const title = frontMatterValue(text, 'title') || slug;
+            if (frontMatterValue(text, 'status').toLowerCase() === 'closed') {
+              await reply(`ℹ️ “${title}” is already closed, so there's nothing to do.`);
+              return;
+            }
+
+            const today = new Date().toISOString().split('T')[0];
+            const updated = closeFrontMatter(text, today, reason);
+            if (!updated) {
+              await reply('❌ That request file has malformed front matter, so it couldn\'t be closed automatically. A maintainer will take a look.');
+              return;
+            }
+
+            const posted = frontMatterValue(text, 'contact').toLowerCase();
+            const emailMatches = !!contact && !!posted && posted === contact.trim().toLowerCase();
+            const emailNote = !posted
+              ? '⚠️ the listing has no contact email; confirm with the poster or organisation before merging'
+              : (emailMatches ? '✅ yes' : '⚠️ no, confirm with the poster before merging');
+
+            await github.rest.issues.update({ ...context.repo, issue_number: issue.number, title: `[${kind.issueTag}] ${title}` });
+
+            const branch = `submission/${kind.prTitle.toLowerCase().replace(/ /g, '-')}-${issue.number}`;
+            const { data: ref } = await github.rest.git.getRef({ ...context.repo, ref: 'heads/master' });
+            await github.rest.git.createRef({ ...context.repo, ref: `refs/heads/${branch}`, sha: ref.object.sha });
+            await github.rest.repos.createOrUpdateFileContents({
+              ...context.repo,
+              path: match.path,
+              message: `${kind.prTitle}: ${title}`,
+              content: Buffer.from(updated).toString('base64'),
+              sha: file.sha,
+              branch,
+            });
+
+            const pr = await github.rest.pulls.create({
+              ...context.repo,
+              title: `${kind.prTitle}: ${title}`,
+              body: `Requested via [Issue #${issue.number}](${issue.html_url}) by @${issue.user.login}.\n\n**File:** \`${match.path}\`\n**Reason:** ${reason}\n**Contact email matches the listing:** ${emailNote}\n\nMerging moves it to ${kind.pastLabel} and removes the ${kind.button} button.\n\nCloses #${issue.number}`,
+              head: branch,
+              base: 'master',
+            });
+
+            await reply(`✅ A pull request to close “${title}” is ready for a maintainer: ${pr.data.html_url}\n\nOnce it's merged, it moves to ${kind.pastLabel} on [the site](${kind.page}).${emailMatches ? '' : `\n\n⚠️ The email you gave doesn't match one on the ${kind.noun}, so a maintainer will confirm with you first.`}`);
 
   # ── Add Resource ─────────────────────────────────────────────────────────────
   add-resource:

@@ -1,0 +1,101 @@
+---
+layout: default
+---
+{%- assign person = page.person -%}
+{%- assign slug = page.slug -%}
+{%- assign repo_url = "https://github.com/" | append: site.github_username | append: "/cryptography-research-india.github.io" -%}
+{%- capture edit_title %}[Edit Profile]: {{ person.name }}{% endcapture -%}
+{%- assign edit_title_enc = edit_title | url_encode -%}
+{%- assign edit_name_enc = person.name | url_encode -%}
+{%- assign edit_url = repo_url | append: "/issues/new?template=edit-researcher.yml&title=" | append: edit_title_enc | append: "&name=" | append: edit_name_enc -%}
+
+<article>
+  <header class="page-head">
+    <div class="container">
+      <a href="{{ '/people/' | relative_url }}#{{ slug }}" class="back-link">{% include icons.html name="back" %} All people</a>
+      <div class="profile-head">
+        {% include avatar.html person=person size="lg" %}
+        <div>
+          <h1>{{ person.name | escape }}</h1>
+          <p class="profile-role">{{ person.designation | escape }}</p>
+          <p class="profile-inst">{{ person.affiliation | escape }}</p>
+          {% include person-badges.html person=person %}
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-content-section">
+    <div class="container profile-grid">
+      <div>
+        {%- if person.research %}
+        <h2 class="eyebrow">Research</h2>
+        <p style="font-size:1.0625rem">{{ person.research | escape }}</p>
+        {%- endif %}
+
+        {%- if person.topics %}
+        <ul class="tag-list" aria-label="Topics" style="margin-bottom:2rem">
+          {%- for code in person.topics %}
+          {%- assign topic = site.data.topics | where: "code", code | first %}
+          <li><a class="tag" href="{{ '/people/' | relative_url }}?topic={{ code }}">{{ topic.label | default: code }}</a></li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+
+        {%- assign my_papers = "" | split: "," -%}
+        {%- for paper in site.data.papers -%}
+          {%- for a in paper.authors -%}
+            {%- if a.slug == slug and a.list != "emerging" -%}{%- assign my_papers = my_papers | push: paper -%}{%- break -%}{%- endif -%}
+          {%- endfor -%}
+        {%- endfor %}
+        {%- if my_papers.size > 0 %}
+        <h2 class="eyebrow" style="margin-top:2rem">Recent ePrints on CRIYPT</h2>
+        <ol class="ledger">
+          {%- for paper in my_papers limit: 10 %}{% include paper-row.html paper=paper %}{% endfor %}
+        </ol>
+        {%- endif %}
+
+        {%- if person.lab %}
+        {%- assign labmates = site.data.names-people | where: "lab", person.lab | sort: "name" %}
+        <h2 class="eyebrow" style="margin-top:2rem">Lab</h2>
+        <p><a href="{{ '/labs/' | relative_url }}#lab-{{ person.lab | slugify }}"><strong>{{ person.lab | escape }}</strong></a>{% if person.webpagelab %} · <a href="{{ person.webpagelab | escape }}" target="_blank" rel="noopener" class="ext">Lab website</a>{% endif %}</p>
+        {%- if labmates.size > 1 %}
+        <ul class="lab-members" style="border:0;padding:0">
+          {%- for m in labmates %}{% unless m.name == person.name %}
+          {%- assign mslug = m.name | slugify %}
+          <li><a href="{{ '/people/' | append: mslug | append: '/' | relative_url }}">{% include avatar.html person=m size="sm" %}<span>{{ m.name | escape }}<small>{{ m.designation | escape }}</small></span></a></li>
+          {%- endunless %}{% endfor %}
+        </ul>
+        {%- endif %}
+        {%- endif %}
+      </div>
+
+      <aside aria-label="Links and contact">
+        <div class="panel">
+          <h2 class="eyebrow">Links</h2>
+          <ul class="link-list">
+            {%- if person.webpage %}<li><a href="{{ person.webpage | escape }}" target="_blank" rel="noopener" class="ext">Personal website</a></li>{% endif %}
+            {%- if person.webpagelab and person.lab == nil %}<li><a href="{{ person.webpagelab | escape }}" target="_blank" rel="noopener" class="ext">Group / lab page</a></li>{% endif %}
+            {%- if person.scholar %}<li><a href="{{ person.scholar | escape }}" target="_blank" rel="noopener" class="ext">Google Scholar</a></li>{% endif %}
+            {%- if person.dblp %}<li><a href="{{ person.dblp | escape }}" target="_blank" rel="noopener" class="ext">DBLP</a></li>{% endif %}
+            {%- if person.orcid %}<li><a href="https://orcid.org/{{ person.orcid | escape }}" target="_blank" rel="noopener" class="ext">ORCID <span class="mono" style="font-size:0.8125rem">{{ person.orcid | escape }}</span></a></li>{% endif %}
+            {%- if person.linkedin %}<li><a href="{{ person.linkedin | escape }}" target="_blank" rel="noopener" class="ext">LinkedIn</a></li>{% endif %}
+            {%- if person.email %}
+            <li>
+              <button type="button" class="btn btn-sm copy-btn" data-copy-enc="{{ person.email | obfuscate_email }}" aria-label="Copy {{ person.name | escape }}'s email address">
+                {% include icons.html name="copy" %} Copy Email
+              </button>
+            </li>
+            {%- endif %}
+          </ul>
+          <hr style="border:0;border-top:1px solid var(--line);margin:1.25rem 0">
+          <p class="muted" style="font-size:0.875rem;margin-bottom:0.75rem">Is something here out of date?</p>
+          <a class="btn btn-sm" href="{{ edit_url }}" target="_blank" rel="noopener">Suggest an Edit</a>
+        </div>
+        <div class="share-row" style="border:0;margin-top:1.5rem;padding-top:0">
+          {% include share-buttons.html url=page.url title=person.name %}
+        </div>
+      </aside>
+    </div>
+  </section>
+</article>

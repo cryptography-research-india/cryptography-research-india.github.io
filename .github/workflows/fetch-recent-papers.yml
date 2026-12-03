@@ -26,7 +26,7 @@ jobs:
         id: fetch
         run: |
           python .github/scripts/fetch_recent_papers.py
-          echo "changed=$(git status --porcelain | grep -c '' || true)" >> $GITHUB_OUTPUT
+          echo "changed=$(git status --porcelain -- _data/recent_papers.yml _data/papers.yml | grep -c '' || true)" >> $GITHUB_OUTPUT
 
       - name: Create PR with updated papers feed
         if: steps.fetch.outputs.changed != '0'
@@ -41,11 +41,12 @@ jobs:
 
             const branch = `bot/recent-papers-${Date.now()}`;
             execSync(`git checkout -b ${branch}`);
-            execSync('git add _data/recent_papers.yml');
+            execSync('git add _data/recent_papers.yml _data/papers.yml');
             execSync('git commit -m "Update recent papers feed"');
             execSync(`git push origin ${branch}`);
 
             const dataYaml = fs.readFileSync('_data/recent_papers.yml', 'utf8');
+            const archiveDiff = execSync('git diff --stat HEAD~1 -- _data/papers.yml').toString().trim();
 
             const pr = await github.rest.pulls.create({
               ...context.repo,
@@ -55,8 +56,15 @@ jobs:
                 '',
                 'Auto-fetched from the [IACR ePrint Archive](https://eprint.iacr.org/) and matched against the researcher directory by full name.',
                 '',
+                'The append-only paper archive (`_data/papers.yml`, People + Emerging Researchers) was also updated, with abstracts/PDFs/BibTeX from the [Open Cryptology](https://opencryptology.org/) mirror.',
+                '',
+                '```',
+                archiveDiff || '(no changes to _data/papers.yml)',
+                '```',
+                '',
                 '### Before merging',
                 '- [ ] Spot-check that matched papers are actually by the right person (not a name collision)',
+                '- [ ] Check that no existing entries were removed from `_data/papers.yml` (it is append-only)',
                 '',
                 '<details><summary>Full contents of _data/recent_papers.yml</summary>',
                 '',
@@ -75,4 +83,4 @@ jobs:
 
       - name: No changes
         if: steps.fetch.outputs.changed == '0'
-        run: echo "No changes to the recent papers feed — nothing to commit."
+        run: echo "No changes to the recent papers feed or archive — nothing to commit."

@@ -7,6 +7,7 @@ permalink: /resources/
 <div class="page-hero">
   <div class="page-hero-overlay"></div>
   <div class="container">
+    <p class="eyebrow">Learning</p>
     <h1 class="page-hero-title">Resources</h1>
     <p class="page-hero-subtitle">Curated learning materials, courses, tools, and community resources for cryptography researchers.</p>
   </div>
@@ -19,14 +20,14 @@ permalink: /resources/
     <div class="topic-pills">
       <span class="filter-label">Explore by topic:</span>
       {% for topic in site.data.resource-topics %}
-        <a href="{{ topic.url | relative_url }}" class="filter-btn topic-pill">{{ topic.icon }} {{ topic.title }}</a>
+        <a href="{{ topic.url | relative_url }}" class="filter-btn topic-pill">{{ topic.title }}</a>
       {% endfor %}
     </div>
 
     <div class="resources-grid">
 
       <!-- Textbooks -->
-      <div class="resource-card capped glass" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="resource-card capped panel">
         <div class="resource-card-icon" style="background:rgba(0,255,136,0.1);">
           📚
         </div>
@@ -45,7 +46,7 @@ permalink: /resources/
       </div>
 
       <!-- Online Courses -->
-      <div class="resource-card capped glass" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="resource-card capped panel">
         <div class="resource-card-icon" style="background:rgba(124,58,237,0.15);">
           🎓
         </div>
@@ -61,7 +62,7 @@ permalink: /resources/
       </div>
 
       <!-- Research Groups -->
-      <div class="resource-card capped glass" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="resource-card capped panel">
         <div class="resource-card-icon" style="background:rgba(6,182,212,0.12);">
           🔬
         </div>
@@ -81,7 +82,7 @@ permalink: /resources/
       </div>
 
       <!-- Conference Deadlines -->
-      <div class="resource-card capped glass" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="resource-card capped panel">
         <div class="resource-card-icon" style="background:rgba(245,158,11,0.12);">
           ⏰
         </div>
@@ -95,7 +96,7 @@ permalink: /resources/
       </div>
 
       <!-- Software Libraries -->
-      <div class="resource-card capped glass" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="resource-card capped panel">
         <div class="resource-card-icon" style="background:rgba(0,255,136,0.1);">
           ⚙️
         </div>
@@ -112,7 +113,7 @@ permalink: /resources/
       </div>
 
       <!-- Standards -->
-      <div class="resource-card capped glass" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="resource-card capped panel">
         <div class="resource-card-icon" style="background:rgba(124,58,237,0.15);">
           🏆
         </div>
@@ -127,7 +128,7 @@ permalink: /resources/
       </div>
 
       <!-- Reading Lists -->
-      <div class="resource-card capped glass" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="resource-card capped panel">
         <div class="resource-card-icon" style="background:rgba(6,182,212,0.12);">
           📖
         </div>
@@ -143,7 +144,7 @@ permalink: /resources/
       </div>
 
       <!-- Blogs & News -->
-      <div class="resource-card capped glass" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="resource-card capped panel">
         <div class="resource-card-icon" style="background:rgba(245,158,11,0.12);">
           ✍️
         </div>
@@ -160,7 +161,7 @@ permalink: /resources/
 
     </div>
 
-    <div class="glass" style="margin-top:2.5rem;border-radius:var(--radius-lg);padding:2rem;text-align:center;">
+    <div class="panel" style="margin-top:2.5rem">
       <p style="margin-bottom:1rem;font-size:0.95rem;">Know a resource that should be listed here? Let us know!</p>
       <a href="https://github.com/cryptography-research-india/cryptography-research-india.github.io/issues/new?template=add-resource.yml"
          target="_blank" rel="noopener" class="btn btn-primary">

@@ -1,196 +1,215 @@
 ---
 layout: default
 ---
+{%- assign people = site.data.names-people -%}
+{%- assign total = people | size -%}
+{%- assign academia_count = 0 -%}{%- assign industry_count = 0 -%}{%- assign in_india_count = 0 -%}{%- assign abroad_count = 0 -%}
+{%- for person in people -%}
+  {%- if person.tags contains 'ACADEMIA' -%}{%- assign academia_count = academia_count | plus: 1 -%}{%- endif -%}
+  {%- if person.tags contains 'INDUSTRY' -%}{%- assign industry_count = industry_count | plus: 1 -%}{%- endif -%}
+  {%- if person.tags contains 'WORKING_IN_INDIA' -%}{%- assign in_india_count = in_india_count | plus: 1 -%}{%- endif -%}
+  {%- if person.tags contains 'WORKING_ABROAD' -%}{%- assign abroad_count = abroad_count | plus: 1 -%}{%- endif -%}
+{%- endfor -%}
+{%- assign emerging_count = site.data.grad-postdocs | size -%}
+{%- assign labbed = people | where_exp: "p", "p.lab" | group_by: "lab" -%}
+{%- assign papers = site.data.papers | default: site.data.recent_papers -%}
+{%- assign pct_acad = academia_count | times: 100.0 | divided_by: total | round: 2 -%}
+{%- assign pct_ind = industry_count | times: 100.0 | divided_by: total | round: 2 -%}
+{%- assign pct_india = in_india_count | times: 100.0 | divided_by: total | round: 2 -%}
+{%- assign pct_abroad = abroad_count | times: 100.0 | divided_by: total | round: 2 -%}
 
-<!-- Hero Section -->
-<section class="hero">
-  <div class="hero-overlay"></div>
-  <div class="container hero-content">
-    <div class="hero-badge">
-      <span class="hero-badge-dot"></span>
-      <span>Cryptography Research Community</span>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow enter" style="--i:0">Cryptography research community</p>
+      <h1 class="hero-title enter" id="hero-title" style="--i:1">Cryptography <em>Researchers</em> of India</h1>
+      <p class="hero-brandline enter" style="--i:2">Connect. Collaborate. Innovate.</p>
+      <p class="lede enter" style="--i:3">A directory of cryptographers — academic and industrial, in India and abroad — with their labs, students, papers and open positions in one place.</p>
+      <div class="btn-row enter" style="--i:4">
+        <a href="{{ '/people/' | relative_url }}" class="btn btn-primary btn-arrow">Browse the Directory {% include icons.html name="arrow" %}</a>
+        <a href="{{ '/contribute/' | relative_url }}" class="btn">Add Yourself or Contribute</a>
+      </div>
+      <ul class="hero-cipher tag-list enter" style="--i:5" aria-label="Topics">
+        {%- assign cipher_tags = "SHA-256,AES,RSA,ZK,MPC,FHE,PQC" | split: "," -%}
+        {%- for t in cipher_tags %}<li><span class="tag">{{ t }}</span></li>{% endfor %}
+      </ul>
     </div>
-    <h1 class="hero-title">
-      Cryptography<br>
-      <span class="hero-title-accent">Researchers</span><br>
-      of India
-    </h1>
-    <p class="hero-subtitle">
-      A hub connecting cryptographers — academic and industrial — building the cryptographic future of India and beyond.
-    </p>
-    <div class="hero-actions">
-      <a href="{{ '/people/' | relative_url }}" class="btn btn-primary">
-        Explore Researchers
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </a>
-      <a href="{{ '/about/' | relative_url }}" class="btn btn-ghost">Learn More</a>
-    </div>
-    <div class="hero-cipher">
-      <span class="cipher-text">SHA-256 · AES · RSA · ZK · MPC · FHE · PQC</span>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 400 360" fill="none" stroke="currentColor" stroke-width="1">
+        <g>
+          {%- for row in (0..5) -%}{%- for col in (0..5) -%}
+            {%- assign x = col | times: 64 | plus: 24 -%}{%- assign odd = row | modulo: 2 -%}{%- if odd == 1 -%}{%- assign x = x | plus: 32 -%}{%- endif -%}
+            {%- assign y = row | times: 56 | plus: 28 -%}
+            <polygon points="{{ x }},{{ y | minus: 32 }} {{ x | plus: 28 }},{{ y | minus: 16 }} {{ x | plus: 28 }},{{ y | plus: 16 }} {{ x }},{{ y | plus: 32 }} {{ x | minus: 28 }},{{ y | plus: 16 }} {{ x | minus: 28 }},{{ y | minus: 16 }}"{% assign key = row | times: 10 | plus: col %}{% if key == 22 or key == 33 or key == 14 %} class="hx-accent" stroke-width="1.5"{% endif %}/>
+          {%- endfor -%}{%- endfor -%}
+        </g>
+        <text x="12" y="352">0x435249595054 · Encrypt. Prove. Secure.</text>
+      </svg>
     </div>
   </div>
 </section>
 
-<!-- Stats Bar -->
-<section class="stats-bar">
+<section class="section" aria-labelledby="metrics-title">
   <div class="container">
-    <div class="stats-grid">
-      {% assign total = site.data.names-people | size %}
-      {% assign academia_count = 0 %}
-      {% assign industry_count = 0 %}
-      {% assign in_india_count = 0 %}
-      {% assign abroad_count = 0 %}
-      {% for person in site.data.names-people %}
-        {% if person.tags contains 'ACADEMIA' %}{% assign academia_count = academia_count | plus: 1 %}{% endif %}
-        {% if person.tags contains 'INDUSTRY' %}{% assign industry_count = industry_count | plus: 1 %}{% endif %}
-        {% if person.tags contains 'WORKING_IN_INDIA' %}{% assign in_india_count = in_india_count | plus: 1 %}{% endif %}
-        {% if person.tags contains 'WORKING_ABROAD' %}{% assign abroad_count = abroad_count | plus: 1 %}{% endif %}
-      {% endfor %}
-      <div class="stat-item">
-        <span class="stat-number" data-target="{{ total }}">{{ total }}</span>
-        <span class="stat-label">Researchers</span>
+    <h2 class="visually-hidden" id="metrics-title">The community in numbers</h2>
+    <div class="metrics">
+      <div class="metric">
+        <p class="metric-label">Researchers listed</p>
+        <p class="metric-total"><span data-count="{{ total }}">{{ total }}</span></p>
+        <p class="metric-sub">plus <a href="{{ '/emerging-researchers/' | relative_url }}"><span class="tabular">{{ emerging_count }}</span> emerging researchers</a> across <a href="{{ '/labs/' | relative_url }}"><span class="tabular">{{ labbed.size }}</span> labs</a></p>
       </div>
-      <div class="stat-divider"></div>
-      <div class="stat-item">
-        <span class="stat-number" data-target="{{ academia_count }}">{{ academia_count }}</span>
-        <span class="stat-label">Academia</span>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat-item">
-        <span class="stat-number" data-target="{{ industry_count }}">{{ industry_count }}</span>
-        <span class="stat-label">Industry</span>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat-item">
-        <span class="stat-number" data-target="{{ in_india_count }}">{{ in_india_count }}</span>
-        <span class="stat-label">Based in India</span>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat-item">
-        <span class="stat-number" data-target="{{ abroad_count }}">{{ abroad_count }}</span>
-        <span class="stat-label">Global</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Featured Researchers -->
-<section class="section section-researchers">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-label">Community</div>
-      <h2 class="section-title">Featured Researchers</h2>
-      <p class="section-subtitle">A snapshot of India's cryptography talent — in academia and industry, at home and abroad.</p>
-    </div>
-
-    {% assign sorted_people = site.data.names-people | sort: "name" %}
-    <div class="people-grid" id="featured-grid">
-      {% for person in sorted_people %}
-        {% include person-card.html person=person %}
-      {% endfor %}
-    </div>
-
-    <div class="section-cta">
-      <a href="{{ '/people/' | relative_url }}" class="btn btn-primary">
-        View All {{ total }} Researchers
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </a>
-      <a href="{{ '/labs/' | relative_url }}" class="btn btn-ghost">
-        Explore Labs
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- Latest Posts -->
-{% if site.posts.size > 0 %}
-<section class="section section-posts section-alt">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-label">Updates</div>
-      <h2 class="section-title">Latest Posts</h2>
-      <p class="section-subtitle">News, announcements, and insights from the CRIYPT community.</p>
-    </div>
-
-    <div class="posts-grid">
-      {% for post in site.posts limit:3 %}
-        {% include post-card.html post=post %}
-      {% endfor %}
-    </div>
-
-    {% if site.posts.size > 3 %}
-    <div class="section-cta">
-      <a href="{{ '/posts/' | relative_url }}" class="btn btn-ghost">All Posts</a>
-    </div>
-    {% endif %}
-  </div>
-</section>
-{% endif %}
-
-<!-- Recent Papers -->
-{% if site.data.recent_papers and site.data.recent_papers.size > 0 %}
-<section class="section section-papers">
-  <div class="container">
-    <div class="section-header">
-      <div class="section-label">Research</div>
-      <h2 class="section-title">Recent Papers</h2>
-      <p class="section-subtitle">Newly posted work from CRIYPT-listed researchers, via the <a href="https://eprint.iacr.org/" target="_blank" rel="noopener">IACR ePrint Archive</a>.</p>
-    </div>
-
-    <div class="papers-list">
-      {% for paper in site.data.recent_papers limit:6 %}
-      <div class="paper-card glass">
-        <h3 class="paper-card-title">
-          <a href="{{ paper.url | escape }}" target="_blank" rel="noopener">{{ paper.title | escape }}</a>
-        </h3>
-        <p class="paper-card-authors">
-          {% for author in paper.authors %}
-            {% if author.slug %}<a href="{{ '/people/' | relative_url }}#{{ author.slug }}" class="paper-author-link">{{ author.name | escape }}</a>{% else %}<span>{{ author.name | escape }}</span>{% endif %}{% unless forloop.last %}, {% endunless %}
-          {% endfor %}
-        </p>
-        {% if paper.date %}
-        <time class="paper-card-date" datetime="{{ paper.date }}">{{ paper.date | date: "%b %d, %Y" }}</time>
-        {% endif %}
-      </div>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-{% endif %}
-
-<!-- About Teaser -->
-<section class="section section-about">
-  <div class="container">
-    <div class="about-teaser glass">
-      <div class="about-teaser-icon">
-        <img src="{{ '/assets/images/bio-photo-new-transparent.png' | relative_url }}"
-             alt="CRIYPT" class="logo-dark" style="width:80px;height:80px;object-fit:contain;border-radius:50%;">
-        <img src="{{ '/assets/images/bio-photo-new-transparent-light.png' | relative_url }}"
-             alt="CRIYPT" class="logo-light" style="width:80px;height:80px;object-fit:contain;border-radius:50%;">
-      </div>
-      <div class="about-teaser-content">
-        <h2>Our Mission</h2>
-        <p>CRIYPT is a community-driven initiative to connect cryptography researchers across India — in academia, industry, and research labs — fostering collaboration and advancing the field together.</p>
-        <div class="about-teaser-actions">
-          <a href="{{ '/about/' | relative_url }}" class="btn btn-primary">About CRIYPT</a>
-          <a href="{{ '/positions/' | relative_url }}" class="btn btn-ghost">Open Positions</a>
+      <div class="metric">
+        <p class="metric-label">By sector</p>
+        <div class="metric-split">
+          <div><strong data-count="{{ academia_count }}">{{ academia_count }}</strong><span>Academia</span></div>
+          <div><strong data-count="{{ industry_count }}">{{ industry_count }}</strong><span>Industry</span></div>
         </div>
+        <div class="splitbar grow" role="img" aria-label="{{ academia_count }} in academia, {{ industry_count }} in industry">
+          <span class="seg-a" style="width:{{ pct_acad }}%"></span><span class="seg-b" style="width:{{ pct_ind }}%"></span>
+        </div>
+        <p class="metric-foot"><span class="tabular">{{ pct_acad | round }}%</span> academia · <span class="tabular">{{ pct_ind | round }}%</span> industry</p>
+      </div>
+      <div class="metric">
+        <p class="metric-label">By location</p>
+        <div class="metric-split">
+          <div><strong data-count="{{ in_india_count }}">{{ in_india_count }}</strong><span>Based in India</span></div>
+          <div><strong data-count="{{ abroad_count }}">{{ abroad_count }}</strong><span>Global</span></div>
+        </div>
+        <div class="splitbar grow" role="img" aria-label="{{ in_india_count }} based in India, {{ abroad_count }} abroad">
+          <span class="seg-c" style="width:{{ pct_india }}%"></span><span class="seg-d" style="width:{{ pct_abroad }}%"></span>
+        </div>
+        <p class="metric-foot"><span class="tabular">{{ pct_india | round }}%</span> in India · <span class="tabular">{{ pct_abroad | round }}%</span> across the globe</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Spread the Word -->
-<section class="section section-share-cta">
+<section class="section" aria-labelledby="topics-title">
   <div class="container">
-    <div class="share-cta glass">
-      <div class="share-cta-content">
-        <h2>Know a cryptographer in India?</h2>
-        <p>Help grow the community — share CRIYPT with researchers, students, and colleagues who should be part of it.</p>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Research areas</p>
+        <h2 id="topics-title">Browse by Topic</h2>
       </div>
-      <div class="share-cta-buttons">
-        {% include share-buttons.html url="/" title="Cryptography Researchers of India — connecting cryptography researchers across India" %}
+    </div>
+    <ul class="topic-cloud reveal-stagger" data-reveal>
+      {%- assign i = 0 -%}
+      {%- for topic in site.data.topics -%}
+        {%- assign n = 0 -%}
+        {%- for p in people -%}{%- if p.topics contains topic.code -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+        {%- if n > 0 %}
+      <li style="--i:{{ i }}"><a href="{{ '/people/' | relative_url }}?topic={{ topic.code }}"><span class="code">{{ topic.code }}</span><span>{{ topic.label | split: " (" | first }}</span><span class="n" aria-label="{{ n }} researchers">{{ n }}</span></a></li>
+        {%- assign i = i | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="featured-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Community</p>
+        <h2 id="featured-title">Featured Researchers</h2>
+        <p>A different selection each time the site is rebuilt.</p>
       </div>
+      <a class="section-link" href="{{ '/people/' | relative_url }}">All {{ total }} Researchers {% include icons.html name="arrow" %}</a>
+    </div>
+    {%- assign featured = people | sample: 8 %}
+    <ul class="tile-grid reveal" data-reveal>
+      {%- for person in featured %}
+      {%- assign slug = person.name | slugify %}
+      <li class="tile">
+        <a href="{{ '/people/' | append: slug | append: '/' | relative_url }}">
+          {% include avatar.html person=person %}
+          <span>
+            <span class="tile-name">{{ person.name | escape }}</span>
+            <span class="tile-role">{{ person.designation | escape }}</span>
+            <span class="tile-inst">{{ person.affiliation | escape }}</span>
+          </span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+{% if papers and papers.size > 0 %}
+<section class="section" aria-labelledby="papers-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Research</p>
+        <h2 id="papers-title">Recent Papers</h2>
+        <p>New work by listed researchers, via the <a href="https://eprint.iacr.org/" target="_blank" rel="noopener" class="ext">IACR ePrint Archive</a>.</p>
+      </div>
+      <a class="section-link" href="{{ '/papers/' | relative_url }}">All Papers {% include icons.html name="arrow" %}</a>
+    </div>
+    <ol class="ledger reveal-stagger" data-reveal>
+      {%- for paper in papers limit: 6 %}
+        {% include paper-row.html paper=paper index=forloop.index0 %}
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+{% endif %}
+
+{% if site.posts.size > 0 %}
+<section class="section" aria-labelledby="posts-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Updates</p>
+        <h2 id="posts-title">Latest Posts</h2>
+      </div>
+      <a class="section-link" href="{{ '/posts/' | relative_url }}">All Posts {% include icons.html name="arrow" %}</a>
+    </div>
+    <ul class="post-list">
+      {%- for post in site.posts limit: 3 %}
+      <li>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d, %Y" }}</time>
+        <div>
+          <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+          <p>{{ post.excerpt | strip_html | truncate: 160 | escape }}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+<section class="section" aria-labelledby="mission-title">
+  <div class="container band">
+    <div>
+      <img src="{{ '/assets/images/brand/criypt-seal-dark.svg' | relative_url }}" alt="CRIYPT seal: Cryptography Researchers of India — Connect. Collaborate. Innovate." width="168" height="168" class="band-logo logo-dark" loading="lazy">
+      <img src="{{ '/assets/images/brand/criypt-seal-light.svg' | relative_url }}" alt="CRIYPT seal: Cryptography Researchers of India — Connect. Collaborate. Innovate." width="168" height="168" class="band-logo logo-light" loading="lazy">
+      <p class="eyebrow">Our Mission</p>
+      <h2 id="mission-title">Built by the Community, for the Community</h2>
+      <p class="muted">CRIYPT is a community-driven initiative connecting cryptography researchers across India — in academia, industry and research labs — to foster collaboration and advance the field together.</p>
+      <a href="{{ '/about/' | relative_url }}" class="section-link">More About CRIYPT {% include icons.html name="arrow" %}</a>
+    </div>
+    <div>
+      <h3 class="visually-hidden">Ways to contribute</h3>
+      <ul class="route-list">
+        <li><a href="{{ '/contribute/' | relative_url }}"><span>Add yourself to the directory</span><span>Faculty · Industry · Students</span></a></li>
+        <li><a href="{{ '/positions/' | relative_url }}"><span>Open positions</span><span>PhD · Postdoc · Faculty</span></a></li>
+        <li><a href="{{ '/collaborations/' | relative_url }}"><span>Find a collaborator</span><span>Co-authors · Students</span></a></li>
+        <li><a href="{{ '/resources/' | relative_url }}"><span>Learning resources</span><span>Courses · Books · Tools</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="share-title">
+  <div class="container">
+    <div class="share-cta panel">
+      <div>
+        <h2 id="share-title">Know a Cryptographer in India?</h2>
+        <p>Help grow the community — share CRIYPT with researchers, students and colleagues who should be part of it.</p>
+      </div>
+      {% include share-buttons.html url="/" title="Cryptography Researchers of India — connecting cryptography researchers across India" %}
     </div>
   </div>
 </section>

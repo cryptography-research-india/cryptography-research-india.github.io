@@ -2,90 +2,82 @@
 layout: default
 title: Emerging Researchers
 permalink: /emerging-researchers/
+description: PhD students, pre-docs and postdocs working in cryptography across India and abroad.
 ---
+{%- assign entries = site.data.grad-postdocs | sort: "name" -%}
+{%- assign total = entries | size -%}
 
-<div class="page-hero">
-  <div class="page-hero-overlay"></div>
+<header class="page-head">
   <div class="container">
-    <h1 class="page-hero-title">Emerging Researchers</h1>
-    <p class="page-hero-subtitle">Graduate students, pre-docs, and postdocs working in cryptography across India.</p>
-    <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;margin-top:1.25rem;">
-      <a href="https://github.com/cryptography-research-india/cryptography-research-india.github.io/issues/new?template=add-grad-postdoc.yml"
-         class="btn btn-primary" target="_blank" rel="noopener">
-        ➕ Add Yourself
-      </a>
+    <p class="eyebrow">Directory</p>
+    <h1>Emerging Researchers</h1>
+    <p class="lede">PhD students, pre-docs and postdocs working in cryptography — kept compact so the list stays easy to scan as it grows.</p>
+
+    <div class="eligibility" role="note" aria-label="Who this page is for">
+      <div>
+        <p><strong>This page is for PhD students, pre-docs and postdocs.</strong></p>
+        <p>Faculty, permanent research staff or in industry? You belong on <a href="{{ '/people/' | relative_url }}">People</a>. Already listed here and just moved on? <a href="{{ '/contribute/' | relative_url }}?role=graduated">Move your entry to People</a>.</p>
+      </div>
+      <div class="btn-row">
+        <a href="{{ '/contribute/' | relative_url }}" class="btn btn-primary btn-sm">{% include icons.html name="plus" %} Add Yourself</a>
+      </div>
     </div>
-    <p style="color:var(--text-muted);font-size:0.85rem;margin-top:1rem;max-width:560px;margin-left:auto;margin-right:auto;">
-      Kept intentionally compact since this list can grow large. Looking for faculty and industry researchers instead? See <a href="{{ '/people/' | relative_url }}" style="color:var(--cyan)">People</a>.
-    </p>
   </div>
-</div>
+</header>
 
 <section class="page-content-section">
   <div class="container">
-
-    {% assign entries = site.data.grad-postdocs %}
-    {% if entries.size > 0 %}
-      {% assign entries = entries | sort: "name" %}
-    {% endif %}
-
-    <div class="people-filters">
-      <span class="filter-label">Filter:</span>
-      <div class="filter-group">
-        <button class="emerging-filter-btn active" data-filter="ALL">All</button>
-        <button class="emerging-filter-btn" data-filter="PhD Student">PhD Student</button>
-        <button class="emerging-filter-btn" data-filter="PreDoc">PreDoc</button>
-        <button class="emerging-filter-btn" data-filter="Postdoc">Postdoc</button>
+    {%- if total > 0 %}
+    <form class="filters js-only" id="emerging-filters" role="search" aria-label="Filter emerging researchers" onsubmit="return false">
+      <div class="filters-row">
+        <div class="seg" role="group" aria-label="Career stage" data-filter-group="stage">
+          <button type="button" data-value="" aria-pressed="true">All</button>
+          <button type="button" data-value="PhD Student" aria-pressed="false">PhD Student</button>
+          <button type="button" data-value="PreDoc" aria-pressed="false">PreDoc</button>
+          <button type="button" data-value="Postdoc" aria-pressed="false">Postdoc</button>
+        </div>
+        <label class="visually-hidden" for="emerging-q">Search by name, institution, advisor or research area</label>
+        <input type="search" class="input search-input" id="emerging-q" name="q" data-filter-search placeholder="Name, institution, advisor, area…" autocomplete="off" spellcheck="false">
       </div>
-      <input type="search" id="emerging-search" placeholder="Search by name, institution, or area..." autocomplete="off">
-      <span class="people-count" id="emerging-count"></span>
-    </div>
+      <div class="filters-status">
+        <span><span class="count" id="emerging-count" aria-live="polite">{{ total }} of {{ total }}</span> emerging researchers</span>
+        <button type="button" class="linkish" data-filter-reset hidden>Clear filters</button>
+      </div>
+    </form>
 
-    {% if entries.size > 0 %}
-    <div class="emerging-table-wrap glass">
-      <table class="emerging-table">
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Institution</th>
-            <th>Position</th>
-            <th>Advisor</th>
-            <th>Research Area</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for entry in entries %}
-          <tr class="emerging-row"
-              data-position="{{ entry.position | escape }}"
-              data-name="{{ entry.name | downcase | escape }}"
-              data-institution="{{ entry.institution | downcase | escape }}"
-              data-research="{{ entry.research | downcase | escape }}">
-            <td>{{ entry.name | escape }}</td>
-            <td>{{ entry.institution | escape }}</td>
-            <td><span class="tag tag-sm">{{ entry.position | escape }}</span></td>
-            <td>{{ entry.advisor | default: "—" | escape }}</td>
-            <td>{{ entry.research | escape }}</td>
-            <td>
-              {% if entry.link %}
-              <a href="{{ entry.link | escape }}" target="_blank" rel="noopener" class="emerging-link" aria-label="Link for {{ entry.name | escape }}">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              </a>
-              {% endif %}
-            </td>
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
+    <table class="data-table">
+      <caption class="visually-hidden">Emerging researchers</caption>
+      <thead>
+        <tr><th scope="col">Name</th><th scope="col">Institution</th><th scope="col">Stage</th><th scope="col">Advisor</th><th scope="col">Research area</th><th scope="col"><span class="visually-hidden">Link</span></th></tr>
+      </thead>
+      <tbody data-filter-list data-total="{{ total }}">
+        {%- for entry in entries %}
+        {%- assign eslug = entry.name | slugify %}
+        <tr id="{{ eslug }}" data-stage="{{ entry.position | escape }}"
+            data-search="{{ entry.name | append: ' ' | append: entry.institution | append: ' ' | append: entry.advisor | append: ' ' | append: entry.research | downcase | escape }}">
+          <th scope="row">{{ entry.name | escape }}</th>
+          <td data-label="Institution">{{ entry.institution | escape }}</td>
+          <td><span class="badge badge-role">{{ entry.position | escape }}</span></td>
+          <td data-label="Advisor">{{ entry.advisor | default: "—" | escape }}</td>
+          <td data-label="Research">{{ entry.research | escape }}</td>
+          <td class="cell-link">
+            {%- if entry.link %}<a href="{{ entry.link | escape }}" target="_blank" rel="noopener" class="icon-btn" aria-label="Website of {{ entry.name | escape }} (opens in a new tab)">{% include icons.html name="external" %}</a>{% endif -%}
+          </td>
+        </tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+    <p class="empty-results" id="emerging-empty" hidden>No one matches these filters. <button type="button" class="linkish" data-filter-reset>Clear filters</button></p>
+    {%- else %}
+    <div class="empty-results">
+      <h2 style="font-size:1.15rem">No entries yet</h2>
+      <p>Be the first to add yourself using the button above.</p>
     </div>
-    {% else %}
-    <div class="glass" style="border-radius:var(--radius-lg);padding:2.5rem;text-align:center;">
-      <h3 style="font-size:1.15rem;margin-bottom:0.5rem;">No entries yet</h3>
-      <p style="font-size:0.9rem;max-width:420px;margin:0 auto;">
-        Be the first to add yourself using the button above.
-      </p>
-    </div>
-    {% endif %}
+    {%- endif %}
 
+    <div class="prose" style="margin-top:3rem" id="moving-on">
+      <h2>Moving On From This List</h2>
+      <p>When you start a faculty, permanent research or industry role, you move from this list to <a href="{{ '/people/' | relative_url }}">People</a>. Use the <a href="{{ '/contribute/' | relative_url }}?role=graduated">“I've moved on” option in the contribution guide</a>. It opens the People form; tick “Remove my Emerging Researchers entry” there, and the submission PR adds you to People and removes this entry in one go. A CI check rejects any change that lists the same person on both pages.</p>
+    </div>
   </div>
 </section>

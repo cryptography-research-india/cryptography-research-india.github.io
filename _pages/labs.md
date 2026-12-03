@@ -4,13 +4,13 @@ title: Labs
 permalink: /labs/
 ---
 
-<div class="page-hero">
-  <div class="page-hero-overlay"></div>
+<header class="page-head">
   <div class="container">
-    <h1 class="page-hero-title">Research Labs</h1>
-    <p class="page-hero-subtitle">Labs and groups our listed researchers are part of, grouped straight from their own profiles.</p>
+    <p class="eyebrow">Directory</p>
+    <h1>Labs</h1>
+    <p class="lede">Research labs and groups that listed researchers belong to, grouped straight from their own profiles.</p>
   </div>
-</div>
+</header>
 
 <section class="page-content-section">
   <div class="container">
@@ -29,73 +29,47 @@ permalink: /labs/
         {% endfor %}
         {% assign unique_topics = all_topics | uniq %}
 
-        <div class="lab-card glass">
-          <div class="lab-card-header">
-            <div class="lab-card-heading">
-              {% if first.webpagelab %}
-                <h3 class="lab-card-name"><a href="{{ first.webpagelab | escape }}" target="_blank" rel="noopener">{{ group.name | escape }}</a></h3>
-              {% else %}
-                <h3 class="lab-card-name">{{ group.name | escape }}</h3>
-              {% endif %}
-              <p class="lab-card-inst">{{ first.affiliation | escape }}</p>
-            </div>
+        <article class="lab-card panel" id="lab-{{ group.name | slugify }}">
+          <div>
+            <h2 class="lab-card-name">{% if first.webpagelab %}<a href="{{ first.webpagelab | escape }}" target="_blank" rel="noopener" class="ext">{{ group.name | escape }}</a>{% else %}{{ group.name | escape }}{% endif %}</h2>
+            <p class="lab-card-inst">{{ first.affiliation | escape }}</p>
           </div>
-
           {% if unique_topics.size > 0 %}
-          <div class="lab-card-topics">
-            {% for code in unique_topics %}
-              {% assign topic = site.data.topics | where: "code", code | first %}
-              {% if topic %}<span class="tag tag-sm">{{ topic.label }}</span>{% endif %}
-            {% endfor %}
-          </div>
+          <ul class="tag-list" aria-label="Topics">
+            {% for code in unique_topics %}<li><span class="tag tag-sm">{{ code }}</span></li>{% endfor %}
+          </ul>
           {% endif %}
-
-          <div class="lab-card-members">
+          <ul class="lab-members" aria-label="Members">
             {% for person in members %}
-              {% assign pslug = person.name | slugify %}
-              <a href="{{ '/people/' | relative_url }}#{{ pslug }}"
-                class="lab-member-row person-card"
-                data-slug="{{ pslug }}"
-                data-person="{{ person | without_key: 'email' | with_relative_photo: site.baseurl | jsonify | escape }}"
-                {% if person.email %}data-email-enc="{{ person.email | obfuscate_email }}"{% endif %}>
-                <div class="lab-member-avatar">
-                  {% if person.photo %}
-                    <img src="{{ person.photo | relative_url }}" alt="{{ person.name | escape }}" class="avatar-photo">
-                  {% else %}
-                    <span class="avatar-initials">{{ person.name | initials | escape }}</span>
-                  {% endif %}
-                </div>
-                <span class="lab-member-info">
-                  <span class="lab-member-name">{{ person.name | escape }}</span>
-                  <span class="lab-member-role">{{ person.designation | escape }}</span>
-                </span>
-              </a>
+            {% assign pslug = person.name | slugify %}
+            <li><a href="{{ '/people/' | append: pslug | append: '/' | relative_url }}">{% include avatar.html person=person size="sm" %}<span>{{ person.name | escape }}<small>{{ person.designation | escape }}</small></span></a></li>
             {% endfor %}
-          </div>
-        </div>
+          </ul>
+        </article>
       {% endfor %}
     </div>
     {% else %}
-    <div class="glass" style="border-radius:var(--radius-lg);padding:2.5rem;text-align:center;">
-      <h3 style="font-size:1.15rem;margin-bottom:0.5rem;">No labs listed yet</h3>
-      <p style="font-size:0.9rem;max-width:420px;margin:0 auto;">
+    <div class="empty-results">
+      <h2 style="font-size:1.15rem;margin-bottom:0.5rem;">No labs listed yet</h2>
+      <p style="margin:0">
         Labs show up here automatically once a researcher's profile names one &mdash; add or edit yours from the
         <a href="{{ '/people/' | relative_url }}">People</a> page.
       </p>
     </div>
     {% endif %}
 
-    <div class="prose" style="margin-top:3rem;">
+    <div class="prose" style="margin-top:3rem;" id="how-labs-work">
       <h2>How this page works</h2>
       <p>
         This isn't a separate directory &mdash; every card here is generated directly from the Lab / Group Name
-        field on individual researcher profiles. Add or update your lab from the People page's
-        &ldquo;Add Yourself&rdquo; or &ldquo;Edit My Profile&rdquo; flow, and it'll show up here the next time the
-        site rebuilds, grouped with anyone else from the same lab.
+        field on individual researcher profiles. To add or change your lab, use
+        <a href="{{ '/contribute/' | relative_url }}?role=lab">&ldquo;Add or update a lab&rdquo;</a> in the contribution guide
+        (it opens the Edit My Profile form). It shows up here the next time the site rebuilds, grouped with anyone else
+        from the same lab. Labs list People entries only; students and postdocs appear on
+        <a href="{{ '/emerging-researchers/' | relative_url }}">Emerging Researchers</a>.
       </p>
     </div>
 
   </div>
 </section>
 
-{% include person-modal.html %}

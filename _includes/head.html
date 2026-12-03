@@ -1,15 +1,16 @@
 <!-- Prevent theme flash: apply saved theme before first paint -->
-<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('criypt-theme')||'dark')}catch(e){}</script>
+<script>(function(d){d.className+=' js';try{d.setAttribute('data-theme',localStorage.getItem('criypt-theme')||'dark')}catch(e){d.setAttribute('data-theme','dark')}})(document.documentElement)</script>
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
 <title>{% if page.title %}{{ page.title | escape }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
-<meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 | escape }}{% else %}{{ site.description }}{% endif %}">
+{% if page.description %}{% assign meta_description = page.description | strip_html | strip_newlines | truncate: 160 %}{% elsif page.excerpt %}{% assign meta_description = page.excerpt | strip_html | strip_newlines | truncate: 160 %}{% else %}{% assign meta_description = site.description %}{% endif %}
+<meta name="description" content="{{ meta_description | escape }}">
 
 {% assign share_title = page.title | default: site.title %}
-{% assign share_description = page.excerpt | strip_html | strip_newlines | truncate: 160 %}
+{% assign share_description = page.description | default: page.excerpt | strip_html | strip_newlines | truncate: 160 %}
 <!--
   page.excerpt is nil for regular pages under _pages/ (plain Jekyll::Page
   objects, not Documents); the strip_html/strip_newlines/truncate chain
@@ -20,7 +21,7 @@
   String doesn't define `.blank?` on its own, only `.empty?`).
 -->
 {% if share_description == empty %}{% assign share_description = site.description %}{% endif %}
-{% assign share_image = page.image | default: '/assets/images/bio-photo-new.png' | absolute_url %}
+{% assign share_image = page.image | default: '/assets/images/brand/og-image.png' | absolute_url %}
 
 <meta property="og:title" content="{{ share_title | escape }}">
 <meta property="og:description" content="{{ share_description | escape }}">
@@ -28,8 +29,8 @@
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:image" content="{{ share_image }}">
 {% unless page.image %}
-<meta property="og:image:width" content="1254">
-<meta property="og:image:height" content="1254">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
 {% endunless %}
 <meta property="og:site_name" content="{{ site.title }}">
@@ -41,9 +42,13 @@
 
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
-<link rel="icon" type="image/png" href="{{ '/assets/images/bio-photo-new-transparent.png' | relative_url }}">
+<link rel="icon" type="image/svg+xml" href="{{ '/assets/images/brand/favicon.svg' | relative_url }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/images/brand/favicon-32.png' | relative_url }}">
+<link rel="apple-touch-icon" href="{{ '/assets/images/brand/apple-touch-icon.png' | relative_url }}">
 {% feed_meta %}
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0b0e13" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f6f2" media="(prefers-color-scheme: light)">

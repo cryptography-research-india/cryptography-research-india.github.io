@@ -11,7 +11,12 @@ layout: default
         Back to Collaborations
       </a>
       <div class="post-meta-row">
-        <span class="post-date-hero">{{ page.date | date: "%b %Y" }}</span>
+        <span class="post-date-hero">Posted {{ page.date | date: "%b %d, %Y" }}</span>
+        {%- if page.is_closed %}
+        <span class="badge badge-closed">Closed</span>
+        {%- else %}
+        <span class="badge badge-open">Open until {{ page.closes_on | date: "%b %d, %Y" }}</span>
+        {%- endif %}
       </div>
       <h1 class="post-title-hero">{{ page.title | escape }}</h1>
       <div class="post-author-row">
@@ -28,6 +33,14 @@ layout: default
   <div class="post-body-section">
     <div class="container">
       <div class="post-body-inner">
+        {%- if page.is_closed %}
+        <div class="eligibility" role="note" style="margin:0 0 2rem">
+          <div>
+            <p><strong>This collaboration request is closed.</strong></p>
+            <p>{% if page.closed_early %}The poster closed it{% if page.closed_on %} on {{ page.closed_on | date: "%B %d, %Y" }}{% endif %}{% if page.closed_reason %} ({{ page.closed_reason | downcase | escape }}){% endif %}.{% else %}It was open until {{ page.closes_on | date: "%B %d, %Y" }}.{% endif %} It's kept here for reference. See <a href="{{ '/collaborations/' | relative_url }}">open requests</a> or post your own.</p>
+          </div>
+        </div>
+        {%- endif %}
         <div class="post-content prose">
           {{ content }}
         </div>
@@ -41,10 +54,20 @@ layout: default
             {% if page.webpage %}
             <a href="{{ page.webpage | escape }}" class="btn btn-sm btn-ghost" target="_blank" rel="noopener">Profile</a>
             {% endif %}
+            {%- unless page.is_closed %}
             <a href="mailto:{{ page.contact | escape }}" class="btn btn-sm btn-primary">Get in touch</a>
+            {%- endunless %}
           </div>
         </div>
 
+        {%- unless page.is_closed %}
+        {%- capture close_title %}[Close Collaboration]: {{ page.title }}{% endcapture %}
+        {%- assign close_url = page.url | absolute_url | url_encode %}
+        <p class="muted" style="font-size:0.875rem;margin-top:1.5rem">
+          Posted this and no longer looking?
+          <a href="https://github.com/{{ site.github_username }}/cryptography-research-india.github.io/issues/new?template=close-collaboration.yml&title={{ close_title | url_encode }}&collab_url={{ close_url }}" target="_blank" rel="noopener">Close this request</a>.
+        </p>
+        {%- endunless %}
         <div class="share-row">
           {% include share-buttons.html url=page.url title=page.title %}
         </div>

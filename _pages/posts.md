@@ -1,5 +1,5 @@
 ---
 layout: posts
-title: Posts & News
+title: Posts
 permalink: /posts/
 ---

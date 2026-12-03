@@ -4,15 +4,13 @@
   {% include head.html %}
 </head>
 <body>
-  {% include crypto-bg.html %}
-  <div class="site-wrapper">
-    {% include header.html %}
-    <main class="site-main" id="main-content">
-      {{ content }}
-    </main>
-    {% include footer.html %}
-  </div>
-  <script src="{{ '/assets/js/crypto-bg.js' | relative_url }}" defer></script>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  {% include header.html %}
+  <main class="site-main" id="main-content" tabindex="-1">
+    {{ content }}
+  </main>
+  {% include footer.html %}
   <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+  {% if page.scripts %}{% for s in page.scripts %}<script src="{{ s | relative_url }}" defer></script>{% endfor %}{% endif %}
 </body>
 </html>

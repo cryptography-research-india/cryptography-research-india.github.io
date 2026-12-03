@@ -1,0 +1,5 @@
+{%- assign av = include.person -%}
+<span class="avatar{% if include.size %} avatar-{{ include.size }}{% endif %}" aria-hidden="true">
+  {%- if av.photo -%}<img src="{{ av.photo | relative_url }}" alt="" loading="lazy" decoding="async" width="{% if include.size == 'lg' %}112{% else %}44{% endif %}" height="{% if include.size == 'lg' %}112{% else %}44{% endif %}">
+  {%- else -%}{{ av.name | initials | escape }}{%- endif -%}
+</span>

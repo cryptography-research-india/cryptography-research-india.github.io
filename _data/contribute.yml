@@ -1,0 +1,139 @@
+# Routing table for /contribute/ ("Which list am I on?").
+# Both the interactive chooser and its no-JS fallback list render from this
+# file. `template` is a file in .github/ISSUE_TEMPLATE; `prefill` adds query
+# parameters (dropdown ids/values) to the issue-form URL. Only the title and
+# dropdowns are pre-filled: GitHub's issue forms make pre-filled *text* fields
+# fight user edits (see the note in assets/js/main.js history).
+groups:
+  - id: role
+    legend: "What's your current role?"
+    options:
+      - id: phd
+        label: PhD student
+        hint: Enrolled in a PhD programme
+        dest: Emerging Researchers
+        dest_url: /emerging-researchers/
+        why: Graduate students are listed on Emerging Researchers, not People.
+        template: add-grad-postdoc.yml
+        title: "[Emerging Researcher]: "
+        prefill: { position: PhD Student }
+      - id: predoc
+        label: PreDoc / research assistant
+        hint: Pre-doctoral fellow or RA heading towards a PhD
+        dest: Emerging Researchers
+        dest_url: /emerging-researchers/
+        why: Pre-docs are listed on Emerging Researchers, not People.
+        template: add-grad-postdoc.yml
+        title: "[Emerging Researcher]: "
+        prefill: { position: PreDoc }
+      - id: postdoc
+        label: Postdoc
+        hint: Postdoctoral researcher or fellow
+        dest: Emerging Researchers
+        dest_url: /emerging-researchers/
+        why: Postdocs are listed on Emerging Researchers. When you take a faculty or industry role, you move to People.
+        template: add-grad-postdoc.yml
+        title: "[Emerging Researcher]: "
+        prefill: { position: Postdoc }
+      - id: faculty
+        label: Faculty or permanent researcher
+        hint: Professor, lecturer, scientist at a university or research institute
+        dest: People
+        dest_url: /people/
+        why: Faculty and permanent research staff are listed on People.
+        template: add-researcher.yml
+        title: "[Add Researcher]: "
+        prefill: { role: Faculty or permanent academic researcher }
+      - id: industry
+        label: Industry researcher
+        hint: Researcher, cryptographer or engineer at a company
+        dest: People
+        dest_url: /people/
+        why: Industry researchers are listed on People.
+        template: add-researcher.yml
+        title: "[Add Researcher]: "
+        prefill: { role: Industry researcher }
+      - id: graduated
+        label: "I've moved on from Emerging Researchers"
+        hint: I was listed as a student/postdoc and now hold a faculty or industry role
+        dest: People (moving from Emerging Researchers)
+        dest_url: /people/
+        why: "You'll be added to People. In the form, tick “Remove my Emerging Researchers entry” so the same PR takes you off Emerging Researchers. A CI check blocks anyone appearing on both lists."
+        template: add-researcher.yml
+        title: "[Add Researcher]: "
+        prefill: { role: Faculty or permanent academic researcher }
+      - id: edit
+        label: "I'm already listed and need to update my profile"
+        hint: Change your title, affiliation, links, photo, topics or lab
+        dest: Edit my People profile
+        dest_url: /people/
+        why: Use Edit My Profile. Only fill in the fields you want to change. (Emerging Researchers entries are edited by email or pull request.)
+        template: edit-researcher.yml
+        title: "[Edit Profile]: "
+  - id: other
+    legend: "Or, I want to…"
+    options:
+      - id: position
+        label: Post an open position
+        hint: PhD, postdoc, faculty, industry or internship
+        dest: Positions
+        dest_url: /positions/
+        why: Positions are listed until their deadline, then moved to a "closed" section.
+        template: add-position.yml
+        title: "[Position]: "
+      - id: close-position
+        label: Close a position
+        hint: Filled or no longer hiring, before its deadline
+        dest: Close a position
+        dest_url: /positions/
+        why: "Paste the link to the position. A PR marks it closed; once merged it moves to closed positions, without the Apply button. Tip: the “Close this position” link on the position's page fills in the link for you."
+        template: close-position.yml
+        title: "[Close Position]: "
+      - id: lab
+        label: Add or update a lab
+        hint: Labs come from the Lab field on People profiles
+        dest: Labs (via your People profile)
+        dest_url: /labs/
+        why: "There's no separate lab list: set the Lab / Group name and URL on your People profile. If you're not on People yet, choose your role above first."
+        template: edit-researcher.yml
+        title: "[Edit Profile]: "
+      - id: collab
+        label: Propose a collaboration
+        hint: Co-authors, implementation partners, students
+        dest: Collaborations
+        dest_url: /collaborations/
+        why: "A maintainer reviews the request, then it's published on Collaborations. You choose how long it stays open (1–12 months, default 6); after that it moves to Past collaboration requests."
+        template: collaboration-request.yml
+        title: "[Collaboration]: "
+      - id: close-collab
+        label: Close my collaboration request
+        hint: Found a collaborator, or no longer looking
+        dest: Close a collaboration request
+        dest_url: /collaborations/
+        why: "Paste the link to your request. A PR marks it closed; once merged it moves to Past collaboration requests, without the Get in touch button. Tip: the “Close this request” link on your request's page fills in the link for you."
+        template: close-collaboration.yml
+        title: "[Close Collaboration]: "
+      - id: post
+        label: Write a post
+        hint: Research, tutorial, announcement or opinion
+        dest: Posts
+        dest_url: /posts/
+        why: Posts are reviewed as a pull request before they go live.
+        template: submit-blogpost.yml
+        title: "[Blog Post]: "
+      - id: resource
+        label: Suggest a resource
+        hint: A course, book, tool or newsletter
+        dest: Resources
+        dest_url: /resources/
+        why: Suggestions are reviewed and added to the Resources page.
+        template: add-resource.yml
+        title: "[Resource]: "
+      - id: error
+        label: Report an error
+        hint: Wrong data, a broken link or a site bug
+        dest: Report an error
+        dest_url: /
+        why: Tell us what's wrong and where. Maintainers triage these by hand.
+        template: report-error.yml
+        title: "[Error]: "
