@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Prevent theme flash: apply saved theme before first paint -->
+<script>(function(d){d.className+=' js';try{d.setAttribute('data-theme',localStorage.getItem('criypt-theme')||'dark')}catch(e){d.setAttribute('data-theme','dark')}})(document.documentElement)</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+<title>Labs | Cryptography Researchers of India</title>
+
+<meta name="description" content="Connecting cryptography researchers across India">
+
+
+
+<!--
+  page.excerpt is nil for regular pages under _pages/ (plain Jekyll::Page
+  objects, not Documents); the strip_html/strip_newlines/truncate chain
+  always turns that into a real (possibly empty) String, and "" is truthy
+  in Liquid, so a plain unless-check here would never fall back to
+  site.description. `== empty` catches the empty-string case (this repo
+  has no ActiveSupport loaded, so `== blank` silently evaluates false —
+  String doesn't define `.blank?` on its own, only `.empty?`).
+-->
+
+
+
+<meta property="og:title" content="Labs">
+<meta property="og:description" content="Connecting cryptography researchers across India">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cryptography-research-india.github.io/preview/pr-166/labs/">
+<meta property="og:image" content="https://cryptography-research-india.github.io/preview/pr-166/assets/images/brand/og-image.png">
+
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+
+<meta property="og:site_name" content="Cryptography Researchers of India">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Labs">
+<meta name="twitter:description" content="Connecting cryptography researchers across India">
+<meta name="twitter:image" content="https://cryptography-research-india.github.io/preview/pr-166/assets/images/brand/og-image.png">
+
+<link rel="canonical" href="https://cryptography-research-india.github.io/preview/pr-166/labs/">
+<link rel="stylesheet" href="/preview/pr-166/assets/css/main.css">
+<link rel="icon" type="image/svg+xml" href="/preview/pr-166/assets/images/brand/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/preview/pr-166/assets/images/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="/preview/pr-166/assets/images/brand/apple-touch-icon.png">
+<link type="application/atom+xml" rel="alternate" href="https://cryptography-research-india.github.io/preview/pr-166/feed.xml" title="Cryptography Researchers of India" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0b0e13" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f6f2" media="(prefers-color-scheme: light)">
+
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header" id="site-header">
+  <nav class="navbar" aria-label="Primary">
+    <div class="container navbar-inner">
+      <a href="/preview/pr-166/" class="navbar-brand" aria-label="CRIYPT — Cryptography Researchers of India, home">
+        <img src="/preview/pr-166/assets/images/brand/criypt-mark-dark.svg" alt="" width="40" height="40" class="brand-logo logo-dark">
+        <img src="/preview/pr-166/assets/images/brand/criypt-mark-light.svg" alt="" width="40" height="40" class="brand-logo logo-light">
+        <span class="brand-word" aria-hidden="true" translate="no">CRIYPT</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/preview/pr-166/people/" class="nav-link">People</a></li>
+        <li><a href="/preview/pr-166/emerging-researchers/" class="nav-link">Emerging Researchers</a></li>
+        <li><a href="/preview/pr-166/labs/" class="nav-link" aria-current="page">Labs</a></li>
+        <li><a href="/preview/pr-166/papers/" class="nav-link">Papers</a></li>
+        <li><a href="/preview/pr-166/posts/" class="nav-link">Posts</a></li>
+        <li><a href="/preview/pr-166/positions/" class="nav-link">Positions</a></li>
+        <li><a href="/preview/pr-166/collaborations/" class="nav-link">Collaborations</a></li>
+        <li><a href="/preview/pr-166/resources/" class="nav-link">Resources</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="/preview/pr-166/search/" class="icon-btn" id="search-trigger" aria-label="Search the site (press /)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><kbd class="search-kbd" aria-hidden="true">/</kbd>
+        </a>
+        <a href="https://github.com/cryptography-research-india/cryptography-research-india.github.io" class="icon-btn star-btn" target="_blank" rel="noopener" aria-label="Star CRIYPT on GitHub (opens in a new tab)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span class="star-btn-label">Star</span>
+        </a>
+        <div class="theme-toggle" id="theme-toggle">
+          <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="Colour theme" aria-expanded="false" aria-controls="theme-menu">
+            <span class="theme-icon" data-theme-icon="dark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+            <span class="theme-icon" data-theme-icon="light" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg></span>
+            <span class="theme-icon" data-theme-icon="auto" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+          </button>
+          <div class="theme-menu" id="theme-menu" role="group" aria-label="Colour theme">
+            <button type="button" class="theme-option" data-theme-btn="dark" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg> Dark</button>
+            <button type="button" class="theme-option" data-theme-btn="light" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg> Light</button>
+            <button type="button" class="theme-option" data-theme-btn="auto" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="13" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> Auto (system)</button>
+          </div>
+        </div>
+        <a href="/preview/pr-166/contribute/" class="btn btn-primary btn-sm nav-contribute">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" focusable="false"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span class="nav-contribute-label">Contribute</span><span class="visually-hidden"> — add yourself or submit content</span>
+        </a>
+        <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+  <main class="site-main" id="main-content" tabindex="-1">
+    <header class="page-head">
+  <div class="container">
+    <p class="eyebrow">Directory</p>
+    <h1>Labs</h1>
+    <p class="lede">Research labs and groups that listed researchers belong to, grouped straight from their own profiles.</p>
+  </div>
+</header>
+
+<section class="page-content-section">
+  <div class="container">
+
+    
+    
+
+    
+    <div class="labs-grid">
+      
+        
+        
+        
+        
+        
+
+        <article class="lab-card panel" id="lab-arc-lab">
+          <div>
+            <h2 class="lab-card-name"><a href="https://arc.isi.jhu.edu/" target="_blank" rel="noopener" class="ext">ARC Lab</a></h2>
+            <p class="lab-card-inst">Johns Hopkins University (JHU)</p>
+          </div>
+          
+          <ul class="tag-list" aria-label="Topics">
+            <li><span class="tag tag-sm">MPC</span></li><li><span class="tag tag-sm">ZKP</span></li><li><span class="tag tag-sm">THEORETICAL</span></li>
+          </ul>
+          
+          <ul class="lab-members" aria-label="Members">
+            
+            
+            <li><a href="/preview/pr-166/people/abhishek-jain/"><span class="avatar avatar-sm" aria-hidden="true"><img src="/preview/pr-166/assets/images/people/abhishek-jain.jpg" alt="" loading="lazy" decoding="async" width="44" height="44" /></span>
+<span>Abhishek Jain<small>Associate Professor</small></span></a></li>
+            
+          </ul>
+        </article>
+      
+        
+        
+        
+        
+        
+
+        <article class="lab-card panel" id="lab-applied-statistics-unit">
+          <div>
+            <h2 class="lab-card-name"><a href="https://www.isical.ac.in/~asu/" target="_blank" rel="noopener" class="ext">Applied Statistics Unit</a></h2>
+            <p class="lab-card-inst">Indian Statistical Institute Kolkata</p>
+          </div>
+          
+          <ul class="tag-list" aria-label="Topics">
+            <li><span class="tag tag-sm">SYMMETRIC</span></li>
+          </ul>
+          
+          <ul class="lab-members" aria-label="Members">
+            
+            
+            <li><a href="/preview/pr-166/people/mridul-nandi/"><span class="avatar avatar-sm" aria-hidden="true"><img src="/preview/pr-166/assets/images/people/mridul-nandi.jpg" alt="" loading="lazy" decoding="async" width="44" height="44" /></span>
+<span>Mridul Nandi<small>Professor</small></span></a></li>
+            
+          </ul>
+        </article>
+      
+        
+        
+        
+        
+        
+
+        <article class="lab-card panel" id="lab-aztec-labs">
+          <div>
+            <h2 class="lab-card-name"><a href="https://www.aztec-labs.com/team" target="_blank" rel="noopener" class="ext">Aztec Labs</a></h2>
+            <p class="lab-card-inst">Aztec Labs, UK</p>
+          </div>
+          
+          <ul class="tag-list" aria-label="Topics">
+            <li><span class="tag tag-sm">MPC</span></li><li><span class="tag tag-sm">PPML</span></li>
+          </ul>
+          
+          <ul class="lab-members" aria-label="Members">
+            
+            
+            <li><a href="/preview/pr-166/people/nishat-koti/"><span class="avatar avatar-sm" aria-hidden="true"><img src="/preview/pr-166/assets/images/people/nishat-koti.jpg" alt="" loading="lazy" decoding="async" width="44" height="44" /></span>
+<span>Nishat Koti<small>Cryptography Researcher</small></span></a></li>
+            
+          </ul>
+        </article>
+      
+        
+        
+        
+        
+        
+
+        <article class="lab-card panel" id="lab-ccd">
+          <div>
+            <h2 class="lab-card-name">CCD</h2>
+            <p class="lab-card-inst">Indian Institute of Technology Madras (IITM)</p>
+          </div>
+          
+          <ul class="tag-list" aria-label="Topics">
+            <li><span class="tag tag-sm">SYMMETRIC</span></li><li><span class="tag tag-sm">THEORETICAL</span></li>
+          </ul>
+          
+          <ul class="lab-members" aria-label="Members">
+            
+            
+            <li><a href="/preview/pr-166/people/aishwarya-thiruvengadam/"><span class="avatar avatar-sm" aria-hidden="true">AT</span>
+<span>Aishwarya Thiruvengadam<small>Assistant Professor</small></span></a></li>
+            
+          </ul>
+        </article>
+      
+        
+        
+        
+        
+        
+
+        <article class="lab-card panel" id="lab-cdpg">
+          <div>
+            <h2 class="lab-card-name"><a href="https://dataforpublicgood.org.in" target="_blank" rel="noopener" class="ext">CDPG</a></h2>
+            <p class="lab-card-inst">Centre of Data for Public Good (CDPG), IISc Bangalore</p>
+          </div>
+          
+          <ul class="tag-list" aria-label="Topics">
+            <li><span class="tag tag-sm">MPC</span></li><li><span class="tag tag-sm">HARDWARE</span></li><li><span class="tag tag-sm">APPLIED</span></li><li><span class="tag tag-sm">PROTOCOLS</span></li>
+          </ul>
+          
+          <ul class="lab-members" aria-label="Members">
+            
+            
+            <li><a href="/preview/pr-166/people/shalabh-jain/"><span class="avatar avatar-sm" aria-hidden="true"><img src="/preview/pr-166/assets/images/people/shalabh-jain.jpg" alt="" loading="lazy" decoding="async" width="44" height="44" /></span>
+<span>Shalabh Jain<small>Head - Security and Privacy</small></span></a></li>
+            
+            
+            <li><a href="/preview/pr-166/people/shyam-murthy/"><span class="avatar avatar-sm" aria-hidden="true"><img src="/preview/pr-166/assets/images/people/shyam-murthy.jpg" alt="" loading="lazy" decoding="async" width="44" height="44" /></span>
+<span>Shyam Murthy<small>Technical Lead</small></span></a></li>
+            
+          </ul>
+        </article>
+      
+        
+        
+        
+        
+        
+
+        <article class="lab-card panel" id="lab-csru-r-c-bose-centre-for-cryptology-and-security">
+          <div>
+            <h2 class="lab-card-name">CSRU, R C Bose Centre for Cryptology and Security</h2>
+            <p class="lab-card-inst">Indian Statistical Institute Kolkata</p>
+          </div>
+          
+          <ul class="tag-list" aria-label="Topics">
+            <li><span class="tag tag-sm">SYMMETRIC</span></li><li><span class="tag tag-sm">HARDWARE</span></li><li><span class="tag tag-sm">PKC</span></li><li><span class="tag tag-sm">PQC</span></li>
+          </ul>
+          
+          <ul class="lab-members" aria-label="Members">
+            
+            
+            <li><a href="/preview/pr-166/people/debrup-chakraborty/"><span class="avatar avatar-sm" aria-hidden="true">DC</span>
+<span>Debrup Chakraborty<small>Associate Professor</small></span></a></li>
+            
+            
+            <li><a href="/preview/pr-166/people/mriganka-mandal/"><span class="avatar avatar-sm" aria-hidden="true">MM</span>
+<span>Mriganka Mandal<small>Assistant Professor</small></span></a></li>
+            
+            
+            <li><a href="/preview/pr-166/people/sabyasachi-karati/"><span class="avatar avatar-sm" aria-hidden="true">SK</span>
+<span>Sabyasachi Karati<small>Assistant Professor</small></span></a></li>
+            
+          </ul>
+        </article>
+      
+        
+        
+        
+        
+        
+
+        <article class="lab-card panel" id="lab-cstar">
+          <div>
+            <h2 class="lab-card-name"><a href="https://cstar.iiit.ac.in/" target="_blank" rel="noopener" class="ext">CSTAR</a></h2>
+            <p class="lab-card-inst">International Institute of Information Technology Hyderabad (IIIT Hyderabad)</p>
+          </div>
+          
+          <ul class="tag-list" aria-label="Topics">
+            <li><span class="tag tag-sm">BLOCKCHAIN</span></li><li><span class="tag tag-sm">PQC</span></li><li><span class="tag tag-sm">APPLIED</span></li><li><span class="tag tag-sm">MPC</span></li><li><span class="tag tag-sm">PROTOCOLS</span></li>
+          </ul>
+          
+          <ul class="lab-members" aria-label="Members">
+            
+            
+            <li><a href="/preview/pr-166/people/ashok-kumar-das/"><span class="avatar avatar-sm" aria-hidden="true"><img src="/preview/pr-166/assets/images/people/ashok-kumar-das.jpg" alt="" loading="lazy" decoding="async" width="44" height="44" /></span>
+<span>Ashok Kumar Das<small>Professor</small></span></a></li>
+            
+            
+            <li><a href="/preview/pr-166/people/kannan-srinathan/"><span class="avatar avatar-sm" aria-hidden="true"><img src="/preview/pr-166/assets/images/people/kannan-srinathan.jpg" alt="" loading="lazy" decoding="async" width="44" height="44" /></span>
+<span>Kannan Srinathan<small>Assistant Professor</small></span></a></li>
+            
+          </ul>
+        </article>
+      
+        
+        
+        
+        
+        
+
+        <article class="lab-card panel" id="lab-center-for-encrypted-functionalities">
+          <div>
+            <h2 class="lab-card-name">Center for Encrypted Functionalities</h2>
+            <p class="lab-card-inst">University of California, Los Angeles (UCLA)</p>
+          </div>
+          
+          <ul class="tag-list" aria-label="Topics">
+            <li><span class="tag tag-sm">THEORETICAL</span></li><li><span class="tag tag-sm">ZKP</span></li><li><span class="tag tag-sm">MPC</span></li>
+          </ul>
+          
+          <ul class="lab-members" aria-label="Members">
+            
+            
+            <li><a href="/preview/pr-166/people/amit-sahai/"><span class="avatar avatar-sm" aria-hidden="true"><img src="/preview/pr-166/assets/images/people/amit-sahai.jpg" alt="" loading="lazy" decoding="async" width="44" height="44" /></span>
+<span>Amit Sahai<small>Symantec Chair Professor of Computer Science</small></span></a></li>
+            
+          </ul>
+        </article>
+      
+        
+        
+        
+        
+        
+
+        <article class="lab-card panel" id="lab-centre-for-cybersecurity-trust-and-reliability-cystar">
+          <div>
+            <h2 class="lab-card-name"><a href="https://cystar.iitm.ac.in" target="_blank" rel="noopener" class="ext">Centre for Cybersecurity, Trust and Reliability (CySTAR)</a></h2>
+            <p class="lab-card-inst">Indian Institute of Technology Madras (IITM)</p>
+          </div>
+          
+          <ul class="tag-list" aria-label="Topics">
+            <li><span class="tag tag-sm">THEORETICAL</span></li><li><span class="tag tag-sm">PQC</span></li>
+          </ul>
+          
+          <ul class="lab-members" aria-label="Members">
+            
+            
+            <li><a href="/preview/pr-166/people/shweta-agrawal/"><span class="avatar avatar-sm" aria-hidden="true"><img src="/preview/pr-166/assets/images/people/shweta-agrawal.jpg" alt="" loading="lazy" decoding="async" width="44" height="44" /></span>
+<span>Shweta Agrawal<small>Professor</small></span></a></li>
+            
+          </ul>
+        </article>
+      
+        
+        
+        
+        
+        
+
+        <article class="lab-card panel" id="lab-cris-lab">
+          <div>
+            <h2 class="lab-card-name"><a href="https://cris.csa.iisc.ac.in" target="_blank" rel="noopener" class="ext">CrIS Lab</a></h2>
+            <p class="lab-card-inst">Indian Institute of Science Bangalore (IISc)</p>
+          </div>
+          
+          <ul class="tag-list" aria-label="Topics">
+            <li><span class="tag tag-sm">MPC</span></li>
+          </ul>
+          
+          <ul class="lab-members" aria-label="Members">
+            
+            
+            <li><a href="/preview/pr-166/people/arpita-patra/"><span class="avatar avatar-sm" aria-hidden="true"><img src="/preview/pr-166/assets/images/people/arpita-patra.jpg" alt="" loading="lazy" decoding="async" width="44" height="44" /></span>
+<span>Arpita Patra<small>Professor</small></span></a></li>
+            
+          </ul>
+        </article>
+      
+        
+        
+        
+        
+        
+
+        <article class="lab-card panel" id="lab-crysp">
+          <div>
+            <h2 class="lab-card-name"><a href="https://www.csa.iisc.ac.in/~crysp/" target="_blank" rel="noopener" class="ext">CrySP</a></h2>
+            <p class="lab-card-inst">Indian Institute of Science Bangalore (IISc)</p>
+          </div>
+          
+          <ul class="tag-list" aria-label="Topics">
+            <li><span class="tag tag-sm">THEORETICAL</span></li><li><span class="tag tag-sm">CODING</span></li><li><span class="tag tag-sm">MPC</span></li>
+          </ul>
+          
+          <ul class="lab-members" aria-label="Members">
+            
+            
+            <li><a href="/preview/pr-166/people/bhavana-kanukurthi/"><span class="avatar avatar-sm" aria-hidden="true"><img src="/preview/pr-166/assets/images/people/bhavana-kanukurthi.jpg" alt="" loading="lazy" decoding="async" width="44" height="44" /></span>
+<span>Bhavana Kanukurthi<small>Professor</small></span></a></li>
+            
+          </ul>
+        </article>
+      
+        
+        
+        
+        
+        
+
+        <article class="lab-card panel" id="lab-cryptography-research-center">
+          <div>
+            <h2 class="lab-card-name"><a href="https://www.tii.ae/team/dr-ajith-suresh" target="_blank" rel="noopener" class="ext">Cryptography Research Center</a></h2>
+            <p class="lab-card-inst">Technology Innovation Institute (TII), UAE</p>
+          </div>
+          
+          <ul class="tag-list" aria-label="Topics">
+            <li><span class="tag tag-sm">MPC</span></li><li><span class="tag tag-sm">PPML</span></li><li><span class="tag tag-sm">PQC</span></li><li><span class="tag tag-sm">PKC</span></li><li><span class="tag tag-sm">FHE</span></li>
+          </ul>
+          
+          <ul class="lab-members" aria-label="Members">
+            
+            
+            <li><a href="/preview/pr-166/people/ajith-suresh/"><span class="avatar avatar-sm" aria-hidden="true"><img src="/preview/pr-166/assets/images/people/ajith-suresh.jpg" alt="" loading="lazy" decoding="async" width="44" height="44" /></span>
+<span>Ajith Suresh<small>Senior MPC Researcher</small></span></a></li>
+            
+            
+            <li><a href="/preview/pr-166/people/mukul-ramesh-kulkarni/"><span class="avatar avatar-sm" aria-hidden="true"><img src="/preview/pr-166/assets/images/people/mukul-ramesh-kulkarni.jpg" alt="" loading="lazy" decoding="async" width="44" height="44" /></span>
+<span>Mukul Ramesh Kulkarni<small>Director, PQC</small></span></a></li>
+            
+            
+            <li><a href="/preview/pr-166/people/pradeep-mishra/"><span class="avatar avatar-sm" aria-hidden="true"><img src="/preview/pr-166/assets/images/people/pradeep-mishra.jpg" alt="" loading="lazy" decoding="async" width="44" height="44" /></span>
+<span>Pradeep Mishra<small>Senior FHE Researcher</small></span></a></li>
+            
+          </ul>
+        </article>
+      
+        
+        
+        
+        
+        
+
+        <article class="lab-card panel" id="lab-cryptography-and-information-security-group">
+          <div>
+            <h2 class="lab-card-name"><a href="https://cis.csail.mit.edu" target="_blank" rel="noopener" class="ext">Cryptography and Information Security Group</a></h2>
+            <p class="lab-card-inst">Massachusetts Institute of Technology (MIT)</p>
+          </div>
+          
+          <ul class="tag-list" aria-label="Topics">
+            <li><span class="tag tag-sm">FHE</span></li><li><span class="tag tag-sm">PQC</span></li><li><span class="tag tag-sm">THEORETICAL</span></li>
+          </ul>
+          
+          <ul class="lab-members" aria-label="Members">
+            
+            
+            <li><a href="/preview/pr-166/people/vinod-vaikuntanathan/"><span class="avatar avatar-sm" aria-hidden="true"><img src="/preview/pr-166/assets/images/people/vinod-vaikuntanathan.jpg" alt="" loading="lazy" decoding="async" width="44" height="44" /></span>
+<span>Vinod Vaikuntanathan<small>Ford Foundation Professor of Engineering</small></span></a></li>
+            
+          </ul>
+        </article>
+      
+        
+        
+        
+        
+        
+
+        <article class="lab-card panel" id="lab-cryptology-research-group-crg-isi-kolkata">
+          <div>
+            <h2 class="lab-card-name">Cryptology Research Group (CRG), ISI Kolkata</h2>
+            <p class="lab-card-inst">Indian Statistical Institute Kolkata</p>
+          </div>
+          
+          <ul class="tag-list" aria-label="Topics">
+            <li><span class="tag tag-sm">APPLIED</span></li>
+          </ul>
+          
+          <ul class="lab-members" aria-label="Members">
+            
+            
+            <li><a href="/preview/pr-166/people/bimal-kumar-roy/"><span class="avatar avatar-sm" aria-hidden="true">BK</span>
+<span>Bimal Kumar Roy<small>Professor</small></span></a></li>
+            
+          </ul>
+        </article>
+      
+        
+        
+        
+        
+        
+
+        <article class="lab-card panel" id="lab-cyberlabs">
+          <div>
+            <h2 class="lab-card-name"><a href="https://cyberlabs.iiitkottayam.ac.in" target="_blank" rel="noopener" class="ext">CyberLabs</a></h2>
+            <p class="lab-card-inst">Indian Institute of Information Technology Kottayam (IIIT Kottayam)</p>
+          </div>
+          
+          <ul class="tag-list" aria-label="Topics">
+            <li><span class="tag tag-sm">PQC</span></li><li><span class="tag tag-sm">QUANTUM</span></li><li><span class="tag tag-sm">HARDWARE</span></li><li><span class="tag tag-sm">SYMMETRIC</span></li>
+          </ul>
+          
+          <ul class="lab-members" aria-label="Members">
+            
+            
+            <li><a href="/preview/pr-166/people/panchami-v/"><span class="avatar avatar-sm" aria-hidden="true"><img src="/preview/pr-166/assets/images/people/panchami-v.jpg" alt="" loading="lazy" decoding="async" width="44" height="44" /></span>
+<span>Panchami V<small>Assistant Professor</small></span></a></li>
+            
+          </ul>
+        </article>
+      
+        
+        
+        
+        
+        
+
+        <article class="lab-card panel" id="lab-hashgraph">
+          <div>
+            <h2 class="lab-card-name"><a href="https://hashgraph.com" target="_blank" rel="noopener" class="ext">Hashgraph</a></h2>
+            <p class="lab-card-inst">Hashgraph</p>
+          </div>
+          
+          <ul class="tag-list" aria-label="Topics">
+            <li><span class="tag tag-sm">BLOCKCHAIN</span></li><li><span class="tag tag-sm">APPLIED</span></li>
+          </ul>
+          
+          <ul class="lab-members" aria-label="Members">
+            
+            
+            <li><a href="/preview/pr-166/people/pratyay-mukherjee/"><span class="avatar avatar-sm" aria-hidden="true"><img src="/preview/pr-166/assets/images/people/pratyay-mukherjee.jpg" alt="" loading="lazy" decoding="async" width="44" height="44" /></span>
+<span>Pratyay Mukherjee<small>Principal Researcher</small></span></a></li>
+            
+          </ul>
+        </article>
+      
+        
+        
+        
+        
+        
+
+        <article class="lab-card panel" id="lab-obsidus-labs">
+          <div>
+            <h2 class="lab-card-name"><a href="https://obsiduslabs.com/" target="_blank" rel="noopener" class="ext">Obsidus Labs</a></h2>
+            <p class="lab-card-inst">Obsidus Labs</p>
+          </div>
+          
+          <ul class="tag-list" aria-label="Topics">
+            <li><span class="tag tag-sm">MPC</span></li><li><span class="tag tag-sm">ZKP</span></li><li><span class="tag tag-sm">BLOCKCHAIN</span></li>
+          </ul>
+          
+          <ul class="lab-members" aria-label="Members">
+            
+            
+            <li><a href="/preview/pr-166/people/pratik-sarkar/"><span class="avatar avatar-sm" aria-hidden="true"><img src="/preview/pr-166/assets/images/people/pratik-sarkar.jpg" alt="" loading="lazy" decoding="async" width="44" height="44" /></span>
+<span>Pratik Sarkar<small>Director and Founder</small></span></a></li>
+            
+          </ul>
+        </article>
+      
+        
+        
+        
+        
+        
+
+        <article class="lab-card panel" id="lab-openmined">
+          <div>
+            <h2 class="lab-card-name"><a href="https://openmined.org/" target="_blank" rel="noopener" class="ext">OpenMined</a></h2>
+            <p class="lab-card-inst">OpenMined</p>
+          </div>
+          
+          <ul class="tag-list" aria-label="Topics">
+            <li><span class="tag tag-sm">MPC</span></li><li><span class="tag tag-sm">FHE</span></li><li><span class="tag tag-sm">PPML</span></li>
+          </ul>
+          
+          <ul class="lab-members" aria-label="Members">
+            
+            
+            <li><a href="/preview/pr-166/people/sameer-wagh/"><span class="avatar avatar-sm" aria-hidden="true"><img src="/preview/pr-166/assets/images/people/sameer-wagh.jpg" alt="" loading="lazy" decoding="async" width="44" height="44" /></span>
+<span>Sameer Wagh<small>Senior Research Engineer</small></span></a></li>
+            
+          </ul>
+        </article>
+      
+        
+        
+        
+        
+        
+
+        <article class="lab-card panel" id="lab-ppml-lab">
+          <div>
+            <h2 class="lab-card-name">PPML Lab</h2>
+            <p class="lab-card-inst">Sri Sathya Sai Institute of Higher Learning</p>
+          </div>
+          
+          <ul class="tag-list" aria-label="Topics">
+            <li><span class="tag tag-sm">FHE</span></li><li><span class="tag tag-sm">PQC</span></li><li><span class="tag tag-sm">PPML</span></li>
+          </ul>
+          
+          <ul class="lab-members" aria-label="Members">
+            
+            
+            <li><a href="/preview/pr-166/people/m-s-srinath/"><span class="avatar avatar-sm" aria-hidden="true">MS</span>
+<span>M S Srinath<small>Assistant Professor</small></span></a></li>
+            
+          </ul>
+        </article>
+      
+        
+        
+        
+        
+        
+
+        <article class="lab-card panel" id="lab-quantum-resilient-applied-cryptography-qurac-research-group">
+          <div>
+            <h2 class="lab-card-name">Quantum-Resilient Applied Cryptography (QuRAC) Research Group</h2>
+            <p class="lab-card-inst">Indian Institute of Science Education and Research Thiruvananthapuram (IISER TVM)</p>
+          </div>
+          
+          <ul class="tag-list" aria-label="Topics">
+            <li><span class="tag tag-sm">PQC</span></li><li><span class="tag tag-sm">APPLIED</span></li><li><span class="tag tag-sm">BLOCKCHAIN</span></li>
+          </ul>
+          
+          <ul class="lab-members" aria-label="Members">
+            
+            
+            <li><a href="/preview/pr-166/people/laltu-sardar/"><span class="avatar avatar-sm" aria-hidden="true">LS</span>
+<span>Laltu Sardar<small>Assistant Professor</small></span></a></li>
+            
+          </ul>
+        </article>
+      
+        
+        
+        
+        
+        
+
+        <article class="lab-card panel" id="lab-r-c-bose-centre-for-cryptology-and-security">
+          <div>
+            <h2 class="lab-card-name"><a href="https://www.isical.ac.in/~rcbose/" target="_blank" rel="noopener" class="ext">R. C. Bose Centre for Cryptology and Security</a></h2>
+            <p class="lab-card-inst">Indian Statistical Institute Kolkata</p>
+          </div>
+          
+          <ul class="tag-list" aria-label="Topics">
+            <li><span class="tag tag-sm">SYMMETRIC</span></li><li><span class="tag tag-sm">PKC</span></li><li><span class="tag tag-sm">QUANTUM</span></li>
+          </ul>
+          
+          <ul class="lab-members" aria-label="Members">
+            
+            
+            <li><a href="/preview/pr-166/people/subhamoy-maitra/"><span class="avatar avatar-sm" aria-hidden="true"><img src="/preview/pr-166/assets/images/people/subhamoy-maitra.jpg" alt="" loading="lazy" decoding="async" width="44" height="44" /></span>
+<span>Subhamoy Maitra<small>Professor</small></span></a></li>
+            
+          </ul>
+        </article>
+      
+        
+        
+        
+        
+        
+
+        <article class="lab-card panel" id="lab-seal">
+          <div>
+            <h2 class="lab-card-name"><a href="http://cse.iitkgp.ac.in/resgrp/seal/" target="_blank" rel="noopener" class="ext">SEAL</a></h2>
+            <p class="lab-card-inst">Indian Institute of Technology Kharagpur</p>
+          </div>
+          
+          <ul class="tag-list" aria-label="Topics">
+            <li><span class="tag tag-sm">HARDWARE</span></li>
+          </ul>
+          
+          <ul class="lab-members" aria-label="Members">
+            
+            
+            <li><a href="/preview/pr-166/people/debdeep-mukhopadhyay/"><span class="avatar avatar-sm" aria-hidden="true"><img src="/preview/pr-166/assets/images/people/debdeep-mukhopadhyay.jpg" alt="" loading="lazy" decoding="async" width="44" height="44" /></span>
+<span>Debdeep Mukhopadhyay<small>Institute Chair Professor</small></span></a></li>
+            
+          </ul>
+        </article>
+      
+        
+        
+        
+        
+        
+
+        <article class="lab-card panel" id="lab-settlor-lab">
+          <div>
+            <h2 class="lab-card-name"><a href="https://cse.iitk.ac.in/users/urbic/research/" target="_blank" rel="noopener" class="ext">SETTLOR Lab</a></h2>
+            <p class="lab-card-inst">Indian Institute of Technology Kanpur (IIT Kanpur)</p>
+          </div>
+          
+          <ul class="tag-list" aria-label="Topics">
+            <li><span class="tag tag-sm">HARDWARE</span></li><li><span class="tag tag-sm">APPLIED</span></li>
+          </ul>
+          
+          <ul class="lab-members" aria-label="Members">
+            
+            
+            <li><a href="/preview/pr-166/people/urbi-chatterjee/"><span class="avatar avatar-sm" aria-hidden="true"><img src="/preview/pr-166/assets/images/people/urbi-chatterjee.jpg" alt="" loading="lazy" decoding="async" width="44" height="44" /></span>
+<span>Urbi Chatterjee<small>Assistant Professor</small></span></a></li>
+            
+          </ul>
+        </article>
+      
+        
+        
+        
+        
+        
+
+        <article class="lab-card panel" id="lab-sinesys-lab">
+          <div>
+            <h2 class="lab-card-name">SINESys Lab</h2>
+            <p class="lab-card-inst">Indian Institute of Science Bangalore (IISc)</p>
+          </div>
+          
+          <ul class="tag-list" aria-label="Topics">
+            <li><span class="tag tag-sm">HARDWARE</span></li><li><span class="tag tag-sm">PQC</span></li><li><span class="tag tag-sm">FHE</span></li>
+          </ul>
+          
+          <ul class="lab-members" aria-label="Members">
+            
+            
+            <li><a href="/preview/pr-166/people/utsav-banerjee/"><span class="avatar avatar-sm" aria-hidden="true">UB</span>
+<span>Utsav Banerjee<small>Assistant Professor</small></span></a></li>
+            
+          </ul>
+        </article>
+      
+        
+        
+        
+        
+        
+
+        <article class="lab-card panel" id="lab-security-and-information-lab-sil">
+          <div>
+            <h2 class="lab-card-name"><a href="https://sil.iitkgp.ac.in" target="_blank" rel="noopener" class="ext">Security and Information Lab (SIL)</a></h2>
+            <p class="lab-card-inst">Indian Institute of Technology Kharagpur (IIT Kharagpur)</p>
+          </div>
+          
+          <ul class="tag-list" aria-label="Topics">
+            <li><span class="tag tag-sm">SYMMETRIC</span></li><li><span class="tag tag-sm">PQC</span></li><li><span class="tag tag-sm">BLOCKCHAIN</span></li>
+          </ul>
+          
+          <ul class="lab-members" aria-label="Members">
+            
+            
+            <li><a href="/preview/pr-166/people/sourav-mukhopadhyay/"><span class="avatar avatar-sm" aria-hidden="true"><img src="/preview/pr-166/assets/images/people/sourav-mukhopadhyay.jpg" alt="" loading="lazy" decoding="async" width="44" height="44" /></span>
+<span>Sourav Mukhopadhyay<small>Professor</small></span></a></li>
+            
+          </ul>
+        </article>
+      
+        
+        
+        
+        
+        
+
+        <article class="lab-card panel" id="lab-silence-laboratories">
+          <div>
+            <h2 class="lab-card-name"><a href="https://www.silencelaboratories.com" target="_blank" rel="noopener" class="ext">Silence Laboratories</a></h2>
+            <p class="lab-card-inst">Silence Laboratories</p>
+          </div>
+          
+          <ul class="tag-list" aria-label="Topics">
+            <li><span class="tag tag-sm">MPC</span></li><li><span class="tag tag-sm">ZKP</span></li>
+          </ul>
+          
+          <ul class="lab-members" aria-label="Members">
+            
+            
+            <li><a href="/preview/pr-166/people/yashvanth-kondi/"><span class="avatar avatar-sm" aria-hidden="true"><img src="/preview/pr-166/assets/images/people/yashvanth-kondi.jpg" alt="" loading="lazy" decoding="async" width="44" height="44" /></span>
+<span>Yashvanth Kondi<small>Principal Scientist</small></span></a></li>
+            
+          </ul>
+        </article>
+      
+        
+        
+        
+        
+        
+
+        <article class="lab-card panel" id="lab-sypy">
+          <div>
+            <h2 class="lab-card-name"><a href="https://sypy.iiit.ac.in/" target="_blank" rel="noopener" class="ext">SyPy</a></h2>
+            <p class="lab-card-inst">International Institute of Information Technology Hyderabad (IIIT Hyderabad)</p>
+          </div>
+          
+          <ul class="tag-list" aria-label="Topics">
+            <li><span class="tag tag-sm">BLOCKCHAIN</span></li><li><span class="tag tag-sm">APPLIED</span></li>
+          </ul>
+          
+          <ul class="lab-members" aria-label="Members">
+            
+            
+            <li><a href="/preview/pr-166/people/ankit-gangwal/"><span class="avatar avatar-sm" aria-hidden="true"><img src="/preview/pr-166/assets/images/people/ankit-gangwal.jpg" alt="" loading="lazy" decoding="async" width="44" height="44" /></span>
+<span>Ankit Gangwal<small>Assistant Professor</small></span></a></li>
+            
+          </ul>
+        </article>
+      
+        
+        
+        
+        
+        
+
+        <article class="lab-card panel" id="lab-theory-of-computer-science-tcs-group">
+          <div>
+            <h2 class="lab-card-name"><a href="https://ivi.fnwi.uva.nl/tcs/" target="_blank" rel="noopener" class="ext">Theory of Computer Science (TCS) Group</a></h2>
+            <p class="lab-card-inst">University of Amsterdam, Netherlands</p>
+          </div>
+          
+          <ul class="tag-list" aria-label="Topics">
+            <li><span class="tag tag-sm">MPC</span></li><li><span class="tag tag-sm">THEORETICAL</span></li>
+          </ul>
+          
+          <ul class="lab-members" aria-label="Members">
+            
+            
+            <li><a href="/preview/pr-166/people/divya-ravi/"><span class="avatar avatar-sm" aria-hidden="true"><img src="/preview/pr-166/assets/images/people/divya-ravi.jpg" alt="" loading="lazy" decoding="async" width="44" height="44" /></span>
+<span>Divya Ravi<small>Assistant Professor</small></span></a></li>
+            
+          </ul>
+        </article>
+      
+        
+        
+        
+        
+        
+
+        <article class="lab-card panel" id="lab-trustlab">
+          <div>
+            <h2 class="lab-card-name"><a href="https://trustlab.iitb.ac.in" target="_blank" rel="noopener" class="ext">TrustLab</a></h2>
+            <p class="lab-card-inst">Indian Institute of Technology Bombay (IITB)</p>
+          </div>
+          
+          <ul class="tag-list" aria-label="Topics">
+            <li><span class="tag tag-sm">THEORETICAL</span></li><li><span class="tag tag-sm">APPLIED</span></li><li><span class="tag tag-sm">MPC</span></li>
+          </ul>
+          
+          <ul class="lab-members" aria-label="Members">
+            
+            
+            <li><a href="/preview/pr-166/people/manoj-m-prabhakaran/"><span class="avatar avatar-sm" aria-hidden="true"><img src="/preview/pr-166/assets/images/people/manoj-m-prabhakaran.jpg" alt="" loading="lazy" decoding="async" width="44" height="44" /></span>
+<span>Manoj M. Prabhakaran<small>Professor</small></span></a></li>
+            
+            
+            <li><a href="/preview/pr-166/people/sruthi-sekar/"><span class="avatar avatar-sm" aria-hidden="true"><img src="/preview/pr-166/assets/images/people/sruthi-sekar.jpg" alt="" loading="lazy" decoding="async" width="44" height="44" /></span>
+<span>Sruthi Sekar<small>Assistant Professor</small></span></a></li>
+            
+          </ul>
+        </article>
+      
+        
+        
+        
+        
+        
+
+        <article class="lab-card panel" id="lab-visa-research">
+          <div>
+            <h2 class="lab-card-name"><a href="https://usa.visa.com/about-visa/visa-research/people.html" target="_blank" rel="noopener" class="ext">Visa Research</a></h2>
+            <p class="lab-card-inst">Visa Research</p>
+          </div>
+          
+          <ul class="tag-list" aria-label="Topics">
+            <li><span class="tag tag-sm">MPC</span></li><li><span class="tag tag-sm">PPML</span></li><li><span class="tag tag-sm">PKC</span></li>
+          </ul>
+          
+          <ul class="lab-members" aria-label="Members">
+            
+            
+            <li><a href="/preview/pr-166/people/rahul-rachuri/"><span class="avatar avatar-sm" aria-hidden="true"><img src="/preview/pr-166/assets/images/people/rahul-rachuri.jpg" alt="" loading="lazy" decoding="async" width="44" height="44" /></span>
+<span>Rahul Rachuri<small>Staff Research Scientist</small></span></a></li>
+            
+            
+            <li><a href="/preview/pr-166/people/suvradip-chakraborty/"><span class="avatar avatar-sm" aria-hidden="true"><img src="/preview/pr-166/assets/images/people/suvradip-chakraborty.jpg" alt="" loading="lazy" decoding="async" width="44" height="44" /></span>
+<span>Suvradip Chakraborty<small>Research Scientist</small></span></a></li>
+            
+          </ul>
+        </article>
+      
+        
+        
+        
+        
+        
+
+        <article class="lab-card panel" id="lab-de-ci-phe-red-lab">
+          <div>
+            <h2 class="lab-card-name"><a href="http://de.ci.phe.red" target="_blank" rel="noopener" class="ext">de.ci.phe.red LAB</a></h2>
+            <p class="lab-card-inst">Indian Institute of Technology Bhilai (IIT Bhilai)</p>
+          </div>
+          
+          <ul class="tag-list" aria-label="Topics">
+            <li><span class="tag tag-sm">SYMMETRIC</span></li><li><span class="tag tag-sm">HARDWARE</span></li><li><span class="tag tag-sm">QUANTUM</span></li><li><span class="tag tag-sm">PQC</span></li>
+          </ul>
+          
+          <ul class="lab-members" aria-label="Members">
+            
+            
+            <li><a href="/preview/pr-166/people/dhiman-saha/"><span class="avatar avatar-sm" aria-hidden="true"><img src="/preview/pr-166/assets/images/people/dhiman-saha.jpg" alt="" loading="lazy" decoding="async" width="44" height="44" /></span>
+<span>Dhiman Saha<small>Associate Professor</small></span></a></li>
+            
+          </ul>
+        </article>
+      
+    </div>
+    
+
+    <div class="prose" style="margin-top:3rem;" id="how-labs-work">
+      <h2>How this page works</h2>
+      <p>
+        This isn't a separate directory &mdash; every card here is generated directly from the Lab / Group Name
+        field on individual researcher profiles. To add or change your lab, use
+        <a href="/preview/pr-166/contribute/?role=lab">&ldquo;Add or update a lab&rdquo;</a> in the contribution guide
+        (it opens the Edit My Profile form). It shows up here the next time the site rebuilds, grouped with anyone else
+        from the same lab. Labs list People entries only; students and postdocs appear on
+        <a href="/preview/pr-166/emerging-researchers/">Emerging Researchers</a>.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+  </main>
+  <footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="/preview/pr-166/" class="footer-brand" aria-label="CRIYPT home">
+          <img src="/preview/pr-166/assets/images/brand/criypt-mark-dark.svg" alt="" width="40" height="40" class="brand-logo logo-dark" loading="lazy">
+          <img src="/preview/pr-166/assets/images/brand/criypt-mark-light.svg" alt="" width="40" height="40" class="brand-logo logo-light" loading="lazy">
+          <span class="brand-word" translate="no">CRIYPT</span>
+        </a>
+        <p class="footer-tagline">Connect. Collaborate. Innovate.<br>Cryptography Researchers of India — a community directory for India's cryptographers, at home and abroad.</p>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Contact</h2>
+        <ul class="footer-list">
+          <li class="footer-email">
+            <a href="mailto:cryptography.research.india@gmail.com">cryptography.research.india<wbr>@gmail.com</a>
+            <button type="button" class="share-btn copy-btn" data-copy="cryptography.research.india@gmail.com" aria-label="Copy email address" style="width:32px;height:32px"><svg class="icon-default" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-copied" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg></button>
+          </li>
+          <li><a href="/preview/pr-166/about/">About CRIYPT</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Community</h2>
+        <ul class="footer-list">
+          <li><a href="/preview/pr-166/contribute/">Contribute &amp; add yourself</a></li>
+          <li><a href="https://www.linkedin.com/groups/12716619/" target="_blank" rel="noopener">LinkedIn group</a></li>
+          <li><a href="https://github.com/cryptography-research-india" target="_blank" rel="noopener">GitHub organisation</a></li>
+          <li><a href="/preview/pr-166/feed.xml">Posts RSS feed</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Source</h2>
+        <ul class="footer-list">
+          <li><a href="https://github.com/cryptography-research-india/cryptography-research-india.github.io" target="_blank" rel="noopener">Site source on GitHub</a></li>
+          <li><a href="https://github.com/cryptography-research-india/cryptography-research-india.github.io" target="_blank" rel="noopener">Star on GitHub</a></li>
+          <li><a href="https://github.com/cryptography-research-india/cryptography-research-india.github.io/issues/new/choose" target="_blank" rel="noopener">Report an error</a></li>
+        </ul>
+        <h2 class="footer-heading" style="margin-top:1.5rem" id="footer-theme-label">Theme</h2>
+        <div class="seg theme-seg" role="group" aria-labelledby="footer-theme-label">
+          <button type="button" data-theme-btn="dark" aria-pressed="false">Dark</button>
+          <button type="button" data-theme-btn="light" aria-pressed="false">Light</button>
+          <button type="button" data-theme-btn="auto" aria-pressed="false">Auto</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Cryptography Researchers of India. Content <a href="https://github.com/cryptography-research-india/cryptography-research-india.github.io/blob/master/LICENSE-CONTENT" rel="license">CC BY 4.0</a> · code <a href="https://github.com/cryptography-research-india/cryptography-research-india.github.io/blob/master/LICENSE">MIT</a>.</p>
+      <p class="hex" translate="no">0x435249595054 &middot; Encrypt. Prove. Secure.</p>
+    </div>
+  </div>
+</footer>
+<div class="visually-hidden" aria-live="polite" id="live-region"></div>
+
+  <script src="/preview/pr-166/assets/js/main.js" defer></script>
+  
+</body>
+</html>
