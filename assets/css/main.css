@@ -1757,7 +1757,7 @@ a.tag:hover, a.topic-tag:hover {
 
 @media (min-width: 900px) {
   .person-row {
-    grid-template-columns: 44px minmax(0, 1.5fr) minmax(0, 1fr) auto;
+    grid-template-columns: 44px minmax(0, 1.5fr) minmax(0, 1fr) 16rem;
     contain-intrinsic-size: auto 78px;
   }
 }
