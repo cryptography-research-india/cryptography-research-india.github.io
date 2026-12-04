@@ -26,7 +26,7 @@
   scholar: https://scholar.google.com/citations?user=RG6kKh8AAAAJ&hl=en
   dblp: https://dblp.org/pid/64/3169.html
   linkedin: https://in.linkedin.com/in/arpita-patra-83aa49223
-  topics: [MPC]
+  topics: [MPC, PPML]
   tags: [ACADEMIA, WORKING_IN_INDIA]
   photo: /assets/images/people/arpita-patra.jpg
   lab: CrIS Lab
@@ -42,7 +42,7 @@
   scholar: https://scholar.google.com/citations?user=ZYQXnKsAAAAJ&hl=en
   dblp: https://dblp.org/pid/40/8319.html
   linkedin: https://in.linkedin.com/in/ashish-choudhury-a0275943
-  topics: [MPC]
+  topics: [MPC, PPML]
   tags: [ACADEMIA, WORKING_IN_INDIA]
   photo: /assets/images/people/ashish-choudhury.jpg
 
@@ -72,7 +72,7 @@
   scholar: https://scholar.google.com/citations?user=b_NnjeQAAAAJ&hl=en
   dblp: https://dblp.org/pid/115/4391.html
   linkedin: https://in.linkedin.com/in/chayaganesh
-  topics: [ZKP, THEORETICAL]
+  topics: [ZKP, THEORETICAL, PPML]
   tags: [ACADEMIA, WORKING_IN_INDIA]
   photo: /assets/images/people/chaya-ganesh.jpg
 
@@ -87,7 +87,7 @@
   scholar: https://scholar.google.com/citations?user=lfhvrhYAAAAJ&hl=en
   dblp: https://dblp.org/pid/85/3079.html
   linkedin: https://www.linkedin.com/in/debdeep-mukhopadhyay-2671657/
-  topics: [HARDWARE]
+  topics: [HARDWARE, PPML]
   tags: [ACADEMIA, WORKING_IN_INDIA]
   photo: /assets/images/people/debdeep-mukhopadhyay.jpg
   lab: SEAL
@@ -102,7 +102,7 @@
   scholar: https://scholar.google.com/citations?user=OENnM3MAAAAJ&hl=en
   dblp: https://dblp.org/pid/66/11477-1.html
   linkedin: https://in.linkedin.com/in/divya-gupta-b1524822
-  topics: [APPLIED, MPC, BLOCKCHAIN]
+  topics: [APPLIED, MPC, BLOCKCHAIN, PPML]
   tags: [INDUSTRY, WORKING_IN_INDIA]
   photo: /assets/images/people/divya-gupta.jpg
 
@@ -161,7 +161,7 @@
   scholar: https://scholar.google.com/citations?user=nHiNfcgAAAAJ&hl=en
   dblp: https://dblp.org/pid/77/5616.html
   linkedin: https://www.linkedin.com/in/nishanth-chandran-21025a59
-  topics: [APPLIED, MPC]
+  topics: [APPLIED, MPC, PPML]
   tags: [INDUSTRY, WORKING_IN_INDIA]
   photo: /assets/images/people/nishanth-chandran.jpg
 
@@ -204,7 +204,7 @@
   scholar: https://scholar.google.com/citations?user=dDpul0QAAAAJ&hl=en
   dblp: https://dblp.org/pid/63/10955.html
   linkedin: https://www.linkedin.com/in/pankaj-dayama-62882a1/
-  topics: [APPLIED, BLOCKCHAIN]
+  topics: [APPLIED, BLOCKCHAIN, PPML]
   tags: [INDUSTRY, WORKING_IN_INDIA]
   photo: /assets/images/people/pankaj-dayama.jpg
 
@@ -234,7 +234,7 @@
   scholar: https://scholar.google.com/citations?user=wIgjxfkAAAAJ&hl=en
   dblp: https://dblp.org/pid/140/5465.html
   linkedin: https://www.linkedin.com/in/iampratiksarkar/
-  topics: [MPC, ZKP, BLOCKCHAIN]
+  topics: [MPC, ZKP, BLOCKCHAIN, PPML]
   tags: [INDUSTRY, WORKING_IN_INDIA]
   photo: /assets/images/people/pratik-sarkar.jpg
   lab: Obsidus Labs
@@ -296,7 +296,7 @@
   email: shweta@cse.iitm.ac.in
   scholar: https://scholar.google.com/citations?user=uLkJ5_4AAAAJ&hl=en
   dblp: https://dblp.org/pid/74/6138-1.html
-  topics: [THEORETICAL, PQC]
+  topics: [THEORETICAL, PQC, PPML]
   tags: [ACADEMIA, WORKING_IN_INDIA]
   photo: /assets/images/people/shweta-agrawal.jpg
   lab: Centre for Cybersecurity, Trust and Reliability (CySTAR)
@@ -311,7 +311,7 @@
   scholar: https://scholar.google.com/citations?user=uZ6dDO4AAAAJ&hl=en
   dblp: https://dblp.org/pid/163/2345.html
   linkedin: https://www.linkedin.com/in/sikhar-patranabis-55024750/
-  topics: [THEORETICAL, APPLIED]
+  topics: [THEORETICAL, APPLIED, PPML]
   tags: [INDUSTRY, WORKING_IN_INDIA]
   photo: /assets/images/people/sikhar-patranabis.jpg
 
@@ -651,7 +651,7 @@
   research: Cryptanalysis of Privacy-Preserving Protocols, Secure Multi-Party Computation
   email: shyam.sm@datakaveri.org
   orcid: 0000-0002-0222-322X
-  topics: [MPC, APPLIED, PROTOCOLS]
+  topics: [MPC, APPLIED, PROTOCOLS, PPML]
   tags: [INDUSTRY, WORKING_IN_INDIA]
   photo: /assets/images/people/shyam-murthy.jpg
   lab: CDPG
@@ -705,7 +705,7 @@
   scholar: https://scholar.google.co.in/citations?user=ngTl86cAAAAJ
   dblp: https://dblp.org/pid/125/3001.html
   linkedin: https://www.linkedin.com/in/srinivas-vivek-55428781/
-  topics: [HARDWARE, FHE]
+  topics: [HARDWARE, FHE, PPML]
   tags: [ACADEMIA, WORKING_IN_INDIA]
   photo: /assets/images/people/srinivas-vivek.jpg
 
@@ -759,7 +759,7 @@
   scholar: https://scholar.google.com/citations?user=mb8mQH8AAAAJ&hl=en
   dblp: https://dblp.org/pid/33/5817.html
   linkedin: https://www.linkedin.com/in/sanjam-garg-89022411/
-  topics: [THEORETICAL, PQC, MPC]
+  topics: [THEORETICAL, PQC, MPC, PPML]
   tags: [ACADEMIA, WORKING_ABROAD]
   photo: /assets/images/people/sanjam-garg.jpg
 
@@ -817,7 +817,7 @@
   scholar: https://scholar.google.com/citations?user=a8jIPIkAAAAJ&hl=en
   dblp: https://dblp.org/pid/v/VinodVaikuntanathan.html
   linkedin: https://www.linkedin.com/in/vinod-vaikuntanathan-2489a910/
-  topics: [FHE, PQC, THEORETICAL]
+  topics: [FHE, PQC, THEORETICAL, PPML]
   tags: [ACADEMIA, WORKING_ABROAD]
   photo: /assets/images/people/vinod-vaikuntanathan.jpg
   lab: Cryptography and Information Security Group
@@ -832,7 +832,7 @@
   scholar: https://scholar.google.com/citations?user=4t2RKBUAAAAJ&hl=en
   dblp: https://dblp.org/pid/153/9906.html
   linkedin: https://ca.linkedin.com/in/akshayaram-srininvasan-3a652464
-  topics: [MPC, ZKP, PQC]
+  topics: [MPC, ZKP, PQC, PPML]
   tags: [ACADEMIA, WORKING_ABROAD]
   photo: /assets/images/people/akshayaram-srinivasan.jpg
 
@@ -900,7 +900,7 @@
   scholar: https://scholar.google.com/citations?user=_u0snzYAAAAJ&hl=en
   dblp: https://dblp.org/pid/30/5711.html
   linkedin: https://www.linkedin.com/in/sushmitaruj/
-  topics: [BLOCKCHAIN, PQC, APPLIED]
+  topics: [BLOCKCHAIN, PQC, APPLIED, PPML]
   tags: [ACADEMIA, WORKING_ABROAD]
   photo: /assets/images/people/sushmita-ruj.jpg
 
@@ -914,7 +914,7 @@
   scholar: https://scholar.google.com/citations?user=LSHZ_voAAAAJ&hl=en
   dblp: https://dblp.org/pid/148/1535.html
   linkedin: https://www.linkedin.com/in/srinivasan-raghuraman-648a2045/
-  topics: [MPC, BLOCKCHAIN, APPLIED]
+  topics: [MPC, BLOCKCHAIN, APPLIED, PPML]
   tags: [INDUSTRY, WORKING_ABROAD]
   photo: /assets/images/people/srinivasan-raghuraman.jpg
   
@@ -1003,7 +1003,7 @@
   affiliation: Boston University
   webpage: https://www.bu.edu/icas/
   research: Fully Homomorphic Encryption, Hardware Security
-  topics: [FHE, HARDWARE]
+  topics: [FHE, HARDWARE, PPML]
   tags: [ACADEMIA, WORKING_ABROAD]
   photo: /assets/images/people/ajay-joshi.jpg
   
@@ -1096,7 +1096,7 @@
   affiliation: "Dhirubhai Ambani Institute of Information and Communication Technology (DA-IICT)"
   webpage: "https://daiict.ac.in/faculty-details/238"
   research: "Authentication and key establishment protocols, information security and cryptography, privacy-preserving computation"
-  topics: [PROTOCOLS, MPC]
+  topics: [PROTOCOLS, MPC, PPML]
   tags: [ACADEMIA, WORKING_IN_INDIA]
 
 - name: "Ashrujit Ghoshal"
@@ -1239,7 +1239,7 @@
   affiliation: "Dhirubhai Ambani Institute of Information and Communication Technology (DA-IICT)"
   webpage: "https://www.daiict.ac.in/faculty-details/254"
   research: "Cryptography, security protocols, searchable encryption, authentication, privacy"
-  topics: [PROTOCOLS, APPLIED]
+  topics: [PROTOCOLS, APPLIED, PPML]
   tags: [ACADEMIA, WORKING_IN_INDIA]
 
 - name: "Moirangthem Rabindra Singh"
@@ -1272,7 +1272,7 @@
   affiliation: "Indian Institute of Technology Bhubaneswar (IIT Bhubaneswar)"
   webpage: "https://secs.iitbbs.ac.in/index.php/padmalochanbera/"
   research: "Attribute-based encryption, searchable encryption, applied cryptography and blockchain, network security"
-  topics: [APPLIED, PKC, BLOCKCHAIN]
+  topics: [APPLIED, PKC, BLOCKCHAIN, PPML]
   tags: [ACADEMIA, WORKING_IN_INDIA]
 
 - name: "Palash Sarkar"
