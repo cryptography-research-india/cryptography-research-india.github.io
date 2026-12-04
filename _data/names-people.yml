@@ -47,7 +47,7 @@
   photo: /assets/images/people/ashish-choudhury.jpg
 
 - name: Bhavana Kanukurthi
-  designation: Associate Professor
+  designation: "Professor"
   affiliation: Indian Institute of Science Bangalore (IISc)
   webpage: https://www.csa.iisc.ac.in/~bhavana/
   webpagelab: https://www.csa.iisc.ac.in/~crysp/
@@ -62,7 +62,7 @@
   lab: CrySP
 
 - name: Chaya Ganesh
-  designation: Assistant Professor
+  designation: "Associate Professor"
   affiliation: Indian Institute of Science Bangalore (IISc)
   webpage: https://www.csa.iisc.ac.in/~chaya/
   webpagelab: https://www.csa.iisc.ac.in/~chaya/
@@ -152,7 +152,7 @@
   lab: Applied Statistics Unit
 
 - name: Nishanth Chandran
-  designation: Principal Researcher
+  designation: "Senior Principal Researcher"
   affiliation: Microsoft Research India
   webpage: https://www.microsoft.com/en-us/research/people/nichandr/
   research: Applied Cryptography, Confidential Computing, Secure Computation
@@ -195,7 +195,7 @@
   photo: /assets/images/people/nitin-singh.jpg
 
 - name: Pankaj Dayama
-  designation: Senior Technical Staff Member
+  designation: "Senior Manager & Senior Technical Staff Member"
   affiliation: IBM Research India
   webpage: https://research.ibm.com/people/pankaj-dayama
   research: Applied Cryptography, Blockchain
@@ -224,7 +224,7 @@
   lab: Cryptography Research Center
 
 - name: Pratik Sarkar
-  designation: Research Scientist
+  designation: "Director and Founder"
   affiliation: Obsidus Labs
   webpage: https://sites.google.com/view/pratiksarkar/welcome
   webpagelab: https://obsiduslabs.com/
@@ -240,7 +240,7 @@
   lab: Obsidus Labs
 
 - name: Pratyay Mukherjee
-  designation: Senior Director of Research
+  designation: "Principal Researcher"
   affiliation: Hashgraph
   webpage: https://pratyay.net
   webpagelab: https://hashgraph.com
@@ -302,7 +302,7 @@
   lab: Centre for Cybersecurity, Trust and Reliability (CySTAR)
 
 - name: Sikhar Patranabis
-  designation: Research Scientist
+  designation: "Staff Research Scientist"
   affiliation: IBM Research India
   webpage: https://sites.google.com/site/sikharpatranabis/home
   research: Theoretical and Applied Cryptography
@@ -317,7 +317,7 @@
 
 - name: Somitra Sanadhya
   designation: Professor
-  affiliation: Indian Institute of Technology Kanpur (IITK)
+  affiliation: "Indian Institute of Technology Kanpur (IITK), Wadhwani School of AI & Intelligent Systems (WSAIS)"
   webpage: https://sites.google.com/view/somitra/
   webpagelab: https://sites.google.com/view/somitra/
   research: Cryptology and Security, Blockchain
@@ -379,7 +379,7 @@
 
 - name: Abhishek Kesarwani
   designation: Assistant Professor
-  affiliation: Indian Institute of Information Technology Vadodara
+  affiliation: "Indian Institute of Information Technology Vadodara (IIIT Vadodara), International Campus Diu"
   webpage: https://sites.google.com/view/kesarwaniabhishek/
   research: Symmetric Cryptography, MDS Codes, Differential Privacy
   email: abhishek_kesarwani@iiitvadodara.ac.in
@@ -1056,3 +1056,488 @@
   topics: [FHE, PQC, PPML]
   tags: [ACADEMIA, WORKING_IN_INDIA]
   lab: "PPML Lab"
+
+- name: "Abhijit Das"
+  designation: "Professor"
+  affiliation: "Indian Institute of Technology Kharagpur (IIT Kharagpur)"
+  webpage: "https://cse.iitkgp.ac.in/~abhij/"
+  research: "Computational number theory for public-key cryptography, cryptanalysis, elliptic-curve and pairing-based cryptography, parallel implementation"
+  topics: [PKC]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Abhilash M H"
+  designation: "Assistant Professor"
+  affiliation: "National Institute of Technology Karnataka, Surathkal (NITK)"
+  webpage: "https://cse.nitk.ac.in/faculty/abhilash-m-h"
+  research: "Lattice-based group signatures, Post-quantum cryptography, Security and privacy"
+  topics: [PQC, PKC]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Aditi Gangopadhyay"
+  designation: "Professor"
+  affiliation: "Indian Institute of Technology Roorkee"
+  webpage: "https://iitr.ac.in/Departments/Mathematics%20Department/People/Faculty/100404.html"
+  research: "Lattice-based cryptography, NTRU variants, group signatures, multi-key FHE; statistics"
+  scholar: "https://scholar.google.com/citations?hl=en&user=o_KDWIsAAAAJ"
+  topics: [PQC, FHE, PKC]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Aishwarya Thiruvengadam"
+  designation: "Assistant Professor"
+  affiliation: "Indian Institute of Technology Madras (IITM)"
+  webpage: "https://sites.google.com/view/aishwaryat"
+  research: "Provable security of symmetric-key cryptography, ideal-cipher indifferentiability, cryptography and privacy"
+  topics: [SYMMETRIC, THEORETICAL]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+  lab: "CCD"
+
+- name: "Anish Mathuria"
+  designation: "Professor"
+  affiliation: "Dhirubhai Ambani Institute of Information and Communication Technology (DA-IICT)"
+  webpage: "https://daiict.ac.in/faculty-details/238"
+  research: "Authentication and key establishment protocols, information security and cryptography, privacy-preserving computation"
+  topics: [PROTOCOLS, MPC]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Ashrujit Ghoshal"
+  designation: "Assistant Professor"
+  affiliation: "Indian Institute of Technology Madras (IITM)"
+  webpage: "https://cse.iitm.ac.in/~ashrujit/"
+  research: "Theoretical cryptography, hash functions and preprocessing attacks, private information retrieval, garbled RAM"
+  topics: [THEORETICAL, SYMMETRIC, PROTOCOLS]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Avishek Majumder"
+  designation: "Assistant Professor"
+  affiliation: "Krea University"
+  webpage: "https://krea.edu.in/about/faculty/sias/avishek-majumder/"
+  research: "Searchable encryption, broadcast encryption, cryptographic protocols, provable security, post-quantum security"
+  topics: [SYMMETRIC, PQC, PROTOCOLS]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Ayantika Chatterjee"
+  designation: "Assistant Professor"
+  affiliation: "Indian Institute of Technology Kharagpur (IIT Kharagpur)"
+  webpage: "https://sites.google.com/view/ayantikachatterjee/about-me"
+  research: "Homomorphic Encryption, Secure Multiparty Computation, Trusted Execution Environments, Privacy-Preserving ML"
+  dblp: "https://dblp.org/pid/56/9547.html"
+  topics: [FHE, MPC, PPML, HARDWARE]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Bijoy Das"
+  designation: "Assistant Professor"
+  affiliation: "National Institute of Technology Calicut (NIT Calicut)"
+  webpage: "https://nitc.ac.in/department/computer-science-amp-engineering/faculty-and-staff/faculty/84b78927-fa6a-467f-9c69-2442bc0db112"
+  research: "Symmetric-key cryptography, cryptanalysis of authenticated, block and stream ciphers, hardware implementation"
+  scholar: "https://scholar.google.com/citations?hl=en&user=hqi4lKkAAAAJ"
+  topics: [SYMMETRIC, HARDWARE]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Bimal Kumar Roy"
+  designation: "Professor"
+  affiliation: "Indian Statistical Institute Kolkata"
+  webpage: "https://www.isical.ac.in/~bimal/"
+  research: "Cryptology, statistics applied to cryptology, combinatorics, e-voting"
+  dblp: "https://dblp.org/pers/hd/r/Roy:Bimal_K="
+  topics: [APPLIED]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+  lab: "Cryptology Research Group (CRG), ISI Kolkata"
+
+- name: "Bimal Mandal"
+  designation: "Assistant Professor"
+  affiliation: "Indian Institute of Technology Jodhpur (IIT Jodhpur)"
+  webpage: "https://iitj.ac.in/People/Profile/931afad2-c645-46a3-8714-614135fcecf3"
+  research: "Cryptographic Boolean functions, cryptanalysis of block and stream ciphers"
+  topics: [SYMMETRIC, THEORETICAL]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Chester Rebeiro"
+  designation: "Professor"
+  affiliation: "Indian Institute of Technology Madras (IITM)"
+  webpage: "https://cse.iitm.ac.in/~chester/"
+  research: "Hardware security, side-channel and fault attacks on ciphers, secure processor architectures, cryptography"
+  topics: [HARDWARE, APPLIED]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Chethan Kamath"
+  designation: "Assistant Professor"
+  affiliation: "Indian Institute of Technology Bombay (IITB)"
+  webpage: "https://www.cse.iitb.ac.in/~ckamath/"
+  research: "Foundations of cryptography, verifiable delay functions, time-lock puzzles, garbling, theoretical computer science"
+  topics: [THEORETICAL, PKC]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Chungath Srinivasan"
+  designation: "Associate Professor"
+  affiliation: "Amrita Vishwa Vidyapeetham (Amrita)"
+  webpage: "https://www.amrita.edu/faculty/c-srinivasan/"
+  research: "Cryptanalysis of symmetric ciphers, design of cryptographic algorithms, hash functions and stream ciphers, homomorphic encryption, coding theory"
+  topics: [SYMMETRIC, FHE, CODING]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Debrup Chakraborty"
+  designation: "Associate Professor"
+  affiliation: "Indian Statistical Institute Kolkata"
+  webpage: "http://www.isical.ac.in/~debrup/"
+  research: "Provably secure symmetric encryption, tweakable enciphering schemes, efficient software and hardware implementations of cryptographic schemes"
+  topics: [SYMMETRIC, HARDWARE]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+  lab: "CSRU, R C Bose Centre for Cryptology and Security"
+
+- name: "Dhananjoy Dey"
+  designation: "Associate Professor"
+  affiliation: "Indian Institute of Information Technology Lucknow (IIIT Lucknow)"
+  webpage: "https://iiitl.ac.in/index.php/personnel/dr-dhananjoy-dey/"
+  research: "Block cipher and hash function design and analysis, multivariate public key cryptography, post-quantum cryptography"
+  topics: [SYMMETRIC, PKC, PQC]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Dheeraj Kumar Sharma"
+  designation: "Assistant Professor"
+  affiliation: "National Institute of Technology Kurukshetra (NIT Kurukshetra)"
+  webpage: "https://nitkkr.ac.in/language/hi/author/dheeraj-kumar-sharma/"
+  research: "Cryptographic Boolean functions, Stream and block ciphers, Lightweight cryptography, Algebraic attacks, Cryptanalysis"
+  topics: [SYMMETRIC, HARDWARE]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Donghoon Chang"
+  designation: "Associate Professor"
+  affiliation: "Indraprastha Institute of Information Technology Delhi (IIIT Delhi)"
+  webpage: "https://iiitd.ac.in/donghoon"
+  research: "Symmetric-key cryptography, hash functions, cryptanalysis, cyber security"
+  topics: [SYMMETRIC]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Jimmy Jose"
+  designation: "Associate Professor"
+  affiliation: "National Institute of Technology Calicut (NIT Calicut)"
+  webpage: "https://nitc.ac.in/department/computer-science-amp-engineering/faculty-and-staff/faculty/cb3aba10-6c49-48c2-b0ba-7631e9cb93d3"
+  research: "Cellular-automata-based stream ciphers and S-boxes, lightweight authenticated ciphers, fault-attack resistance"
+  scholar: "https://scholar.google.com/citations?user=tqxzB5IAAAAJ&hl=en"
+  dblp: "https://dblp.org/pers/hd/j/Jose:Jimmy"
+  topics: [SYMMETRIC]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Kunwar Singh"
+  designation: "Associate Professor"
+  affiliation: "National Institute of Technology Tiruchirappalli (NIT Trichy)"
+  webpage: "https://www.nitt.edu/home/academics/departments/cse/faculty/kunwar/"
+  research: "Lattice-based cryptography, Proxy re-encryption, Cryptanalysis of stream ciphers (Salsa/ChaCha), Secure multi-party computation, Privacy-preserving blockchain"
+  topics: [PKC, PQC, SYMMETRIC, MPC, BLOCKCHAIN]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Laltu Sardar"
+  designation: "Assistant Professor"
+  affiliation: "Indian Institute of Science Education and Research Thiruvananthapuram (IISER TVM)"
+  webpage: "https://laltu-sardar.github.io/qurac.html"
+  research: "Post-quantum cryptography, searchable encryption, secure cloud computing, privacy-preserving systems, blockchain security"
+  dblp: "https://dblp.org/pid/234/9071.html"
+  topics: [PQC, APPLIED, BLOCKCHAIN]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+  lab: "Quantum-Resilient Applied Cryptography (QuRAC) Research Group"
+
+- name: "M. Sethumadhavan"
+  designation: "Professor"
+  affiliation: "Amrita Vishwa Vidyapeetham (Amrita)"
+  webpage: "https://amrita.edu/faculty/m-sethu/"
+  research: "Cryptology, symmetric ciphers and hash functions, post-quantum cryptography, Boolean functions, number theory"
+  topics: [SYMMETRIC, PQC]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Maniklal Das"
+  designation: "Professor"
+  affiliation: "Dhirubhai Ambani Institute of Information and Communication Technology (DA-IICT)"
+  webpage: "https://www.daiict.ac.in/faculty-details/254"
+  research: "Cryptography, security protocols, searchable encryption, authentication, privacy"
+  topics: [PROTOCOLS, APPLIED]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Moirangthem Rabindra Singh"
+  designation: "Assistant Professor"
+  affiliation: "National Institute of Technology Karnataka, Surathkal (NITK)"
+  webpage: "https://infotech.nitk.ac.in/faculty/moirangthem-rabindra-singh"
+  research: "Applied cryptography, Certificateless signcryption and encryption, Elliptic curve cryptography, Lightweight cryptography"
+  topics: [PKC, PROTOCOLS, APPLIED]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Monosij Maitra"
+  designation: "Assistant Professor"
+  affiliation: "Indian Institute of Technology Kharagpur (IIT Kharagpur)"
+  webpage: "https://monosijm.github.io/"
+  research: "Public-key cryptography, functional and attribute-based encryption, traitor tracing, computing on encrypted data"
+  topics: [PKC, PROTOCOLS]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Mriganka Mandal"
+  designation: "Assistant Professor"
+  affiliation: "Indian Statistical Institute Kolkata"
+  webpage: "https://sites.google.com/view/mriganka-mandal"
+  research: "Attribute-based encryption, broadcast encryption, multivariate public-key cryptography, functional encryption"
+  topics: [PKC, PQC]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+  lab: "CSRU, R C Bose Centre for Cryptology and Security"
+
+- name: "Padmalochan Bera"
+  designation: "Associate Professor"
+  affiliation: "Indian Institute of Technology Bhubaneswar (IIT Bhubaneswar)"
+  webpage: "https://secs.iitbbs.ac.in/index.php/padmalochanbera/"
+  research: "Attribute-based encryption, searchable encryption, applied cryptography and blockchain, network security"
+  topics: [APPLIED, PKC, BLOCKCHAIN]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Palash Sarkar"
+  designation: "Professor"
+  affiliation: "Indian Statistical Institute Kolkata"
+  webpage: "https://palsarkar.github.io/"
+  research: "Cryptology, universal hashing and authenticated encryption, Boolean functions, discrete mathematics"
+  scholar: "https://scholar.google.co.in/citations?user=VnxJWVEAAAAJ&hl=en"
+  dblp: "https://dblp.org/pers/hd/s/Sarkar_0001:Palash"
+  topics: [SYMMETRIC, APPLIED]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Purushothama B R"
+  designation: "Associate Professor"
+  affiliation: "National Institute of Technology Karnataka, Surathkal (NITK)"
+  webpage: "https://infotech.nitk.ac.in/faculty/purushottama-b-r"
+  research: "Proxy re-encryption, Key-aggregate cryptosystems, Group key management, Cryptanalysis"
+  topics: [PKC, PROTOCOLS]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "R. Padmavathy"
+  designation: "Professor"
+  affiliation: "National Institute of Technology Warangal"
+  webpage: "https://erp.nitw.ac.in/ext/profile/cs-rpadma"
+  research: "Discrete logarithm and factoring algorithms, Elliptic curve cryptography, Post-quantum attribute-based encryption, Cryptanalysis"
+  topics: [PKC, PQC, THEORETICAL]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Rahul Sharma"
+  designation: "Principal Researcher"
+  affiliation: "Microsoft Research India"
+  webpage: "https://www.microsoft.com/en-us/research/people/rahsha/"
+  research: "Secure Multi-party Computation, Secure ML Inference, Compilers for Secure ML"
+  topics: [MPC, PPML]
+  tags: [INDUSTRY, WORKING_IN_INDIA]
+
+- name: "Rajeevalochana Mysore Raghunath"
+  designation: "Assistant Professor"
+  affiliation: "International Institute of Information Technology Bangalore (IIIT Bangalore)"
+  webpage: "https://www.iiitb.ac.in/faculty/rajeevalochana-mysore-raghunath"
+  research: "Secure multiparty computation, post-quantum cryptography, zero-knowledge proofs, private information retrieval"
+  topics: [MPC, PQC, ZKP]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Rajendra Kumar"
+  designation: "Assistant Professor"
+  affiliation: "Indian Institute of Technology Delhi (IIT Delhi)"
+  webpage: "https://k-rajendra.github.io/"
+  research: "Lattice-based cryptography and cryptanalysis, fine-grained complexity, quantum computing"
+  topics: [PQC, THEORETICAL]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Ratna Dutta"
+  designation: "Professor"
+  affiliation: "Indian Institute of Technology Kharagpur (IIT Kharagpur)"
+  webpage: "https://facweb.iitkgp.ac.in/~ratna/"
+  research: "Functional and attribute-based encryption, pairing-based cryptography, oblivious transfer and private set intersection, lattice/code/isogeny-based cryptography"
+  topics: [PKC, PQC, PROTOCOLS]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Ravi Anand"
+  designation: "Assistant Professor"
+  affiliation: "Indraprastha Institute of Information Technology Delhi (IIIT Delhi)"
+  webpage: "https://iiitd.ac.in/ravianand"
+  research: "Symmetric-key Cryptanalysis (classical and quantum), Lightweight Cipher Design, ML-assisted Cryptanalysis"
+  topics: [SYMMETRIC, QUANTUM]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Sabyasachi Dey"
+  designation: "Associate Professor"
+  affiliation: "Birla Institute of Technology and Science, Pilani (BITS Pilani), Hyderabad Campus"
+  webpage: "https://sites.google.com/view/sabyasachidey/home"
+  research: "Symmetric-key cryptanalysis (ChaCha, Salsa20), algebraic cryptography, machine learning in cryptanalysis"
+  topics: [SYMMETRIC]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Sabyasachi Karati"
+  designation: "Assistant Professor"
+  affiliation: "Indian Statistical Institute Kolkata"
+  webpage: "http://www.isical.ac.in/~skarati/"
+  research: "Public-key cryptography, elliptic curves, hash-based and post-quantum signatures, computational number theory"
+  topics: [PKC, PQC]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+  lab: "CSRU, R C Bose Centre for Cryptology and Security"
+
+- name: "Sahadeo Padhye"
+  designation: "Professor"
+  affiliation: "Motilal Nehru National Institute of Technology Allahabad (MNNIT Allahabad)"
+  webpage: "https://mnnit.ac.in/profile/previewa.php?id=1694"
+  research: "Post-quantum cryptography, lattice-based and multivariate signatures, public-key cryptosystems, FHE and zero-knowledge"
+  topics: [PQC, PKC, FHE]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Sandip Karmakar"
+  designation: "Assistant Professor"
+  affiliation: "National Institute of Technology Durgapur (NIT Durgapur)"
+  webpage: "https://nitdgp.ac.in/department/computer-science-engineering/faculty-1/sandip-karmakar"
+  research: "Symmetric Cryptography, Cellular Automata based Ciphers, Hardware and Side-channel Security, Cryptanalysis"
+  topics: [SYMMETRIC, HARDWARE]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Santanu Sarkar"
+  designation: "Professor"
+  affiliation: "Indian Institute of Technology Madras (IITM)"
+  webpage: "https://math.iitm.ac.in/innerfaculty.php?fname=Santanu%20Sarkar"
+  research: "Cryptology, cryptanalysis of stream ciphers and RSA, lattice-based attacks, quantum cryptanalysis"
+  topics: [SYMMETRIC, PKC]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Satrajit Ghosh"
+  designation: "Assistant Professor"
+  affiliation: "Indian Institute of Technology Kharagpur (IIT Kharagpur)"
+  webpage: "https://satcrypt.github.io/"
+  research: "Secure multi-party computation, private set intersection, oblivious linear evaluation, reverse firewalls"
+  topics: [MPC, PROTOCOLS]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Satya Lokam"
+  designation: "Principal Researcher"
+  affiliation: "Microsoft Research India"
+  webpage: "https://www.microsoft.com/en-us/research/people/satya/"
+  research: "Zero-Knowledge Proofs, zkSNARKs, Cryptography and Complexity, Privacy-Preserving ML"
+  topics: [ZKP, THEORETICAL, PPML]
+  tags: [INDUSTRY, WORKING_IN_INDIA]
+
+- name: "Sayandeep Saha"
+  designation: "Assistant Professor"
+  affiliation: "Indian Institute of Technology Bombay (IITB)"
+  webpage: "https://sites.google.com/view/sayandeepsaha/home"
+  research: "Hardware security and cryptography, fault and side-channel attacks on symmetric and post-quantum cryptosystems, microarchitectural attacks"
+  topics: [HARDWARE, SYMMETRIC, PQC]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Shashank Singh"
+  designation: "Assistant Professor"
+  affiliation: "Indian Institute of Science Education and Research Bhopal (IISER Bhopal)"
+  webpage: "https://drshashanksingh.github.io"
+  research: "Lattice-based Cryptography, Post-Quantum Cryptography, Algorithms, Number Theory"
+  scholar: "https://scholar.google.com/citations?hl=en&user=ONLdsy0AAAAJ"
+  dblp: "http://dblp.uni-trier.de/pers/hd/s/Singh_0001:Shashank"
+  topics: [PQC, PKC]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Somindu Chaya Ramanna"
+  designation: "Assistant Professor"
+  affiliation: "Indian Institute of Technology Kharagpur (IIT Kharagpur)"
+  webpage: "http://cse.iitkgp.ac.in/~somindu/"
+  research: "Public-key encryption with advanced functionality: identity-based broadcast encryption, inner-product and functional encryption, hash function security"
+  topics: [PKC, THEORETICAL]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Souradyuti Paul"
+  designation: "Professor"
+  affiliation: "Indian Institute of Technology Bhilai (IIT Bhilai)"
+  webpage: "https://cse.iitbhilai.ac.in/people/souradyuti/"
+  research: "Cryptography, symmetric-key cryptanalysis, multiparty computation, blockchains and cryptocurrencies, cryptographic modes and protocols"
+  dblp: "https://dblp.org/pid/40/6271.html"
+  topics: [SYMMETRIC, PROTOCOLS, MPC, BLOCKCHAIN]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Srimanta Bhattacharya"
+  designation: "Assistant Professor"
+  affiliation: "Indian Institute of Technology Palakkad (IIT Palakkad)"
+  webpage: "https://iitpkd.ac.in/people/srimanta"
+  research: "Provable security of symmetric-key constructions, permutation polynomials, combinatorial batch codes"
+  topics: [SYMMETRIC, THEORETICAL]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Subhadip Singha"
+  designation: "Assistant Professor"
+  affiliation: "Birla Institute of Technology and Science, Pilani (BITS Pilani), Goa Campus"
+  webpage: "https://www.bits-pilani.ac.in/goa/subhadip-singha/"
+  research: "Lattice-based cryptography, post-quantum cryptography, concrete security of LWE reductions"
+  topics: [PQC]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Sugata Gangopadhyay"
+  designation: "Professor"
+  affiliation: "Indian Institute of Technology Roorkee"
+  webpage: "https://iitr.ac.in/Departments/Computer%20Science%20and%20Engineering%20Department/People/Faculty/100403.html"
+  research: "Cryptology, post-quantum cryptography, cryptographic Boolean functions, stream cipher cryptanalysis, quantum computing"
+  topics: [SYMMETRIC, PQC, THEORETICAL]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Sumit Kumar Debnath"
+  designation: "Associate Professor"
+  affiliation: "Indian Institute of Technology Bhubaneswar (IIT Bhubaneswar)"
+  webpage: "https://sbs.iitbbs.ac.in/?p=11336"
+  research: "Cryptography, post-quantum and quantum cryptography, secure multi-party computation, secure set intersection, electronic voting, blockchain"
+  topics: [PQC, QUANTUM, MPC, BLOCKCHAIN]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Susil Kumar Mohanty"
+  designation: "Assistant Professor"
+  affiliation: "Indian Institute of Technology Jodhpur (IIT Jodhpur)"
+  webpage: "https://iitj.ac.in/People/Profile/bd7768c2-8b59-45e2-a469-6a7682f5bb77"
+  research: "Blockchain and payment channel networks, applied cryptography, zero-knowledge proofs, cryptocurrency protocols"
+  dblp: "https://dblp.org/pid/177/7099.html"
+  topics: [ZKP, BLOCKCHAIN, APPLIED]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Swapan Maiti"
+  designation: "Assistant Professor"
+  affiliation: "Visvesvaraya National Institute of Technology, Nagpur (VNIT Nagpur)"
+  webpage: "https://vnit.ac.in/engineering/cse/dr-swapan-maiti/"
+  research: "Symmetric-key cryptography, Fault attacks and countermeasures, Cellular automata based ciphers"
+  topics: [SYMMETRIC, HARDWARE]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Sweta Mishra"
+  designation: "Assistant Professor"
+  affiliation: "Shiv Nadar University (SNU)"
+  webpage: "https://snu.edu.in/faculty/sweta-mishra/"
+  research: "Password-based cryptography, Post-quantum cryptography, Biometric security, Tweakable block ciphers, Blockchain security"
+  topics: [PQC, PROTOCOLS, SYMMETRIC]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Syed Taqi Ali"
+  designation: "Assistant Professor"
+  affiliation: "Visvesvaraya National Institute of Technology, Nagpur (VNIT Nagpur)"
+  webpage: "https://vnit.ac.in/engineering/cse/dr-syed-taqi-ali/"
+  research: "Searchable encryption, Attribute-based encryption and signatures, Provable security, Quantum cryptographic protocols"
+  topics: [PKC, PROTOCOLS, QUANTUM]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Tapas Pandit"
+  designation: "Assistant Professor"
+  affiliation: "Plaksha University"
+  webpage: "https://sites.google.com/view/tapas-pandit/"
+  research: "Post-quantum cryptography, Multivariate and lattice-based signatures, Zero-knowledge proofs, Provable security of cryptographic protocols"
+  dblp: "https://dblp.org/pid/117/8990"
+  topics: [PQC, ZKP, PROTOCOLS]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Utsav Banerjee"
+  designation: "Assistant Professor"
+  affiliation: "Indian Institute of Science Bangalore (IISc)"
+  webpage: "https://eecs.iisc.ac.in/people/utsav-banerjee/"
+  research: "Cryptographic hardware, post-quantum and homomorphic encryption accelerators, security protocols"
+  topics: [HARDWARE, PQC, FHE]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+  lab: "SINESys Lab"
+
+- name: "Venkata Vivek Kumar Koppula"
+  designation: "Associate Professor"
+  affiliation: "Indian Institute of Technology Delhi (IIT Delhi)"
+  webpage: "https://web.iitd.ac.in/~kvenkata/"
+  research: "Theoretical cryptography, functional encryption, identity-based encryption, obfuscation, quantum computing"
+  topics: [THEORETICAL, PKC]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
+
+- name: "Vinod M. Prabhakaran"
+  designation: "Associate Professor"
+  affiliation: "Tata Institute of Fundamental Research Mumbai (TIFR)"
+  webpage: "https://www.tifr.res.in/~vinodmp/"
+  research: "Information-theoretic cryptography, Secure multi-party computation, Oblivious transfer, Information theory"
+  topics: [MPC, THEORETICAL, PROTOCOLS]
+  tags: [ACADEMIA, WORKING_IN_INDIA]
