@@ -553,7 +553,7 @@ a.tag:hover, a.topic-tag:hover { border-color: var(--accent); color: var(--text)
   border-bottom: 1px solid var(--line); grid-template-columns: 44px minmax(0, 1fr); align-items: center;
   border-radius: var(--radius-sm);
 }
-@media (min-width: 900px) { .person-row { grid-template-columns: 44px minmax(0, 1.5fr) minmax(0, 1fr) auto; contain-intrinsic-size: auto 78px; } }
+@media (min-width: 900px) { .person-row { grid-template-columns: 44px minmax(0, 1.5fr) minmax(0, 1fr) 16rem; contain-intrinsic-size: auto 78px; } }
 .person-row::before { content: ""; position: absolute; inset: 0 -0.75rem; background: var(--surface-2); opacity: 0; border-radius: inherit; transition: opacity var(--dur-fast) linear; z-index: -1; }
 .person-row:hover::before, .person-row:focus-within::before { opacity: 1; }
 .person-row-name { font-weight: 600; color: var(--text); text-decoration: none; line-height: 1.3; }
