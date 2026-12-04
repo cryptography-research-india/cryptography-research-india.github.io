@@ -218,7 +218,7 @@
   orcid: 0009-0002-1773-592X
   scholar: https://scholar.google.com/citations?user=iqEBGPsAAAAJ&hl=en
   linkedin: https://www.linkedin.com/in/dr-pradeep-mishra-635019157/
-  topics: [FHE]
+  topics: [FHE, PPML]
   tags: [INDUSTRY, WORKING_ABROAD]
   photo: /assets/images/people/pradeep-mishra.jpg
   lab: Cryptography Research Center
@@ -597,7 +597,7 @@
   orcid: 0000-0001-9579-4963
   scholar: https://scholar.google.com/citations?user=dPr0xSAAAAAJ&hl=en
   dblp: https://dblp.org/pid/177/7910.html
-  topics: [MPC, APPLIED]
+  topics: [MPC, APPLIED, PPML]
   tags: [ACADEMIA, WORKING_IN_INDIA]
   photo: /assets/images/people/varsha-bhat-kukkala.jpg
 
