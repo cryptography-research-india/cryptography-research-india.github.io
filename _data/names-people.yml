@@ -1133,16 +1133,6 @@
   topics: [SYMMETRIC, HARDWARE]
   tags: [ACADEMIA, WORKING_IN_INDIA]
 
-- name: "Bimal Kumar Roy"
-  designation: "Professor"
-  affiliation: "Indian Statistical Institute Kolkata"
-  webpage: "https://www.isical.ac.in/~bimal/"
-  research: "Cryptology, statistics applied to cryptology, combinatorics, e-voting"
-  dblp: "https://dblp.org/pers/hd/r/Roy:Bimal_K="
-  topics: [APPLIED]
-  tags: [ACADEMIA, WORKING_IN_INDIA]
-  lab: "Cryptology Research Group (CRG), ISI Kolkata"
-
 - name: "Bimal Mandal"
   designation: "Assistant Professor"
   affiliation: "Indian Institute of Technology Jodhpur (IIT Jodhpur)"
