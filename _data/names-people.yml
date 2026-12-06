@@ -1064,6 +1064,7 @@
   research: "Computational number theory for public-key cryptography, cryptanalysis, elliptic-curve and pairing-based cryptography, parallel implementation"
   topics: [PKC]
   tags: [ACADEMIA, WORKING_IN_INDIA]
+  photo: "/assets/images/people/abhijit-das.jpg"
 
 - name: "Abhilash M H"
   designation: "Assistant Professor"
@@ -1087,7 +1088,7 @@
   affiliation: "Indian Institute of Technology Madras (IITM)"
   webpage: "https://sites.google.com/view/aishwaryat"
   research: "Provable security of symmetric-key cryptography, ideal-cipher indifferentiability, cryptography and privacy"
-  topics: [SYMMETRIC, THEORETICAL]
+  topics: [SYMMETRIC, THEORETICAL, MPC, FHE]
   tags: [ACADEMIA, WORKING_IN_INDIA]
   lab: "CCD"
 
@@ -1107,14 +1108,16 @@
   research: "Theoretical cryptography, hash functions and preprocessing attacks, private information retrieval, garbled RAM"
   topics: [THEORETICAL, SYMMETRIC, PROTOCOLS]
   tags: [ACADEMIA, WORKING_IN_INDIA]
+  photo: "/assets/images/people/ashrujit-ghoshal.jpg"
 
 - name: "Avishek Majumder"
   designation: "Assistant Professor"
   affiliation: "Krea University"
   webpage: "https://krea.edu.in/about/faculty/sias/avishek-majumder/"
   research: "Searchable encryption, broadcast encryption, cryptographic protocols, provable security, post-quantum security"
-  topics: [SYMMETRIC, PQC, PROTOCOLS]
+  topics: [SYMMETRIC, PQC, PROTOCOLS, BLOCKCHAIN]
   tags: [ACADEMIA, WORKING_IN_INDIA]
+  photo: "/assets/images/people/avishek-majumder.jpg"
 
 - name: "Ayantika Chatterjee"
   designation: "Assistant Professor"
@@ -1122,7 +1125,7 @@
   webpage: "https://sites.google.com/view/ayantikachatterjee/about-me"
   research: "Homomorphic Encryption, Secure Multiparty Computation, Trusted Execution Environments, Privacy-Preserving ML"
   dblp: "https://dblp.org/pid/56/9547.html"
-  topics: [FHE, MPC, PPML, HARDWARE]
+  topics: [FHE, PPML, HARDWARE]
   tags: [ACADEMIA, WORKING_IN_INDIA]
 
 - name: "Bijoy Das"
@@ -1141,6 +1144,7 @@
   research: "Cryptographic Boolean functions, cryptanalysis of block and stream ciphers"
   topics: [SYMMETRIC, THEORETICAL]
   tags: [ACADEMIA, WORKING_IN_INDIA]
+  photo: "/assets/images/people/bimal-mandal.jpg"
 
 - name: "Chester Rebeiro"
   designation: "Professor"
@@ -1149,14 +1153,16 @@
   research: "Hardware security, side-channel and fault attacks on ciphers, secure processor architectures, cryptography"
   topics: [HARDWARE, APPLIED]
   tags: [ACADEMIA, WORKING_IN_INDIA]
+  photo: "/assets/images/people/chester-rebeiro.jpg"
 
 - name: "Chethan Kamath"
   designation: "Assistant Professor"
   affiliation: "Indian Institute of Technology Bombay (IITB)"
   webpage: "https://www.cse.iitb.ac.in/~ckamath/"
   research: "Foundations of cryptography, verifiable delay functions, time-lock puzzles, garbling, theoretical computer science"
-  topics: [THEORETICAL, PKC]
+  topics: [THEORETICAL, PKC, MPC]
   tags: [ACADEMIA, WORKING_IN_INDIA]
+  photo: "/assets/images/people/chethan-kamath.jpg"
 
 - name: "Chungath Srinivasan"
   designation: "Associate Professor"
@@ -1174,6 +1180,7 @@
   research: "Provably secure symmetric encryption, tweakable enciphering schemes, efficient software and hardware implementations of cryptographic schemes"
   topics: [SYMMETRIC, HARDWARE]
   tags: [ACADEMIA, WORKING_IN_INDIA]
+  photo: "/assets/images/people/debrup-chakraborty.jpg"
   lab: "CSRU, R C Bose Centre for Cryptology and Security"
 
 - name: "Dhananjoy Dey"
@@ -1190,14 +1197,6 @@
   webpage: "https://nitkkr.ac.in/language/hi/author/dheeraj-kumar-sharma/"
   research: "Cryptographic Boolean functions, Stream and block ciphers, Lightweight cryptography, Algebraic attacks, Cryptanalysis"
   topics: [SYMMETRIC, HARDWARE]
-  tags: [ACADEMIA, WORKING_IN_INDIA]
-
-- name: "Donghoon Chang"
-  designation: "Associate Professor"
-  affiliation: "Indraprastha Institute of Information Technology Delhi (IIIT Delhi)"
-  webpage: "https://iiitd.ac.in/donghoon"
-  research: "Symmetric-key cryptography, hash functions, cryptanalysis, cyber security"
-  topics: [SYMMETRIC]
   tags: [ACADEMIA, WORKING_IN_INDIA]
 
 - name: "Jimmy Jose"
@@ -1262,6 +1261,7 @@
   research: "Public-key cryptography, functional and attribute-based encryption, traitor tracing, computing on encrypted data"
   topics: [PKC, PROTOCOLS]
   tags: [ACADEMIA, WORKING_IN_INDIA]
+  photo: "/assets/images/people/monosij-maitra.jpg"
 
 - name: "Mriganka Mandal"
   designation: "Assistant Professor"
@@ -1290,6 +1290,7 @@
   dblp: "https://dblp.org/pers/hd/s/Sarkar_0001:Palash"
   topics: [SYMMETRIC, APPLIED]
   tags: [ACADEMIA, WORKING_IN_INDIA]
+  photo: "/assets/images/people/palash-sarkar.jpg"
 
 - name: "Purushothama B R"
   designation: "Associate Professor"
@@ -1308,12 +1309,14 @@
   tags: [ACADEMIA, WORKING_IN_INDIA]
 
 - name: "Rahul Sharma"
-  designation: "Principal Researcher"
-  affiliation: "Microsoft Research India"
-  webpage: "https://www.microsoft.com/en-us/research/people/rahsha/"
+  designation: "Staff Research Scientist"
+  affiliation: "Google DeepMind"
+  webpage: "https://www.alphaxiv.org/@rahul-sharma"
   research: "Secure Multi-party Computation, Secure ML Inference, Compilers for Secure ML"
+  scholar: "https://scholar.google.com/citations?user=UhDW6jkAAAAJ"
   topics: [MPC, PPML]
   tags: [INDUSTRY, WORKING_IN_INDIA]
+  photo: "/assets/images/people/rahul-sharma.jpg"
 
 - name: "Rajeevalochana Mysore Raghunath"
   designation: "Assistant Professor"
@@ -1330,6 +1333,7 @@
   research: "Lattice-based cryptography and cryptanalysis, fine-grained complexity, quantum computing"
   topics: [PQC, THEORETICAL]
   tags: [ACADEMIA, WORKING_IN_INDIA]
+  photo: "/assets/images/people/rajendra-kumar.jpg"
 
 - name: "Ratna Dutta"
   designation: "Professor"
@@ -1346,6 +1350,7 @@
   research: "Symmetric-key Cryptanalysis (classical and quantum), Lightweight Cipher Design, ML-assisted Cryptanalysis"
   topics: [SYMMETRIC, QUANTUM]
   tags: [ACADEMIA, WORKING_IN_INDIA]
+  photo: "/assets/images/people/ravi-anand.jpg"
 
 - name: "Sabyasachi Dey"
   designation: "Associate Professor"
@@ -1363,6 +1368,7 @@
   research: "Public-key cryptography, elliptic curves, hash-based and post-quantum signatures, computational number theory"
   topics: [PKC, PQC]
   tags: [ACADEMIA, WORKING_IN_INDIA]
+  photo: "/assets/images/people/sabyasachi-karati.jpg"
   lab: "CSRU, R C Bose Centre for Cryptology and Security"
 
 - name: "Sahadeo Padhye"
@@ -1388,6 +1394,7 @@
   research: "Cryptology, cryptanalysis of stream ciphers and RSA, lattice-based attacks, quantum cryptanalysis"
   topics: [SYMMETRIC, PKC]
   tags: [ACADEMIA, WORKING_IN_INDIA]
+  photo: "/assets/images/people/santanu-sarkar.jpg"
 
 - name: "Satrajit Ghosh"
   designation: "Assistant Professor"
@@ -1396,6 +1403,7 @@
   research: "Secure multi-party computation, private set intersection, oblivious linear evaluation, reverse firewalls"
   topics: [MPC, PROTOCOLS]
   tags: [ACADEMIA, WORKING_IN_INDIA]
+  photo: "/assets/images/people/satrajit-ghosh.jpg"
 
 - name: "Satya Lokam"
   designation: "Principal Researcher"
@@ -1404,6 +1412,7 @@
   research: "Zero-Knowledge Proofs, zkSNARKs, Cryptography and Complexity, Privacy-Preserving ML"
   topics: [ZKP, THEORETICAL, PPML]
   tags: [INDUSTRY, WORKING_IN_INDIA]
+  photo: "/assets/images/people/satya-lokam.jpg"
 
 - name: "Sayandeep Saha"
   designation: "Assistant Professor"
@@ -1412,6 +1421,7 @@
   research: "Hardware security and cryptography, fault and side-channel attacks on symmetric and post-quantum cryptosystems, microarchitectural attacks"
   topics: [HARDWARE, SYMMETRIC, PQC]
   tags: [ACADEMIA, WORKING_IN_INDIA]
+  photo: "/assets/images/people/sayandeep-saha.jpg"
 
 - name: "Shashank Singh"
   designation: "Assistant Professor"
@@ -1430,6 +1440,7 @@
   research: "Public-key encryption with advanced functionality: identity-based broadcast encryption, inner-product and functional encryption, hash function security"
   topics: [PKC, THEORETICAL]
   tags: [ACADEMIA, WORKING_IN_INDIA]
+  photo: "/assets/images/people/somindu-chaya-ramanna.jpg"
 
 - name: "Souradyuti Paul"
   designation: "Professor"
@@ -1448,6 +1459,7 @@
   research: "Provable security of symmetric-key constructions, permutation polynomials, combinatorial batch codes"
   topics: [SYMMETRIC, THEORETICAL]
   tags: [ACADEMIA, WORKING_IN_INDIA]
+  photo: "/assets/images/people/srimanta-bhattacharya.jpg"
 
 - name: "Subhadip Singha"
   designation: "Assistant Professor"
@@ -1481,8 +1493,9 @@
   webpage: "https://iitj.ac.in/People/Profile/bd7768c2-8b59-45e2-a469-6a7682f5bb77"
   research: "Blockchain and payment channel networks, applied cryptography, zero-knowledge proofs, cryptocurrency protocols"
   dblp: "https://dblp.org/pid/177/7099.html"
-  topics: [ZKP, BLOCKCHAIN, APPLIED]
+  topics: [ZKP, BLOCKCHAIN, APPLIED, PPML]
   tags: [ACADEMIA, WORKING_IN_INDIA]
+  photo: "/assets/images/people/susil-kumar-mohanty.jpg"
 
 - name: "Swapan Maiti"
   designation: "Assistant Professor"
@@ -1534,6 +1547,7 @@
   research: "Theoretical cryptography, functional encryption, identity-based encryption, obfuscation, quantum computing"
   topics: [THEORETICAL, PKC]
   tags: [ACADEMIA, WORKING_IN_INDIA]
+  photo: "/assets/images/people/venkata-vivek-kumar-koppula.jpg"
 
 - name: "Vinod M. Prabhakaran"
   designation: "Associate Professor"
