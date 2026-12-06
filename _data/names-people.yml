@@ -1096,8 +1096,9 @@
   affiliation: "Dhirubhai Ambani Institute of Information and Communication Technology (DA-IICT)"
   webpage: "https://daiict.ac.in/faculty-details/238"
   research: "Authentication and key establishment protocols, information security and cryptography, privacy-preserving computation"
-  topics: [PROTOCOLS, MPC, PPML]
+  topics: [PROTOCOLS, FHE, PPML]
   tags: [ACADEMIA, WORKING_IN_INDIA]
+  photo: "/assets/images/people/anish-mathuria.jpg"
 
 - name: "Ashrujit Ghoshal"
   designation: "Assistant Professor"
@@ -1164,6 +1165,7 @@
   research: "Cryptanalysis of symmetric ciphers, design of cryptographic algorithms, hash functions and stream ciphers, homomorphic encryption, coding theory"
   topics: [SYMMETRIC, FHE, CODING]
   tags: [ACADEMIA, WORKING_IN_INDIA]
+  photo: "/assets/images/people/chungath-srinivasan.jpg"
 
 - name: "Debrup Chakraborty"
   designation: "Associate Professor"
@@ -1224,6 +1226,7 @@
   dblp: "https://dblp.org/pid/234/9071.html"
   topics: [PQC, APPLIED, BLOCKCHAIN]
   tags: [ACADEMIA, WORKING_IN_INDIA]
+  photo: "/assets/images/people/laltu-sardar.jpg"
   lab: "Quantum-Resilient Applied Cryptography (QuRAC) Research Group"
 
 - name: "M. Sethumadhavan"
@@ -1233,6 +1236,7 @@
   research: "Cryptology, symmetric ciphers and hash functions, post-quantum cryptography, Boolean functions, number theory"
   topics: [SYMMETRIC, PQC]
   tags: [ACADEMIA, WORKING_IN_INDIA]
+  photo: "/assets/images/people/m-sethumadhavan.jpg"
 
 - name: "Maniklal Das"
   designation: "Professor"
@@ -1241,6 +1245,7 @@
   research: "Cryptography, security protocols, searchable encryption, authentication, privacy"
   topics: [PROTOCOLS, APPLIED, PPML]
   tags: [ACADEMIA, WORKING_IN_INDIA]
+  photo: "/assets/images/people/maniklal-das.jpg"
 
 - name: "Moirangthem Rabindra Singh"
   designation: "Assistant Professor"
@@ -1274,6 +1279,7 @@
   research: "Attribute-based encryption, searchable encryption, applied cryptography and blockchain, network security"
   topics: [APPLIED, PKC, BLOCKCHAIN, PPML]
   tags: [ACADEMIA, WORKING_IN_INDIA]
+  photo: "/assets/images/people/padmalochan-bera.jpg"
 
 - name: "Palash Sarkar"
   designation: "Professor"
@@ -1348,6 +1354,7 @@
   research: "Symmetric-key cryptanalysis (ChaCha, Salsa20), algebraic cryptography, machine learning in cryptanalysis"
   topics: [SYMMETRIC]
   tags: [ACADEMIA, WORKING_IN_INDIA]
+  photo: "/assets/images/people/sabyasachi-dey.jpg"
 
 - name: "Sabyasachi Karati"
   designation: "Assistant Professor"
@@ -1432,6 +1439,7 @@
   dblp: "https://dblp.org/pid/40/6271.html"
   topics: [SYMMETRIC, PROTOCOLS, MPC, BLOCKCHAIN]
   tags: [ACADEMIA, WORKING_IN_INDIA]
+  photo: "/assets/images/people/souradyuti-paul.jpg"
 
 - name: "Srimanta Bhattacharya"
   designation: "Assistant Professor"
@@ -1448,6 +1456,7 @@
   research: "Lattice-based cryptography, post-quantum cryptography, concrete security of LWE reductions"
   topics: [PQC]
   tags: [ACADEMIA, WORKING_IN_INDIA]
+  photo: "/assets/images/people/subhadip-singha.jpg"
 
 - name: "Sugata Gangopadhyay"
   designation: "Professor"
@@ -1464,6 +1473,7 @@
   research: "Cryptography, post-quantum and quantum cryptography, secure multi-party computation, secure set intersection, electronic voting, blockchain"
   topics: [PQC, QUANTUM, MPC, BLOCKCHAIN]
   tags: [ACADEMIA, WORKING_IN_INDIA]
+  photo: "/assets/images/people/sumit-kumar-debnath.jpg"
 
 - name: "Susil Kumar Mohanty"
   designation: "Assistant Professor"
@@ -1514,6 +1524,7 @@
   research: "Cryptographic hardware, post-quantum and homomorphic encryption accelerators, security protocols"
   topics: [HARDWARE, PQC, FHE]
   tags: [ACADEMIA, WORKING_IN_INDIA]
+  photo: "/assets/images/people/utsav-banerjee.jpg"
   lab: "SINESys Lab"
 
 - name: "Venkata Vivek Kumar Koppula"
