@@ -3,6 +3,73 @@
 # ePrint Archive, enriched via the Open Cryptology mirror API.
 # APPEND-ONLY: entries are never removed by the bot; author slugs/lists
 # are re-resolved on every run. Sorted newest first.
+- id: 2026/3175
+  slug: 2026-3175
+  title: Accountable Threshold Signatures with Proactive Refresh featuring Constant Size Public Keys
+  date: '2026-12-02'
+  authors:
+  - name: MARIA LESLIE
+    slug: null
+    list: null
+  - name: Ratna Dutta
+    slug: ratna-dutta
+    list: people
+  abstract: 'Threshold signatures are among the most important cryptographic primitives in distributed systems. We construct two threshold signature schemes featuring the following three properties: (i) traceability - every signature to identify the quorum of signers who generated it, (ii) proactive refresh - the group of signers periodically refreshes their secret key shares without changing either the public key or the threshold and (iii) constant size public keys - requiring only a fixed size public key to verify a threshold signature. Our constructions provide short public keys, in contrast to the existing related schemes in [BPR25]. Specifically, our first construction is based on the BLS signature, while the second one is derived from Schnorr''s signature. We skillfully employ Shamir''s secret sharing to distribute the signing key among signers to achieve a constant size public key. However, directly incorporating the Shamir scheme into the existing constructions of [BPR25] affects
+    their traceability properties. To address this limitation, we modify the signing algorithm and, accordingly, the other algorithms in the existing BLS and Schnorr-based constructions to preserve traceability while maintaining a compact public key, thereby making the schemes suitable for applications involving a moderately large number of parties. Furthermore, our constructions achieve both unforgeability and accountability.'
+  category: Cryptographic protocols
+  license:
+    code: CC BY
+    label: CC BY 4.0
+    url: https://creativecommons.org/licenses/by/4.0/
+  eprint_url: https://eprint.iacr.org/2026/3175
+  mirror_url: https://opencryptology.org/2026/3175
+  pdf_url: null
+  bibtex: |-
+    @misc{cryptoeprint:2026/3175,
+          author = {MARIA LESLIE and Ratna Dutta},
+          title = {Accountable Threshold Signatures with Proactive Refresh featuring Constant Size Public Keys},
+          howpublished = {Cryptology {ePrint} Archive, Paper 2026/3175},
+          year = {2026},
+          url = {https://eprint.iacr.org/2026/3175}
+    }
+  withdrawn: false
+- id: 2026/3133
+  slug: 2026-3133
+  title: Concise Garbled RAM
+  date: '2026-11-30'
+  authors:
+  - name: Vipul Goyal
+    slug: vipul-goyal
+    list: people
+  - name: Sagnik Saha
+    slug: null
+    list: null
+  - name: Yibin Yang
+    slug: null
+    list: null
+  abstract: |-
+    Garbled circuits enable constant-round secure computation for fixed circuits, but many private computations require reading and updating a large state at data-dependent locations. Garbled RAM (GRAM) [Lu–Ostrovsky, EUROCRYPT'13] is designed to support such private memory accesses efficiently. Despite a long line of work, existing GRAM constructions incur a multiplicative security-parameter overhead on the private memory, even when a computation accesses only a small fraction of it—as in binary search.
+
+    We remove this overhead: assuming only one-way functions, we construct a new GRAM with communication \[2M+\widetilde O(T\lambda),\] where \(M\) is the size of the private memory, \(T\) is the number of program timesteps, and \(\lambda\) is the security parameter; each timestep consists of local CPU computation and at most one memory access. Thus, the large memory incurs only constant-factor communication overhead, while the security-parameter-dependent overhead is confined to the computation. Our construction transmits the initial memory once in masked form instead of encrypting each bit individually.
+
+    To access the masked initial memory, we introduce garbled interactive tables, which we believe to be a novel technical tool of independent interest. State-of-the-art garbled lookup table constructions [Heath-Kolesnikov-Ng, EUROCRYPT'24] with communication close to the raw table size support just a single access to the table. Our construction supports \(Q\) queries to the same masked table of \(N\) words of \(w\) bits each, with total communication \[Nw+\lambda\operatorname{poly}(Q,\log N,w).\] We build these tables using a bounded-query garbled pseudorandom function: a garbled gadget that can evaluate the same secret pseudorandom function repeatedly at different points chosen adaptively without leaking any information to the evaluator. We only make a black-box use of the underlying cryptographic primitives.
+  category: Secret-key cryptography
+  license:
+    code: CC BY
+    label: CC BY 4.0
+    url: https://creativecommons.org/licenses/by/4.0/
+  eprint_url: https://eprint.iacr.org/2026/3133
+  mirror_url: https://opencryptology.org/2026/3133
+  pdf_url: https://opencryptology.org/2026/3133.pdf
+  bibtex: |-
+    @misc{cryptoeprint:2026/3133,
+          author = {Vipul Goyal and Sagnik Saha and Yibin Yang},
+          title = {Concise Garbled RAM},
+          howpublished = {Cryptology {ePrint} Archive, Paper 2026/3133},
+          year = {2026},
+          url = {https://eprint.iacr.org/2026/3133}
+    }
+  withdrawn: false
 - id: 2026/3069
   slug: 2026-3069
   title: Stable Private Intersection with Consistency
@@ -478,8 +545,8 @@
   date: '2026-10-31'
   authors:
   - name: Ashrujit Ghoshal
-    slug: null
-    list: null
+    slug: ashrujit-ghoshal
+    list: people
   - name: Sikhar Patranabis
     slug: sikhar-patranabis
     list: people
@@ -1402,8 +1469,8 @@
     slug: null
     list: null
   - name: Satrajit Ghosh
-    slug: null
-    list: null
+    slug: satrajit-ghosh
+    list: people
   - name: Subha Kar
     slug: null
     list: null
