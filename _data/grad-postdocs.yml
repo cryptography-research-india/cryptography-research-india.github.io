@@ -57,3 +57,10 @@
   advisor: "Prof. Pierre-Alain Fouque and Dr. Yixin Shen"
   research: "Fully Homomorphic Encryption (FHE), Secure Multi-Party Computation (MPC), and Zero-Knowledge Proofs (ZKPs)"
   link: "https://math4rohit.github.io/"
+
+- name: "Abhijat Sharma"
+  institution: "University of New Brunswick, Canada"
+  position: "PhD Student"
+  advisor: "Prof. Kalikinkar Mandal"
+  research: "Privacy-preserving AI, homomorphic encryption, Zero Knowledge"
+  link: "http://sites.google.com/site/abhijat92"
