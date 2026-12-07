@@ -57,3 +57,10 @@
   advisor: "Prof. Pierre-Alain Fouque and Dr. Yixin Shen"
   research: "Fully Homomorphic Encryption (FHE), Secure Multi-Party Computation (MPC), and Zero-Knowledge Proofs (ZKPs)"
   link: "https://math4rohit.github.io/"
+
+- name: "Pabitra Mandal"
+  institution: "Indian Institute of Science"
+  position: "PhD Student"
+  advisor: "Prof. Arpita Patra"
+  research: "Multi-Party Computation"
+  link: "https://pabitramandal.github.io/"
