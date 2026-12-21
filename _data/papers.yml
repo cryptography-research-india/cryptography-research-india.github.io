@@ -3,6 +3,194 @@
 # ePrint Archive, enriched via the Open Cryptology mirror API.
 # APPEND-ONLY: entries are never removed by the bot; author slugs/lists
 # are re-resolved on every run. Sorted newest first.
+- id: 2026/3368
+  slug: 2026-3368
+  title: Distance-Preserving Encryption for Natural-Language Embedding Vectors
+  date: '2026-12-14'
+  authors:
+  - name: Charanjit S. Jutla
+    slug: null
+    list: null
+  - name: Dhilung Kirat
+    slug: null
+    list: null
+  - name: Nathan Manohar
+    slug: null
+    list: null
+  - name: Sikhar Patranabis
+    slug: sikhar-patranabis
+    list: people
+  - name: Arinjita Paul
+    slug: null
+    list: null
+  abstract: |-
+    We study symmetric encryption of high-dimensional embedding vectors that preserves enough geometric
+    structure to support (approximate) nearest-neighbor search on ciphertexts, while resisting the snapshot-recovery attacks that have earlier broken order- and distance-revealing schemes. Building on the Scale-and-Perturb (SAP) framework of Fuchsbauer, Ghosal, Hauke, and O'Neill (ePrint 2021/1666), we
+    specialize and extend their ``SAP-I'' isometry branch --- which they left as an open direction --- to natural-language embeddings, where vector components are empirically
+    Gaussian. Our scheme encrypts a vector ${v}$ as $\text{ct}=Sv+e$ for a secret rotation $S$ and bounded noise $e$, and the database of size $n$ is shuffled. Because a rotation preserves all pairwise distances, the residual structure available to an adversary that gets a single snapshot of the (encrypted) embedding
+    vector database is exactly a {distance-labeled graph}. Thus, relating known plaintexts to ciphertexts is a {constrained, average-case subgraph-isomorphism} problem. Our main technical contribution is evidence that this problem resists the dominant algorithmic paradigm --- pruning-and-backtracking (Ullman, VF2/VF3) --- when the known plaintexts form a randomly sampled subgraph whose size is below an explicit threshold of order $\ln n/\ln\ln n$. The arguments are average-case and depend only on the noise-limited label precision, so they apply to {any} matcher that decides candidate maps from local distance statistics. We also evaluate the membership-inference attack of Fuchsbauer, Luck, O'Neill and Rapko (ePrint 2026/2570) on the same SAP-I variant, using MS MARCO embeddings. With about $\ln n$ known plaintexts its advantage is at most $0.18$; larger subgraphs reach advantage $0.5$ on databases of up to $1{,}000$ entries, but at $n=10{,}000$ the attack has no measurable advantage even with about $2\ln n$ known plaintexts, which we relate to a conjecture on
+    local backtracking.
+  category: Secret-key cryptography
+  license:
+    code: CC BY
+    label: CC BY 4.0
+    url: https://creativecommons.org/licenses/by/4.0/
+  eprint_url: https://eprint.iacr.org/2026/3368
+  mirror_url: https://opencryptology.org/2026/3368
+  pdf_url: https://opencryptology.org/2026/3368.pdf
+  bibtex: |-
+    @misc{cryptoeprint:2026/3368,
+          author = {Charanjit S. Jutla and Dhilung Kirat and Nathan Manohar and Sikhar Patranabis and Arinjita Paul},
+          title = {Distance-Preserving Encryption for Natural-Language Embedding Vectors},
+          howpublished = {Cryptology {ePrint} Archive, Paper 2026/3368},
+          year = {2026},
+          url = {https://eprint.iacr.org/2026/3368}
+    }
+  withdrawn: false
+- id: 2026/3346
+  slug: 2026-3346
+  title: 'Gordias: A Verifiable Delay Function from Richelot Isogeny Chains'
+  date: '2026-12-13'
+  authors:
+  - name: Aritra Das
+    slug: null
+    list: null
+  - name: Debayan Gupta
+    slug: debayan-gupta
+    list: people
+  - name: Arup Mondal
+    slug: null
+    list: null
+  - name: Mihir More
+    slug: null
+    list: null
+  abstract: A verifiable delay function (VDF) [Boneh et al., CRYPTO 2018] takes a given number of sequential steps to evaluate, and the outcome can be efficiently verified without any secret information. A natural way to achieve this is via some succinct proof of the evaluation. [De Feo et al., ASIACRYPT 2019] remove the proof by choosing a function whose correctness is an algebraic identity on elliptic curves, and the verifier then simply recomputes the same. Since elliptic curves can be seen as abelian varieties in one dimension, considering higher genus curves is a natural exploratory step, reducing the parameter size required to reach the same security level; isogenies between Jacobians of hyperelliptic curves go even farther in this regard. We construct, study, implement, and evaluate Gordias, a VDF based on chains of Richelot $(2,2)$-isogenies between genus-two Jacobians of abelian varieties. Our construction achieves correctness and is perfectly sound. We analyze known isogeny-based
+    attacks that could break sequentiality; specifically, a genus-two shortcut attack from $\mathrm{KLPT}^2$ [Castryck et al., CRYPTO 2025] and the Ibukiyama-Katsura-Oort (IKO) [Ibukiyama et al., Compositio Mathematica (Volume 57) 1986] and show two methods to prevent the same. Given a security parameter $\lambda$, our verification is $\lambda^3$, outperforming all current constructions. Our evaluations show that our verifier, after precomputation, is about $2\times$ faster than De Feo et al.'s $\mathbb{F}_{p^2}$ version, while their prime-field $\mathbb{F}_p$ version remains faster.
+  category: Cryptographic protocols
+  license:
+    code: CC BY
+    label: CC BY 4.0
+    url: https://creativecommons.org/licenses/by/4.0/
+  eprint_url: https://eprint.iacr.org/2026/3346
+  mirror_url: https://opencryptology.org/2026/3346
+  pdf_url: https://opencryptology.org/2026/3346.pdf
+  bibtex: |-
+    @misc{cryptoeprint:2026/3346,
+          author = {Aritra Das and Debayan Gupta and Arup Mondal and Mihir More},
+          title = {Gordias: A Verifiable Delay Function from Richelot Isogeny Chains},
+          howpublished = {Cryptology {ePrint} Archive, Paper 2026/3346},
+          year = {2026},
+          url = {https://eprint.iacr.org/2026/3346}
+    }
+  withdrawn: false
+- id: 2026/3322
+  slug: 2026-3322
+  title: Formal Foundations for Verifiable Identifiers and the Trust Spanning Protocol
+  date: '2026-12-11'
+  authors:
+  - name: Arka Rai Choudhuri
+    slug: null
+    list: null
+  - name: Wenjing Chu
+    slug: null
+    list: null
+  - name: Sanjam Garg
+    slug: sanjam-garg
+    list: people
+  abstract: |-
+    We initiate a formal security analysis of the Trust Spanning Protocol (TSP), a protocol for authenticated and confidential messaging between parties using different identifier systems, without requiring a common identity provider. An identifier system binds persistent identifiers to cryptographic keys and specifies how these bindings are verified and updated. In TSP, the keys bound to an identifier may change during execution under rules specified by its identifier scheme. The resulting security guarantees therefore depend on the identifier schemes chosen by the parties. Our contributions are threefold:
+
+    1. We introduce security definitions for identifier schemes and analyze the decentralized identifier (DID) methods did:key, did:peer, did:scid, and did:webvh within this framework.
+
+    2. We define an ideal messaging functionality that captures the authentication and confidentiality guarantees described above, additionally allowing key updates and adaptive key exposure for parties using different identifier schemes. The functionality captures how security degrades under key exposure: exposing a receiver’s keys compromises confidentiality but does not allow forging messages from an uncompromised sender.
+
+    3. We prove that TSP’s confidential direct mode, in which messages are encrypted for the receiver and signed by the sender, realizes this functionality. We further establish conditions for non-repudiation, under which a third party can use the sender’s identifier history to verify the attribution of a signed message to that sender.
+
+    Our framework separates the guarantees of the message protocol from those of the participating identifier systems. It allows security to be analyzed for parties with different identifier guarantees and identifies which communication guarantees are strengthened by the choice of identifier scheme.
+  category: Cryptographic protocols
+  license:
+    code: CC BY
+    label: CC BY 4.0
+    url: https://creativecommons.org/licenses/by/4.0/
+  eprint_url: https://eprint.iacr.org/2026/3322
+  mirror_url: https://opencryptology.org/2026/3322
+  pdf_url: https://opencryptology.org/2026/3322.pdf
+  bibtex: |-
+    @misc{cryptoeprint:2026/3322,
+          author = {Arka Rai Choudhuri and Wenjing Chu and Sanjam Garg},
+          title = {Formal Foundations for Verifiable Identifiers and the Trust Spanning Protocol},
+          howpublished = {Cryptology {ePrint} Archive, Paper 2026/3322},
+          year = {2026},
+          url = {https://eprint.iacr.org/2026/3322}
+    }
+  withdrawn: false
+- id: 2026/3318
+  slug: 2026-3318
+  title: Fast Prover Exponent VRFs from Integer Proof Systems
+  date: '2026-12-11'
+  authors:
+  - name: Yashvanth Kondi
+    slug: yashvanth-kondi
+    list: people
+  - name: Sriram Sridhar
+    slug: null
+    list: null
+  abstract: |-
+    Exponent Verifiable Random Functions (eVRFs), recently formalized by Boneh et al. (EUROCRYPT '25), allow a prover to certify that a pseudorandom nonce was derived deterministically while keeping its discrete logarithm private. Boneh et al. showed how eVRFs enable a range of applications across threshold cryptography, justifying its study as a primitive in its own right. Unfortunately, the nature of the problem is such that it requires combining modes of computation that thus far have not seen a native match in terms of proof machinery---PRF evaluation and exponentiation of the output---resulting in a variety of approaches with different tradeoffs. In this work, we develop an approach to minimize proving time by using a PRF with native elliptic curve scalar compatible outputs, with a novel approach to its proof of correct evaluation.
+
+    We present an eVRF based on a large-output Learning With Rounding (LWR) based PRF and specialized arguments over the integers instantiated with groups of unknown order (here, class groups). Our design treats the rounding step directly as an integer relation, avoiding the non-native finite-field arithmetic incurred by generic proof systems. To support this approach, we develop honest-verifier statistical zero-knowledge arguments for quadratic relations among commitments in groups of unknown order. The protocols preserve the algebraic structure needed by fingerprinting-based integer arguments while hiding the witness through committed cross terms.
+
+    Our eVRF implementation produces evaluation proofs in 147 ms using conservative 3072-bit class group parameters, improving significantly on prior eVRFs evaluated on the same platform. Although individual verification is comparatively expensive, it is amenable to batching, which reduces its amortized cost to 75 ms per proof for batches of 1000. Our implementation also shows good scaling with the number of threads, with amortized prover and verifier times decreasing to 70 ms and 12 ms respectively at 12 threads. An optimized variant, secure under an additional key-relation hardness assumption, further reduces proving time to 132 ms.
+  category: Cryptographic protocols
+  license:
+    code: CC BY
+    label: CC BY 4.0
+    url: https://creativecommons.org/licenses/by/4.0/
+  eprint_url: https://eprint.iacr.org/2026/3318
+  mirror_url: https://opencryptology.org/2026/3318
+  pdf_url: https://opencryptology.org/2026/3318.pdf
+  bibtex: |-
+    @misc{cryptoeprint:2026/3318,
+          author = {Yashvanth Kondi and Sriram Sridhar},
+          title = {Fast Prover Exponent VRFs from Integer Proof Systems},
+          howpublished = {Cryptology {ePrint} Archive, Paper 2026/3318},
+          year = {2026},
+          url = {https://eprint.iacr.org/2026/3318}
+    }
+  withdrawn: false
+- id: 2026/3314
+  slug: 2026-3314
+  title: 'zk-Rx: Privacy-Preserving e-Prescription Redemption with Patient Binding and Refill Enforcement'
+  date: '2026-12-11'
+  authors:
+  - name: Satyam Krishna
+    slug: null
+    list: null
+  - name: Susil Kumar Mohanty
+    slug: susil-kumar-mohanty
+    list: people
+  - name: Shahriar Ebrahimi
+    slug: null
+    list: null
+  abstract: Electronic prescription systems have become integral to modern healthcare, yet prescription redemption continues to expose sensitive medical information. Existing systems largely rely on access control, allowing pharmacies and prescription services to observe patients’ medication histories and prescribing physicians. Prior cryptographic approaches provide only partial protection, often requiring disclosure of prescription attributes, external ledgers for dispensing control, or offering no mechanism to prevent repeated redemption. We present zk-Rx, a privacy-preserving e-prescription redemption protocol that combines patient authorization, prescription validity, and refill enforcement within a single zero-knowledge proof. A patient proves that a prescription was issued by an authorized physician, is bound to the rightful holder, remains valid, and permits the requested redemption, without revealing the patient’s identity, prescriber, expiration date, or remaining refill allowance.
+    The pharmacy learns only the information necessary for dispensing. At the core of zk-Rx, a patient-bound prescription commitment and slot-specific nullifiers enable bounded, single-use redemptions without requiring a blockchain. The protocol additionally allows patients to audit their redemption history. We formalize the redemption relation and its security properties, and implement zk-Rx independently using Circom/Groth16 and Noir/UltraHonk to validate the consistency of its cryptographic constraints. We evaluate both implementations across server-class and resource-constrained ARM64 platforms. Our results demonstrate proof generation below 1.5 s without circuit-specific trusted setup using UltraHonk, with proof sizes of 14.6 KB for UltraHonk and 128 bytes for Groth16.
+  category: Applications
+  license:
+    code: CC BY
+    label: CC BY 4.0
+    url: https://creativecommons.org/licenses/by/4.0/
+  eprint_url: https://eprint.iacr.org/2026/3314
+  mirror_url: https://opencryptology.org/2026/3314
+  pdf_url: https://opencryptology.org/2026/3314.pdf
+  bibtex: |-
+    @misc{cryptoeprint:2026/3314,
+          author = {Satyam Krishna and Susil Kumar Mohanty and Shahriar Ebrahimi},
+          title = {zk-Rx: Privacy-Preserving e-Prescription Redemption with Patient Binding and Refill Enforcement},
+          howpublished = {Cryptology {ePrint} Archive, Paper 2026/3314},
+          year = {2026},
+          url = {https://eprint.iacr.org/2026/3314}
+    }
+  withdrawn: false
 - id: 2026/3069
   slug: 2026-3069
   title: Stable Private Intersection with Consistency
@@ -478,8 +666,8 @@
   date: '2026-10-31'
   authors:
   - name: Ashrujit Ghoshal
-    slug: null
-    list: null
+    slug: ashrujit-ghoshal
+    list: people
   - name: Sikhar Patranabis
     slug: sikhar-patranabis
     list: people
@@ -1402,8 +1590,8 @@
     slug: null
     list: null
   - name: Satrajit Ghosh
-    slug: null
-    list: null
+    slug: satrajit-ghosh
+    list: people
   - name: Subha Kar
     slug: null
     list: null
