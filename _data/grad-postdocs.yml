@@ -47,9 +47,11 @@
   link: "https://scholar.google.com/citations?user=LkeUMZAAAAAJ"
 
 - name: "Narayan Ji Mishra"
-  institution: "IIT Delhi"
+  institution: "Indian Institute of Technology, Delhi"
   position: "PhD Student"
-  research: "Lattice based Cryptography"
+  advisor: "Prof. Vireshwar Kumar"
+  research: "Fully Homomorphic Encryption"
+  link: "https://njmishra.github.io/"
 
 - name: "Rohitkumar R. Upadhyay"
   institution: "Inria Rennes, France"
