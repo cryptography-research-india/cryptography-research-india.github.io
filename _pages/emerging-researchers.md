@@ -16,7 +16,7 @@ description: PhD students, pre-docs and postdocs working in cryptography across 
     <div class="eligibility" role="note" aria-label="Who this page is for">
       <div>
         <p><strong>This page is for PhD students, pre-docs and postdocs.</strong></p>
-        <p>Faculty, permanent research staff or in industry? You belong on <a href="{{ '/people/' | relative_url }}">People</a>. Already listed here and just moved on? <a href="{{ '/contribute/' | relative_url }}?role=graduated">Move your entry to People</a>.</p>
+        <p>Faculty, permanent research staff or in industry? You belong on <a href="{{ '/people/' | relative_url }}">People</a>. Already listed here? <a href="{{ '/contribute/' | relative_url }}?role=edit-emerging">Update your entry</a>, or <a href="{{ '/contribute/' | relative_url }}?role=graduated">move it to People</a> if you've moved on.</p>
       </div>
       <div class="btn-row">
         <a href="{{ '/contribute/' | relative_url }}" class="btn btn-primary btn-sm">{% include icons.html name="plus" %} Add Yourself</a>

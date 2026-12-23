@@ -1367,7 +1367,7 @@
   photo: "/assets/images/people/sabyasachi-dey.jpg"
 
 - name: "Sabyasachi Karati"
-  designation: "Assistant Professor"
+  designation: "Associate Professor"
   affiliation: "Indian Statistical Institute Kolkata"
   webpage: "http://www.isical.ac.in/~skarati/"
   research: "Public-key cryptography, elliptic curves, hash-based and post-quantum signatures, computational number theory"
