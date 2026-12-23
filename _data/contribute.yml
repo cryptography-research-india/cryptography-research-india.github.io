@@ -63,13 +63,21 @@ groups:
         title: "[Add Researcher]: "
         prefill: { role: Faculty or permanent academic researcher }
       - id: edit
-        label: "I'm already listed and need to update my profile"
+        label: "I'm listed on People and need to update my profile"
         hint: Change your title, affiliation, links, photo, topics or lab
         dest: Edit my People profile
         dest_url: /people/
-        why: Use Edit My Profile. Only fill in the fields you want to change. (Emerging Researchers entries are edited by email or pull request.)
+        why: Use Edit My Profile. Only fill in the fields you want to change.
         template: edit-researcher.yml
         title: "[Edit Profile]: "
+      - id: edit-emerging
+        label: "I'm listed on Emerging Researchers and need to update my entry"
+        hint: Change your institution, position, advisor, research area or link
+        dest: Edit my Emerging Researchers entry
+        dest_url: /emerging-researchers/
+        why: "Only fill in the fields you want to change. If you now hold a faculty, permanent or industry role, choose “I've moved on from Emerging Researchers” instead."
+        template: edit-grad-postdoc.yml
+        title: "[Edit Emerging Researcher]: "
   - id: other
     legend: "Or, I want to…"
     options:

@@ -452,20 +452,24 @@ jobs:
 
             // Locate this researcher's entry block (from its `- name:` line up
             // to, but not including, the next `- name:` line or end of file).
-            const escaped = name.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            const blockRe = new RegExp(`(- name: ${escaped}\\s*\\n)([\\s\\S]*?)(?=\\n- name: |$)`, 'i');
-            const match = existing.match(blockRe);
+            // Names may be plain (`- name: Arpita Patra`) or quoted
+            // (`- name: "Abhijit Das"`, which is what Add Researcher writes),
+            // so compare the unquoted name rather than the raw line.
+            const norm = s => String(s).replace(/\s+/g, ' ').trim().toLowerCase();
+            const entries = [...existing.matchAll(/^- name:[ \t]*(.+?)[ \t]*\n([\s\S]*?)(?=\n- name:|$(?![\s\S]))/gm)];
+            const match = entries.find(m => norm(m[1].replace(/^(["'])(.*)\1$/, '$2')) === norm(name));
 
             if (!match) {
               await github.rest.issues.createComment({
                 ...context.repo,
                 issue_number: issue.number,
-                body: `❌ Could not find a researcher named **${name}** in the directory. Please check that this matches the name exactly as shown on the [People page](https://cryptography-research-india.github.io/people/) — if you're not listed yet, use "Add Yourself" instead.`,
+                body: `❌ Could not find a researcher named **${name}** in the directory. Please check that this matches the name exactly as shown on the [People page](https://cryptography-research-india.github.io/people/) — if you're not listed yet, use "Add Yourself" instead. PhD students, pre-docs and postdocs: use "Edit My Emerging Researchers Entry".`,
               });
               return;
             }
 
-            const [, header, entryBody] = match;
+            const entryBody = match[2];
+            const header = match[0].slice(0, match[0].length - entryBody.length);
             const lines = entryBody.split('\n');
             const changed = [];
 
@@ -1294,3 +1298,116 @@ jobs:
               issue_number: issue.number,
               body: `✅ Thanks! A PR has been created for review: ${pr.data.html_url}`,
             });
+
+  # ── Edit My Emerging Researchers Entry ──────────────────────────────────────
+  edit-grad-postdoc:
+    if: contains(github.event.issue.labels.*.name, 'edit-grad-postdoc')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Parse issue and update emerging-researcher entry
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const body  = issue.body || '';
+
+            // Blank and unselected fields come through as "_No response_".
+            function field(label) {
+              const re = new RegExp(`### ${label}\\s*\\n+([\\s\\S]*?)(?=\\n### |$)`, 'i');
+              const m  = body.match(re);
+              const value = m ? m[1].trim() : '';
+              return value === '_No response_' || value === 'None' ? '' : value;
+            }
+
+            // Renders a free-text value as a quoted YAML scalar so a
+            // submitted value can never break out of its field or inject a
+            // sibling key into the entry.
+            function yamlStr(value) {
+              return JSON.stringify(String(value).replace(/[\r\n]+/g, ' ').trim());
+            }
+
+            const comment = text => github.rest.issues.createComment({
+              ...context.repo, issue_number: issue.number, body: text,
+            });
+
+            const name = field('Full Name \\(exactly as listed on the Emerging Researchers page\\)');
+            if (!name) {
+              await comment('❌ Could not parse the name. Please make sure the Full Name field is filled in.');
+              return;
+            }
+
+            await github.rest.issues.update({
+              ...context.repo,
+              issue_number: issue.number,
+              title: `[Edit Emerging Researcher] ${name}`,
+            });
+
+            const updates = {
+              institution: field('Institution \\(optional\\)'),
+              position:    field('Position \\(optional\\)'),
+              advisor:     field('Advisor \\(optional\\)'),
+              research:    field('Research Area \\(optional\\)'),
+              link:        field('Link \\(optional\\)'),
+            };
+            for (const key of Object.keys(updates)) {
+              if (!updates[key]) delete updates[key];
+            }
+            if (Object.keys(updates).length === 0) {
+              await comment('❌ No fields to update. Please fill in at least one of Institution, Position, Advisor, Research Area or Link.');
+              return;
+            }
+
+            const { data: fileData } = await github.rest.repos.getContent({
+              ...context.repo, path: '_data/grad-postdocs.yml', ref: 'master',
+            });
+            const existing = Buffer.from(fileData.content, 'base64').toString('utf8');
+
+            // Same comparison as the add-researcher job: accents, case and a
+            // leading "Dr."/"Prof." don't matter, and names may be quoted.
+            const norm = s => String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+              .replace(/\s+/g, ' ').trim().replace(/^(dr|prof)\.?\s+/i, '').toLowerCase();
+            const entries = [...existing.matchAll(/^- name:[ \t]*(.+?)[ \t]*\n([\s\S]*?)(?=\n- name:|$(?![\s\S]))/gm)];
+            const match = entries.find(m => norm(m[1].replace(/^(["'])(.*)\1$/, '$2')) === norm(name));
+            if (!match) {
+              await comment(`❌ Could not find **${name}** on the [Emerging Researchers page](https://cryptography-research-india.github.io/emerging-researchers/). Please check that the name matches the page. If you're listed on People, use "Edit My Profile"; if you're not listed yet, use "Add to Emerging Researchers".`);
+              return;
+            }
+
+            // Replace fields in place; put new ones in the usual field order.
+            const ORDER = ['institution', 'position', 'advisor', 'research', 'link'];
+            const lines = match[2].split('\n');
+            const lineOf = key => lines.findIndex(l => l.startsWith(`  ${key}:`));
+            for (const [key, value] of Object.entries(updates)) {
+              const newLine = `  ${key}: ${yamlStr(value)}`;
+              const at = lineOf(key);
+              if (at !== -1) { lines[at] = newLine; continue; }
+              const next = ORDER.slice(ORDER.indexOf(key) + 1).map(lineOf).find(i => i !== -1);
+              let insertAt = next === undefined ? lines.length : next;
+              while (next === undefined && insertAt > 0 && lines[insertAt - 1].trim() === '') insertAt--;
+              lines.splice(insertAt, 0, newLine);
+            }
+            const header = match[0].slice(0, match[0].length - match[2].length);
+            const newContent = existing.slice(0, match.index) + header + lines.join('\n')
+              + existing.slice(match.index + match[0].length);
+
+            const branch = `submission/edit-emerging-researcher-${issue.number}`;
+            const { data: ref } = await github.rest.git.getRef({ ...context.repo, ref: 'heads/master' });
+            await github.rest.git.createRef({ ...context.repo, ref: `refs/heads/${branch}`, sha: ref.object.sha });
+            await github.rest.repos.createOrUpdateFileContents({
+              ...context.repo,
+              path: '_data/grad-postdocs.yml',
+              message: `Update emerging researcher: ${name}`,
+              content: Buffer.from(newContent).toString('base64'),
+              sha: fileData.sha,
+              branch,
+            });
+
+            const pr = await github.rest.pulls.create({
+              ...context.repo,
+              title: `Update emerging researcher: ${name}`,
+              body: `Submitted via [Issue #${issue.number}](${issue.html_url}) by @${issue.user.login}.\n\n**Fields changed:** ${Object.keys(updates).join(', ')}\n\n### Checklist\n- [ ] Submitted by the person listed, or on their behalf\n- [ ] New values are correct`,
+              head: branch,
+              base: 'master',
+            });
+
+            await comment(`✅ Thanks! A PR has been created for review: ${pr.data.html_url}`);

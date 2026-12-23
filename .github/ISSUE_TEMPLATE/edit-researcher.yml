@@ -8,6 +8,8 @@ body:
       value: |
         Already listed on the [People page](https://cryptography-research-india.github.io/people/)? Use this to add or update your optional profile links. Leave any field blank to leave it unchanged — only fields you fill in will be updated.
 
+        Listed on **Emerging Researchers** (PhD students, pre-docs, postdocs)? Use the [Emerging Researchers edit form](https://github.com/cryptography-research-india/cryptography-research-india.github.io/issues/new?template=edit-grad-postdoc.yml) instead.
+
   - type: input
     id: name
     attributes:

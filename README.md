@@ -85,6 +85,7 @@ Blank issues are disabled; every issue starts from one of these forms (or from t
 | **Add to People** | Add a faculty, permanent or industry researcher. Has a required *Current position* dropdown. |
 | **Add to Emerging Researchers** | Add a PhD student, pre-doc or postdoc |
 | **Edit My Profile** | Update a People listing: links, photo, topics, lab |
+| **Edit My Emerging Researchers Entry** | Update an Emerging Researchers listing: institution, position, advisor, research area, link |
 | **Post a Position** · **Close a Position** | Advertise a role, or close it early (filled / no longer hiring) |
 | **Post a Collaboration Request** · **Close My Collaboration Request** | Invite collaborators, or close your request early |
 | **Submit Blog Post** | Write for the community blog |

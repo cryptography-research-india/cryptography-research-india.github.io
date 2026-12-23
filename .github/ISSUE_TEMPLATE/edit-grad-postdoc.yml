@@ -1,0 +1,57 @@
+name: Edit My Emerging Researchers Entry
+description: "For PhD students, pre-docs and postdocs already listed on Emerging Researchers. Update your institution, position, advisor, research area or link."
+title: "[Edit Emerging Researcher]: "
+labels: ["edit-grad-postdoc"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Already listed on [Emerging Researchers](https://cryptography-research-india.github.io/emerging-researchers/)? Use this to update your entry. Only the fields you fill in are changed. A PR will be created automatically for review.
+
+        **Now in a faculty, permanent research or industry role?** Use the [People form](https://github.com/cryptography-research-india/cryptography-research-india.github.io/issues/new?template=add-researcher.yml) instead and tick "Remove my Emerging Researchers entry".
+
+  - type: input
+    id: name
+    attributes:
+      label: Full Name (exactly as listed on the Emerging Researchers page)
+      placeholder: e.g. Priya Sharma
+    validations:
+      required: true
+
+  - type: input
+    id: institution
+    attributes:
+      label: Institution (optional)
+      description: Leave blank to leave unchanged.
+      placeholder: e.g. Indian Institute of Science, Bangalore
+
+  - type: dropdown
+    id: position
+    attributes:
+      label: Position (optional)
+      description: Leave unselected to leave unchanged.
+      options:
+        - PhD Student
+        - PreDoc
+        - Postdoc
+
+  - type: input
+    id: advisor
+    attributes:
+      label: Advisor (optional)
+      description: Leave blank to leave unchanged.
+      placeholder: e.g. Prof. Arpita Patra
+
+  - type: input
+    id: research
+    attributes:
+      label: Research Area (optional)
+      description: A short phrase. Leave blank to leave unchanged.
+      placeholder: e.g. Zero-Knowledge Proofs
+
+  - type: input
+    id: link
+    attributes:
+      label: Link (optional)
+      description: Personal page, Google Scholar, or similar. Leave blank to leave unchanged.
+      placeholder: https://
