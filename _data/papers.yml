@@ -3,6 +3,171 @@
 # ePrint Archive, enriched via the Open Cryptology mirror API.
 # APPEND-ONLY: entries are never removed by the bot; author slugs/lists
 # are re-resolved on every run. Sorted newest first.
+- id: 2026/3623
+  slug: 2026-3623
+  title: 'Ariadne: Fuzzy PSI Secure Against Both Parties'
+  date: '2026-12-25'
+  authors:
+  - name: Riddhiman Dutta Roy
+    slug: null
+    list: null
+  - name: Arpita Patra
+    slug: arpita-patra
+    list: people
+  abstract: |-
+    Fuzzy private set intersection (fuzzy PSI) lets a receiver learn which of its points lie close to the points of a sender, while the sender learns nothing. The parties that need it, such as banks looking for transfers with nearly equal amounts and times, or agencies comparing sightings in space and time, do not trust each other and have reasons to cheat. Yet almost all fuzzy PSI protocols assume semi-honest parties, and most of them also assume that the points of one or both parties are far apart.
+
+    We present Ariadne, a fuzzy PSI protocol for the $L_\infty$ distance that stays secure when either party is malicious and that accepts arbitrary inputs. The receiver learns exactly the sender's points that lie within distance $\delta$ of its own points, or within a radius that the sender chooses for each of its points. At the core of Ariadne is a committed path-bound oblivious PRF. The receiver commits to each of its points once and obtains pseudorandom values for the cells of a canonical cover that contain the point, at about one exponentiation per value. A single consistency check, whose outcome provably does not depend on the receiver's points, rules out selective failures. A malicious sender can therefore only shrink the regions on which its points match and use more points, up to $O((\log\delta)^d)$ times as many as an honest sender, while a malicious receiver learns the matches of no more points than it committed to.
+
+    Ariadne is secure in the random-oracle model under DDH and the $(2^w-1)$-power DDH assumption, where $w$ is the number of bit positions that share a VOLE key, or under DDH alone for $w=1$. It uses a VOLE functionality with the key leakage of malicious VOLE, which we realize from LPN. For two sets of $2^{12}$ points in the plane at $\delta=32$, Ariadne sends 23.03 MB and runs in 6.13 s on one thread, or 0.57 s on 32 threads. With $32$-bit coordinates, this is $1.13\times$ the communication and $3.4\times$ the single-thread time of a recent semi-honest protocol that needs the points of each set to be more than $2\delta$ apart ($1.9\times$ and $4.9\times$ with the $64$-bit coordinates of its implementation). Ariadne sends $17\times$ less data than expanding the sender's balls under a maliciously secure OPRF, and, in the setting where the authors of the only prior maliciously secure protocol estimate its cost, $44\times$ less data than that protocol.
+  category: Cryptographic protocols
+  license:
+    code: CC BY
+    label: CC BY 4.0
+    url: https://creativecommons.org/licenses/by/4.0/
+  eprint_url: https://eprint.iacr.org/2026/3623
+  mirror_url: https://opencryptology.org/2026/3623
+  pdf_url: null
+  bibtex: |-
+    @misc{cryptoeprint:2026/3623,
+          author = {Riddhiman Dutta Roy and Arpita Patra},
+          title = {Ariadne: Fuzzy PSI Secure Against Both Parties},
+          howpublished = {Cryptology {ePrint} Archive, Paper 2026/3623},
+          year = {2026},
+          url = {https://eprint.iacr.org/2026/3623}
+    }
+  withdrawn: false
+- id: 2026/3614
+  slug: 2026-3614
+  title: A QROM security proof of (a variant of) SQIsign
+  date: '2026-12-24'
+  authors:
+  - name: Marius A. Aardal
+    slug: null
+    list: null
+  - name: Andrea Basso
+    slug: null
+    list: null
+  - name: Luca De Feo
+    slug: null
+    list: null
+  - name: Aparna Gupte
+    slug: null
+    list: null
+  - name: Sikhar Patranabis
+    slug: sikhar-patranabis
+    list: people
+  abstract: |-
+    SQIsign is a compact isogeny-based signature scheme and a third-round candidate in NIST's additional-signatures standardization process. Its classical security proof relies on the $2$-soundness of the underlying $\Sigma$-protocol, and rewinding the adversary to produce a contradiction. However, such rewinding cannot be carried out on quantum adversaries in general, and $2$-soundness does not suffice to prove security against quantum adversaries. A stronger property, "collapsing" is required to make the rewinding argument go through. Previously, SQIsign was not known to be collapsing.
+
+    We give a proof of QROM security for a modified SQIsign protocol against quantum adversaries. The modification samples the challenge uniformly from its specified set of cyclic challenge kernels and accepts only odd-degree responses, which cannot backtrack the challenge. We prove that this SQIsign variant satisfies (a weaker but sufficient notion of) collapsing, under a fine-grained OneEnd assumption.
+
+    We do this by building on the concurrent works of Zhandry, and Cao and Xue (Crypto 2022), which (when adapted to our context) shows that a sigma protocol that satisfies "same-challenge $2$-soundness" is also collapsing, as long as the number of valid responses is at most polynomial. Although the number of valid responses need not be polynomial, we show that it is at most any chosen superpolynomial cutoff except with negligible probability. A fine-grained version of Zhandry's theorem then gives reduced-response collapsing.
+
+    Additionally, we adapt the theorems of Zhandry (Crypto 2022) and Liu-Zhandry (Crypto 2019) to require a bound only on a canonical reduced response. This is crucial for the fast-verification version of SQIsign, whose additional auxiliary response isogeny makes the number of valid full representations exponential.
+  category: Public-key cryptography
+  license:
+    code: CC BY
+    label: CC BY 4.0
+    url: https://creativecommons.org/licenses/by/4.0/
+  eprint_url: https://eprint.iacr.org/2026/3614
+  mirror_url: https://opencryptology.org/2026/3614
+  pdf_url: https://opencryptology.org/2026/3614.pdf
+  bibtex: |-
+    @misc{cryptoeprint:2026/3614,
+          author = {Marius A. Aardal and Andrea Basso and Luca De Feo and Aparna Gupte and Sikhar Patranabis},
+          title = {A QROM security proof of (a variant of) SQIsign},
+          howpublished = {Cryptology {ePrint} Archive, Paper 2026/3614},
+          year = {2026},
+          url = {https://eprint.iacr.org/2026/3614}
+    }
+  withdrawn: false
+- id: 2026/3609
+  slug: 2026-3609
+  title: '$\mathsf{LEAK}^{3}$: On Structural Leakages in Private Circuit-III Trojan-Resilient Reverse Firewall'
+  date: '2026-12-24'
+  authors:
+  - name: Chandan Kumar
+    slug: null
+    list: null
+  - name: Divyam Katiyar
+    slug: null
+    list: null
+  - name: Nimish Mishra
+    slug: null
+    list: null
+  - name: Suvradip Chakraborty
+    slug: suvradip-chakraborty
+    list: people
+  - name: Satrajit Ghosh
+    slug: satrajit-ghosh
+    list: people
+  - name: Debdeep Mukhopadhyay
+    slug: debdeep-mukhopadhyay
+    list: people
+  abstract: |-
+    Defending against hardware Trojans introduced during fabrication is a central
+    challenge in outsourced semiconductor supply chains. Private Circuits III (PC-III,
+    CCS'16) transforms arbitrary circuits into Trojan-resilient ones by distributing
+    computation across untrusted mini-circuits coordinated by a trusted master circuit
+    that applies majority voting to ensure correctness. Building on PC-III, TERRA (ESORICS'25) instantiates the first Trojan-resilient reverse firewall, designed to prevent a compromised machine from leaking secret information through protocol transcripts in applications such as coin-tossing and oblivious transfer.
+
+    We show that PC-III is vulnerable to structural leakage under a stronger adversarial model. Adversarially fabricated mini-circuits can establish a covert channel by biasing intermediate computations, enabling them to collaboratively reconstruct secret internal state while preserving correct outputs and evading detection by the master circuit. Importantly, the attack requires no coordination during fabrication. Instead, we develop a lightweight runtime handshake that allows adversarial mini-circuits to identify one another and dynamically activate the covert channel. Once reconstructed, the secret can be fully exfiltrated from the chip. To achieve this, the mini-circuits deliberately encode the secret into their physical signatures through redundant computation, modulating power and electromagnetic emissions over TrustZone's shared physical rails. An external adversary observing these emissions can recover the secret without access to the protocol transcript.
+    This attack exposes a gap in TERRA's security guarantee, which considers only transcript-based leakage and does not account for a physically composed adversary. We instantiate a concrete attack against TERRA's reverse firewall in this extended model and show that it applies more broadly to circuits compiled using PC-III.
+
+    We further propose two countermeasures: master-side aggregation and master-verified authenticated shares. Composed, they restore security when at most two roles of a sub-circuit are corrupted and detect a fully corrupted sub-circuit, with moderate overhead at the trusted master. Our results highlight a fundamental gap between theoretical models of Trojan resilience and implementation-level threats, motivating stronger adversarial models for Trojan-resilient cryptographic systems.
+  category: Implementation
+  license:
+    code: CC BY
+    label: CC BY 4.0
+    url: https://creativecommons.org/licenses/by/4.0/
+  eprint_url: https://eprint.iacr.org/2026/3609
+  mirror_url: https://opencryptology.org/2026/3609
+  pdf_url: https://opencryptology.org/2026/3609.pdf
+  bibtex: |-
+    @misc{cryptoeprint:2026/3609,
+          author = {Chandan Kumar and Divyam Katiyar and Nimish Mishra and Suvradip Chakraborty and Satrajit Ghosh and Debdeep Mukhopadhyay},
+          title = {$\mathsf{LEAK}^{3}$: On Structural Leakages in Private Circuit-III Trojan-Resilient Reverse Firewall},
+          howpublished = {Cryptology {ePrint} Archive, Paper 2026/3609},
+          year = {2026},
+          url = {https://eprint.iacr.org/2026/3609}
+    }
+  withdrawn: false
+- id: 2026/3573
+  slug: 2026-3573
+  title: Decomposed SIS and LWE are False for Quasi-Polynomial Moduli
+  date: '2026-12-23'
+  authors:
+  - name: Yao-Ching Hsieh
+    slug: null
+    list: null
+  - name: Akshayaram Srinivasan
+    slug: akshayaram-srinivasan
+    list: people
+  - name: Hoeteck Wee
+    slug: null
+    list: null
+  - name: David J. Wu
+    slug: null
+    list: null
+  abstract: Many recent works have shown how to build advanced cryptographic primitives from the decomposed short integer solution (decomposed SIS) and decomposed learning with errors (decomposed LWE) assumptions. In this work, we show that both assumptions are false with a quasi-polynomial modulus. We give an explicit polynomial-time attack that breaks both assumptions and the schemes that rely on them. As a corollary, we also obtain the first counterexample to the public-coin evasive LWE assumption.
+  category: Foundations
+  license:
+    code: CC BY
+    label: CC BY 4.0
+    url: https://creativecommons.org/licenses/by/4.0/
+  eprint_url: https://eprint.iacr.org/2026/3573
+  mirror_url: https://opencryptology.org/2026/3573
+  pdf_url: https://opencryptology.org/2026/3573.pdf
+  bibtex: |-
+    @misc{cryptoeprint:2026/3573,
+          author = {Yao-Ching Hsieh and Akshayaram Srinivasan and Hoeteck Wee and David J. Wu},
+          title = {Decomposed SIS and LWE are False for Quasi-Polynomial Moduli},
+          howpublished = {Cryptology {ePrint} Archive, Paper 2026/3573},
+          year = {2026},
+          url = {https://eprint.iacr.org/2026/3573}
+    }
+  withdrawn: false
 - id: 2026/3368
   slug: 2026-3368
   title: Distance-Preserving Encryption for Natural-Language Embedding Vectors
@@ -1769,8 +1934,8 @@
     slug: null
     list: null
   - name: Pabitra Mandal
-    slug: null
-    list: null
+    slug: pabitra-mandal
+    list: emerging
   - name: Arpita Patra
     slug: arpita-patra
     list: people
